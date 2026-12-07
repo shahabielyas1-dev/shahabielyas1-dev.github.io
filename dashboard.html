@@ -5,9 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#3d6ce0">
-<link rel="manifest" href="dashboard-manifest.json">
-<link rel="icon" href="dashboard-icon-192.png">
-<link rel="apple-touch-icon" href="dashboard-icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>داشبورد مدیریت — جعبه ابزار QC</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://ubrydkyqmradyuiinjla.supabase.co" crossorigin>
@@ -296,9 +295,9 @@ body{min-height:100vh;font-weight:500}
 body.modal-open{overflow:hidden}
 .toast{position:fixed;bottom:18px;left:50%;z-index:120;max-width:calc(100vw - 28px);transform:translate(-50%,14px);padding:11px 16px;border:1px solid var(--adm-line);border-radius:11px;background:var(--adm-text);color:#fff;font-size:12px;line-height:1.7;font-weight:700;box-shadow:0 8px 25px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:.2s;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-#installOverlay .modal-box{max-width:390px}
-#installOverlay .modal-close{min-height:44px;border:0!important;border-radius:10px!important;background:var(--adm-action)!important;color:#fff!important;font:800 13px 'Vazirmatn',sans-serif;box-shadow:none!important}
-#installOverlay .modal-secondary{background:var(--adm-raised)!important;color:var(--adm-text)!important;border:1px solid var(--adm-line)!important}
+.admin-tools{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--adm-surface);border:1px solid var(--adm-line);border-radius:18px;padding:clamp(16px,2.4vw,25px);margin:0 0 18px}
+.admin-tools h2{margin:0;color:var(--adm-text);font-size:17px;line-height:1.55;font-weight:900}
+.admin-tools a{text-decoration:none;flex-shrink:0}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--fl-teal-deep,#087b87)!important;outline-offset:3px}
 @media(max-width:760px){
  #dash.shell{padding:16px 14px 38px}
@@ -465,6 +464,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       </div>
     </section>
   </main>
+
+  <section class="admin-tools" aria-label="ابزارهای تکمیلی مدیر">
+    <div>
+      <p class="eyebrow">ابزارهای تکمیلی</p>
+      <h2>تنظیم چیدمان چاپ</h2>
+      <p class="panel-description">برای کالیبره‌کردن جای فیلدها روی قالب رسمی چاپ A5 عالیس، از طراح چیدمان چاپ استفاده کن.</p>
+    </div>
+    <a class="secondary-btn" href="qc-print-designer.html">طراح/تنظیم چیدمان چاپ</a>
+  </section>
 </div>
 
 <div class="modal-overlay product-modal" id="productModal" aria-hidden="true">
@@ -528,15 +536,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 
 <div class="toast" id="toast">ذخیره شد ✓</div>
-
-<div class="modal-overlay" id="installOverlay">
-  <div class="modal-box">
-    <h3>نصب داشبورد مدیریت 📲</h3>
-    <p>این پنل رو می‌تونی جدا از خود اپ، مثل یک اپ کوچیک روی صفحه اصلی گوشیت نصب کنی؛ برای دسترسی سریع‌تر هروقت خواستی قیمت یا اعلان رو عوض کنی.</p>
-    <button class="modal-close" id="installBtn">نصب داشبورد</button>
-    <button class="modal-close modal-secondary" id="installLater">فعلاً نه</button>
-  </div>
-</div>
 
 <script src="qc-product-catalog.js"></script>
 <script>
@@ -1067,38 +1066,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       showToast('قیمت‌ها با موفقیت روی سرور ذخیره شد ✓');
     } catch(e){ showToast('ذخیره نشد: ' + (e?.message || 'اتصال یا مجوز را بررسی کن')); }
     finally {btn.disabled=false;}
-  });
-
-  /* ---------- PWA install prompt ---------- */
-  let deferredPrompt = null;
-  const installOverlay = document.getElementById('installOverlay');
-  const installBtn = document.getElementById('installBtn');
-  const installLater = document.getElementById('installLater');
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    const dismissed = localStorage.getItem('qc-admin-install-dismissed');
-    if(!dismissed && !isStandalone){
-      installOverlay.classList.add('open');
-    }
-  });
-
-  installBtn.addEventListener('click', async () => {
-    installOverlay.classList.remove('open');
-    if(deferredPrompt){
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-    }
-  });
-  installLater.addEventListener('click', () => {
-    installOverlay.classList.remove('open');
-    localStorage.setItem('qc-admin-install-dismissed', '1');
-  });
-  window.addEventListener('appinstalled', () => {
-    localStorage.setItem('qc-admin-install-dismissed', '1');
   });
 
   if('serviceWorker' in navigator){
