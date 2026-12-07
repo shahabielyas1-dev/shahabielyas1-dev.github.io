@@ -389,6 +389,7 @@
 
 <div id="printArea"></div>
 
+<script src="qc-product-catalog.js"></script>
 <script>
 // ============ haptic feedback on every tap ============
 document.addEventListener('click', () => {
@@ -475,7 +476,7 @@ function getPerPallet(product){
 const heroOrderCountEl = document.getElementById('heroOrderCount');
 const heroProductCountEl = document.getElementById('heroProductCount');
 
-const PRODUCTS = [
+const FALLBACK_PRODUCTS = [
   'شیر پرچرب ۲۰۰',
   'شیر کم‌چرب ۲۰۰',
   'شیر موز ۲۰۰',
@@ -488,6 +489,21 @@ const PRODUCTS = [
   'شیر کاکائو ۱۰۰۰',
   'شیر نارگیل ۱۰۰۰',
 ];
+// Prefer the shared catalog cached by the QC tool (validated through the catalog
+// module, active products only); on a fresh device without a valid cache, fall
+// back to the built-in list above so behaviour is unchanged.
+function loadCatalogProductNames(){
+  try {
+    if (typeof QCProductCatalog === 'undefined') return null;
+    const raw = localStorage.getItem('qc-product-catalog');
+    if (!raw) return null;
+    const names = QCProductCatalog.normalizeCatalog(JSON.parse(raw))
+      .filter(product => product.active)
+      .map(product => product.displayName);
+    return names.length ? names : null;
+  } catch (e) { return null; }
+}
+const PRODUCTS = loadCatalogProductNames() || FALLBACK_PRODUCTS;
 const LOGO_URL = new URL('./alis-export-print-logo.webp', window.location.href).href;
 
 function toFaDigits(str){
@@ -511,7 +527,7 @@ function makeRow(data={}){
         <label>محصول</label>
         <select class="f-product">
           <option value="" disabled ${!data.product ? 'selected' : ''}>انتخاب کن...</option>
-          ${PRODUCTS.map(p => `<option value="${p}" ${data.product===p ? 'selected' : ''}>${p}</option>`).join('')}
+          ${PRODUCTS.map(p => `<option value="${escapeAttr(p)}" ${data.product===p ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
         </select>
       </div>
       <div class="field">
@@ -728,7 +744,7 @@ function calc(){
     return `
       <div class="group">
         <div class="group-head">
-          <div class="group-title">${g.product || 'بدون نام محصول'}</div>
+          <div class="group-title">${escapeHtml(g.product) || 'بدون نام محصول'}</div>
         </div>
         <div class="stat-grid">
           <div class="stat">
@@ -752,7 +768,7 @@ function calc(){
         ` : ''}
         <div class="pallet-override">
           <label>ظرفیت پالت این محصول (بطری)</label>
-          <input type="number" class="pallet-override-input" min="1" step="1" value="${perPallet}" data-product="${g.product}">
+          <input type="number" class="pallet-override-input" min="1" step="1" value="${perPallet}" data-product="${escapeAttr(g.product)}">
         </div>
       </div>
     `;
@@ -821,6 +837,10 @@ function escapeHtml(str){
   const div = document.createElement('div');
   div.textContent = str || '';
   return div.innerHTML;
+}
+
+function escapeAttr(str){
+  return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
 function officialLetterhead(){

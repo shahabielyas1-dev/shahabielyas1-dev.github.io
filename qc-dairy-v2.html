@@ -1214,20 +1214,10 @@ refreshProductLetterMap();
 renderProductOptions();
 
 // Producer/consumer prices are keyed by legacy product name or by dynamic product ID.
-const priceData = {
-  'شیر پرچرب ۲۰۰': { producer: 330850, consumer: 437500 },
-  'شیر کم‌چرب ۲۰۰': { producer: 317600, consumer: 420000 },
-  'شیر کاکائو ۲۰۰': { producer: 416000, consumer: 550000 },
-  'شیر قهوه ۲۰۰': { producer: 416000, consumer: 550000 },
-  'شیر نارگیل ۲۰۰': { producer: 416000, consumer: 550000 },
-  'شیر موز ۲۰۰': { producer: 392100, consumer: 518500 },
-  'شیر پرچرب ۱۰۰۰': { producer: 1011500, consumer: 1337500 },
-  'شیر کم‌چرب ۱۰۰۰': { producer: 971000, consumer: 1284000 },
-  'شیر کاکائو ۱۰۰۰': { producer: 1455700, consumer: 1925000 },
-  'شیر نارگیل ۱۰۰۰': { producer: 1455700, consumer: 1925000 },
-  'شیر موز ۱۰۰۰': { producer: 1389600, consumer: 1837500 },
-};
-const factoryPriceDefaults = JSON.parse(JSON.stringify(priceData));
+// Factory defaults live in qc-product-catalog.js (single source of truth, shared with the dashboard);
+// priceData is this page's mutable working copy, factoryPriceDefaults its pristine reset point.
+const priceData = JSON.parse(JSON.stringify(QCProductCatalog.PRICE_DEFAULTS));
+const factoryPriceDefaults = JSON.parse(JSON.stringify(QCProductCatalog.PRICE_DEFAULTS));
 function applyValidatedPriceOverrides(overrides) {
   Object.keys(priceData).forEach(key => delete priceData[key]);
   Object.assign(priceData, JSON.parse(JSON.stringify(factoryPriceDefaults)));

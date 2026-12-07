@@ -27,6 +27,24 @@
   ];
 
   const DEFAULT_PRODUCTS = legacy.concat(dooghDrafts);
+
+  // Factory producer/consumer prices (Rial), keyed by product priceKey.
+  // Single source of truth: dashboard.html and qc-dairy-v2.html both read these
+  // defaults from here; cloud overrides are applied on top by each consumer.
+  const PRICE_DEFAULTS = Object.freeze({
+    'شیر پرچرب ۲۰۰': Object.freeze({ producer: 330850, consumer: 437500 }),
+    'شیر کم‌چرب ۲۰۰': Object.freeze({ producer: 317600, consumer: 420000 }),
+    'شیر کاکائو ۲۰۰': Object.freeze({ producer: 416000, consumer: 550000 }),
+    'شیر قهوه ۲۰۰': Object.freeze({ producer: 416000, consumer: 550000 }),
+    'شیر نارگیل ۲۰۰': Object.freeze({ producer: 416000, consumer: 550000 }),
+    'شیر موز ۲۰۰': Object.freeze({ producer: 392100, consumer: 518500 }),
+    'شیر پرچرب ۱۰۰۰': Object.freeze({ producer: 1011500, consumer: 1337500 }),
+    'شیر کم‌چرب ۱۰۰۰': Object.freeze({ producer: 971000, consumer: 1284000 }),
+    'شیر کاکائو ۱۰۰۰': Object.freeze({ producer: 1455700, consumer: 1925000 }),
+    'شیر نارگیل ۱۰۰۰': Object.freeze({ producer: 1455700, consumer: 1925000 }),
+    'شیر موز ۱۰۰۰': Object.freeze({ producer: 1389600, consumer: 1837500 })
+  });
+
   const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
 
   function toPersianDigits(value) {
@@ -117,6 +135,7 @@
 
   global.QCProductCatalog = Object.freeze({
     DEFAULT_PRODUCTS,
+    PRICE_DEFAULTS,
     normalizeProduct,
     normalizeCatalog,
     canUse,
