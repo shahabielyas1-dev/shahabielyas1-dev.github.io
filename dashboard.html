@@ -586,20 +586,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   let productFormBaseline = '';
   let productModalReturnFocus = null;
 
-  // same defaults baked into the QC tool — dashboard shows/edits on top of these
-  const priceDefaults = {
-    'شیر پرچرب ۲۰۰': { producer: 330850, consumer: 437500 },
-    'شیر کم‌چرب ۲۰۰': { producer: 317600, consumer: 420000 },
-    'شیر کاکائو ۲۰۰': { producer: 416000, consumer: 550000 },
-    'شیر قهوه ۲۰۰': { producer: 416000, consumer: 550000 },
-    'شیر نارگیل ۲۰۰': { producer: 416000, consumer: 550000 },
-    'شیر موز ۲۰۰': { producer: 392100, consumer: 518500 },
-    'شیر پرچرب ۱۰۰۰': { producer: 1011500, consumer: 1337500 },
-    'شیر کم‌چرب ۱۰۰۰': { producer: 971000, consumer: 1284000 },
-    'شیر کاکائو ۱۰۰۰': { producer: 1455700, consumer: 1925000 },
-    'شیر نارگیل ۱۰۰۰': { producer: 1455700, consumer: 1925000 },
-    'شیر موز ۱۰۰۰': { producer: 1389600, consumer: 1837500 },
-  };
+  // factory defaults live in qc-product-catalog.js (single source of truth, shared with the QC tool) — dashboard shows/edits on top of these
+  const priceDefaults = QCProductCatalog.PRICE_DEFAULTS;
 
   const gateError = document.getElementById('gateErr');
   function showLoginError(message){ gateError.textContent = message; gateError.classList.add('show'); }
