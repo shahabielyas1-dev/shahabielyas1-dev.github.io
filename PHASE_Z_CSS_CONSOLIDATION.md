@@ -1,0 +1,20 @@
+# QC Toolbox — Phase Z (CSS Consolidation)
+
+هدف: یکپارچه‌سازی CSS بدون هیچ تغییر ظاهری یا عملکردی؛ فقط ساختار فایل‌ها مرتب شده است.
+
+- هر صفحه به‌جای چند فایل CSS فازی، یک فایل bundle واحد از مسیر `assets/bundles/` می‌خواند. محتوای هر bundle الحاق دقیق همان فایل‌های قبلی، با همان ترتیب آبشاری (cascade) سابق است.
+- نگاشت bundleها (به‌ترتیب بارگذاری سابق):
+  - `index.css`: ‏foodlab-theme، foodlab-design-system، foodlab-uiux-phaseB، foodlab-polish-phaseH، foodlab-accessibility-phaseI، foodlab-theme-repair-phaseJ، foodlab-theme-repair-phaseK، qc-approved-brand-phaseL، qc-readable-interface-phaseM، qc-brand-navigation-phaseN، qc-unified-theme-phaseQ، qc-industrial-minimal-phaseR، qc-operator-ux-phaseS
+  - `dashboard.css`: ‏foodlab-theme، foodlab-design-system، foodlab-polish-phaseH، foodlab-accessibility-phaseI، foodlab-theme-repair-phaseJ، foodlab-theme-repair-phaseK، qc-approved-brand-phaseL، qc-readable-interface-phaseM، qc-brand-navigation-phaseN، qc-unified-theme-phaseQ
+  - `qc-dairy-v2.css`: ‏foodlab-theme، foodlab-design-system، foodlab-uiux-phaseB، foodlab-polish-phaseH، foodlab-accessibility-phaseI، foodlab-theme-repair-phaseJ، foodlab-theme-repair-phaseK، qc-approved-brand-phaseL، qc-readable-interface-phaseM، qc-brand-navigation-phaseN، qc-warning-contrast-phaseO، qc-unified-theme-phaseQ، qc-operator-ux-phaseS، qc-production-mobile-phaseT، qc-error-prevention-phaseU
+  - `lab-calc-v1.css`: ‏foodlab-theme، foodlab-design-system، foodlab-lab-ui، foodlab-polish-phaseH، foodlab-accessibility-phaseI، foodlab-theme-repair-phaseJ، foodlab-theme-repair-phaseK، qc-approved-brand-phaseL، qc-readable-interface-phaseM، qc-brand-navigation-phaseN، qc-unified-theme-phaseQ، qc-operator-ux-phaseS، qc-error-prevention-phaseU
+  - `checklist-hub.css`: ‏foodlab-theme، foodlab-design-system، foodlab-operations-ui، foodlab-polish-phaseH، foodlab-accessibility-phaseI، foodlab-theme-repair-phaseJ، foodlab-theme-repair-phaseK، qc-approved-brand-phaseL، qc-readable-interface-phaseM، qc-brand-navigation-phaseN، qc-unified-theme-phaseQ، qc-operator-ux-phaseS، qc-error-prevention-phaseU
+  - `order-merge-v19.css`: ‏foodlab-theme، foodlab-design-system، foodlab-operations-ui، foodlab-polish-phaseH، foodlab-accessibility-phaseI، foodlab-theme-repair-phaseJ، foodlab-theme-repair-phaseK، qc-approved-brand-phaseL، qc-readable-interface-phaseM، qc-brand-navigation-phaseN، qc-unified-theme-phaseQ، qc-operator-ux-phaseS، qc-error-prevention-phaseU
+  - `backup-manager.css`: ‏foodlab-theme، foodlab-design-system، foodlab-operations-ui، foodlab-polish-phaseH، foodlab-accessibility-phaseI، foodlab-theme-repair-phaseJ، foodlab-theme-repair-phaseK، qc-approved-brand-phaseL، qc-readable-interface-phaseM، qc-brand-navigation-phaseN، qc-unified-theme-phaseQ
+- هر ۱۸ فایل CSS فازی سابق حذف شدند؛ محتوای آن‌ها عیناً داخل bundleها زندگی می‌کند. برابری مجموعه‌قواعد (rule multiset) هر صفحه با قبل به‌صورت مکانیکی راستی‌آزمایی شده است.
+- کد مرده اثبات‌شده حذف شد: در `index.html` تعداد ۳۷ قاعده از طراحی قدیمی صفحه خانه (`.shell`، `.card`، `.topbar`، `.logo-badge`، `.info-strip`، `.today-strip` و هم‌خانواده‌ها) که هیچ عنصری در بدنه از آن‌ها استفاده نمی‌کرد، به‌همراه کوئری مرده `.fl-nav-item` در `goTo()`. در `qc-dairy-v2.html` تعداد ۳۷ قاعده مربوط به drawer و ویرایشگر قیمت داخل‌صفحه‌ای حذف‌شده (`.drawer-*`، `.menu-btn`، `.admin-open-btn`، `.admin-price-*`) که هیچ markup یا JSای به آن‌ها ارجاع نمی‌داد.
+- بلاک استایل اول `dashboard.html` دست‌نخورده باقی ماند: بررسی نشان داد کامل توسط بلاک دوم (`#admin-ux-overrides`) override نشده است (قواعد `.gate-err` فقط در بلاک اول هستند و `textarea#annText` به‌علت specificity آی‌دی همچنان از بلاک اول اثر می‌گیرد).
+- فایل‌های چاپی (`alis-print.html`، `alis-restaurant-print.html`، `qc-print-designer.html`) هیچ فایل CSS فازی بارگذاری نمی‌کردند و بدون تغییر ماندند.
+- کش PWA از `qc-toolbox-v56` به `qc-toolbox-v57` ارتقا یافت و فهرست precache در `sw.js` به‌جای ۱۸ فایل CSS سابق، ۷ فایل bundle را دارد؛ بقیه ورودی‌ها بدون تغییر.
+
+محدودیت: با وجود راستی‌آزمایی مکانیکی برابری قواعد، بازبینی بصری (visual spot-check) همه صفحات روی سایت زنده پس از استقرار همچنان لازم است.

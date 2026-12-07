@@ -78,170 +78,6 @@
     transition:background-color .2s ease, color .2s ease;
   }
 
-  .shell{
-    max-width:480px;
-    margin:0 auto;
-    min-height:100vh;
-    padding:20px 16px 36px;
-    position:relative;
-  }
-
-  /* ---------- header ---------- */
-  .topbar{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    margin-bottom:22px;
-  }
-  .icon-btn{
-    width:52px;height:52px;flex-shrink:0;
-    border:var(--border);
-    border-radius:16px;
-    background:var(--paper);
-    box-shadow:var(--shadow-sm);
-    display:flex;align-items:center;justify-content:center;
-    font-size:20px;cursor:pointer;
-    transition:transform .12s ease;
-  }
-  .icon-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line);}
-  .icon-group{display:flex;gap:10px;}
-  .logo-mark{
-    background:var(--green);
-    border-radius:14px;
-    padding:0;
-  }
-  .logo-mark svg{width:26px;height:26px;}
-
-  .brand-title{
-    text-align:left;
-    flex:1;
-    min-width:0;
-  }
-  .brand-title h1{
-    font-size:21px;font-weight:800;margin:0 0 2px;line-height:1.25;
-  }
-  .brand-title p{
-    font-size:12px;font-weight:600;color:var(--muted);margin:0;
-  }
-
-  .logo-badge{
-    width:56px;height:56px;flex-shrink:0;
-    border:var(--border);
-    border-radius:50%;
-    background:var(--green);
-    box-shadow:var(--shadow-sm);
-    display:flex;align-items:center;justify-content:center;
-    font-size:24px;
-  }
-  .logo-badge svg{width:27px;height:27px;}
-
-  /* ---------- home cards ---------- */
-  .card{
-    position:relative;
-    display:block;
-    text-decoration:none;color:#18140d;
-    border:var(--border);
-    border-radius:26px;
-    padding:24px 22px;
-    margin-bottom:20px;
-    min-height:150px;
-    box-shadow:var(--shadow);
-    cursor:pointer;
-    transition:transform .12s ease, box-shadow .12s ease;
-    overflow:hidden;
-  }
-  .card:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line);}
-  .card.green{background:var(--green);}
-  .card.teal{background:var(--teal);}
-  .card.yellow{background:var(--yellow);}
-  .card.blue{background:var(--blue);color:#fff;}
-  .card.coral{background:var(--coral);color:#fff;}
-  .card.coral p{color:rgba(255,255,255,.9);}
-
-  .card-arrow{
-    width:44px;height:44px;
-    border:2.5px solid var(--ink);
-    border-radius:50%;
-    background:var(--paper);
-    color:var(--ink);
-    display:flex;align-items:center;justify-content:center;
-    font-size:19px;font-weight:800;
-    margin-bottom:14px;
-  }
-  .card h2{
-    font-size:24px;font-weight:800;margin:0 0 8px;line-height:1.3;
-  }
-  .card p{
-    font-size:14px;font-weight:600;line-height:1.75;margin:0;
-    max-width:88%;
-  }
-  .card.blue p{color:rgba(255,255,255,.88);}
-  .card-tag{
-    position:absolute;top:20px;left:22px;
-    font-family:'JetBrains Mono',monospace;
-    font-size:11px;font-weight:700;
-    color:var(--ink);
-    background:var(--paper);
-    border:2px solid var(--ink);
-    border-radius:999px;
-    padding:4px 10px;
-  }
-
-  .section-label{
-    font-size:13px;font-weight:800;color:var(--muted);
-    margin:6px 4px 12px;
-    text-transform:uppercase;letter-spacing:.03em;
-  }
-
-  .info-strip{
-    display:flex;gap:10px;margin-bottom:10px;
-  }
-  .info-pill{
-    flex:1;
-    background:var(--paper);
-    border:var(--border);
-    border-radius:16px;
-    box-shadow:var(--shadow-sm);
-    padding:12px 14px;
-    text-align:center;
-  }
-  .info-pill .n{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;}
-  .info-pill .l{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;}
-
-  .today-strip{
-    display:flex;align-items:center;gap:12px;
-    background:var(--paper);
-    border:var(--border);
-    border-radius:16px;
-    box-shadow:var(--shadow-sm);
-    padding:11px 16px;
-    margin-bottom:22px;
-  }
-  .today-icon{
-    width:34px;height:34px;flex-shrink:0;border-radius:11px;
-    background:var(--teal-soft);
-    display:flex;align-items:center;justify-content:center;font-size:17px;
-  }
-  .today-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
-  .today-weekday{font-size:11px;font-weight:700;color:var(--muted);}
-  .today-date{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;letter-spacing:.01em;}
-
-  footer.note{
-    text-align:center;font-size:12px;color:var(--muted);font-weight:600;
-    margin-top:18px;line-height:1.9;
-  }
-
-  .copyright{
-    text-align:center;
-    font-size:11.5px;font-weight:600;color:var(--muted);
-    margin-top:26px;
-    padding-top:16px;
-    border-top:2px dashed var(--line);
-    opacity:.8;
-    line-height:1.9;
-  }
-
   .announcement{
     display:none;
     background:var(--yellow-soft);
@@ -310,21 +146,9 @@
     background:var(--paper);color:var(--ink);margin-top:10px;
   }
 </style>
-<link rel="stylesheet" href="foodlab-theme.css">
-<link rel="stylesheet" href="foodlab-design-system.css">
-<link rel="stylesheet" href="foodlab-uiux-phaseB.css">
-<link rel="stylesheet" href="foodlab-polish-phaseH.css">
+<link rel="stylesheet" href="assets/bundles/index.css">
 
-<link rel="stylesheet" href="foodlab-accessibility-phaseI.css">
-<link rel="stylesheet" href="foodlab-theme-repair-phaseJ.css">
-<link rel="stylesheet" href="foodlab-theme-repair-phaseK.css">
 <script defer src="foodlab-theme-controls-phaseI.js"></script>
-<link rel="stylesheet" href="qc-approved-brand-phaseL.css">
-<link rel="stylesheet" href="qc-readable-interface-phaseM.css">
-<link rel="stylesheet" href="qc-brand-navigation-phaseN.css">
-<link rel="stylesheet" href="qc-unified-theme-phaseQ.css">
-<link rel="stylesheet" href="qc-industrial-minimal-phaseR.css">
-<link rel="stylesheet" href="qc-operator-ux-phaseS.css">
 </head>
 <body class="qc-is-index">
 <div class="fl-app-shell" id="homeScreen">
@@ -429,7 +253,6 @@
 
   function goTo(key){
     document.getElementById('homeScreen').style.display = key === 'home' ? '' : 'none';
-    document.querySelectorAll('.fl-nav-item[data-app]').forEach(item => { const active = item.dataset.app === key; item.classList.toggle('active', active); if (active) item.setAttribute('aria-current', 'page'); else item.removeAttribute('aria-current'); });
     document.getElementById('view-order').classList.toggle('open', key === 'order');
     document.getElementById('view-qc').classList.toggle('open', key === 'qc');
     document.getElementById('view-lab').classList.toggle('open', key === 'lab');
