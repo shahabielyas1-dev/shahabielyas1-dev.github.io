@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qc-toolbox-v60';
+const CACHE_NAME = 'qc-toolbox-v61';
 const ASSETS = [
   './index.html',
   './assets/bundles/index.css',
@@ -13,7 +13,6 @@ const ASSETS = [
   './backup-manager.html',
   './order-merge-v19.html',
   './alis-export-print-logo.webp',
-  './qc-brand-logo.webp',
   './qc-toolbox-logo-approved.webp',
   './qc-toolbox-logo-symbol.webp',
   './qc-dairy-v2.html',
@@ -23,16 +22,13 @@ const ASSETS = [
   './alis-restaurant-form-revision5-a5.png',
   './b-titr-bold.ttf',
   './alis-form-revision5-a5.png',
-  './alis-official-template.svg',
   './lab-calc-v1.html',
   './checklist-hub.html',
   './dashboard.html',
+  './qc-print-designer.html',
   './manifest.json',
-  './dashboard-manifest.json',
   './icon-192.png',
-  './icon-512.png',
-  './dashboard-icon-192.png',
-  './dashboard-icon-512.png'
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
