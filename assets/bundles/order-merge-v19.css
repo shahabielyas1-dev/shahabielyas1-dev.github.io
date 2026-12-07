@@ -1,0 +1,1754 @@
+/* ==========================================================================
+   QC Toolbox — order-merge-v19.html bundle
+   Phase Z consolidation: exact concatenation of the former per-phase
+   stylesheets, in the original cascade order. Do not reorder.
+   ========================================================================== */
+
+/* ----- foodlab-theme.css ----- */
+/* FoodLab UI — visual layer only; business logic untouched */
+:root{--bg:#edf7fa!important;--bg-2:#e3f2f6!important;--ink:#18394a!important;--paper:#fff!important;--muted:#65818d!important;--green:#1aa89a!important;--green-deep:#087e83!important;--green-soft:#e0f6f1!important;--blue:#43b8ce!important;--blue-soft:#e2f5fa!important;--yellow:#f3bc56!important;--yellow-soft:#fff6e3!important;--teal:#20b8c2!important;--teal-soft:#e0f7f8!important;--coral:#e7787e!important;--line:#d6e9ed!important;--glow:rgba(32,184,194,.14)!important;--border:1px solid #d6e9ed!important;--shadow:0 12px 30px rgba(23,91,110,.08)!important;--shadow-sm:0 5px 16px rgba(23,91,110,.06)!important}
+:root[data-theme="dark"]{--bg:#10252f!important;--bg-2:#19333e!important;--ink:#e6f4f7!important;--paper:#1b3640!important;--muted:#aac4cb!important;--line:#35545e!important;--green:#24a99d!important;--blue:#267e95!important;--teal:#1c8791!important;--coral:#b65c67!important}
+body{background:radial-gradient(circle at 8% 0%,rgba(45,193,205,.14),transparent 38%),var(--bg)!important;font-weight:600!important}
+.shell{max-width:1100px!important;padding:26px clamp(16px,4vw,42px) 55px!important}
+.topbar{background:var(--paper);padding:16px 20px;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-sm);margin-bottom:20px!important}
+.brand-title h1,.topbar h1{color:var(--ink);letter-spacing:-.025em}
+.icon-btn,.logo-badge,.badge{border:1px solid var(--line)!important;box-shadow:none!important;border-radius:14px!important}
+.logo-badge,.logo-mark{background:#12aab4!important}
+.info-pill,.today-strip,.panel,.gate-box{border:1px solid var(--line)!important;box-shadow:var(--shadow-sm)!important;border-radius:20px!important;background:var(--paper)!important}
+.info-strip{gap:14px!important;margin-bottom:16px!important}
+.info-pill{padding:17px!important;text-align:right!important}
+.info-pill .n{color:#0c9eaa;font-size:22px!important}
+.today-strip{padding:15px 18px!important;margin-bottom:18px!important}
+.section-label{font-size:15px!important;color:var(--ink)!important;margin:24px 4px 14px!important}
+.card{border:1px solid var(--line)!important;background:var(--paper)!important;color:var(--ink)!important;box-shadow:var(--shadow)!important;border-radius:22px!important;min-height:190px!important;padding:23px!important;margin-bottom:14px!important;transition:transform .18s ease,box-shadow .18s ease!important}
+.card:hover{transform:translateY(-3px);box-shadow:0 17px 32px rgba(23,91,110,.12)!important}
+.card:active{transform:scale(.99)!important}
+.card h2{font-size:21px!important;color:var(--ink)!important}
+.card p,.card.blue p,.card.coral p{color:var(--muted)!important;font-size:13px!important;max-width:100%!important}
+.card-arrow{width:44px!important;height:44px!important;background:#e2f7f8!important;color:#078b98!important;border:0!important;border-radius:14px!important}
+.card-tag{background:#eff9fb!important;border:0!important;color:#138d99!important;top:20px!important;left:20px!important}
+.card.green{border-top:4px solid #1ba998!important}.card.blue{border-top:4px solid #42b6d0!important}.card.yellow{border-top:4px solid #efbc5c!important}.card.coral{border-top:4px solid #e77f8a!important}
+button,.save-btn{box-shadow:none!important}button:focus-visible,[role="button"]:focus-visible{outline:3px solid #1aa9b8!important;outline-offset:3px}
+@media(min-width:720px){#homeScreen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}#homeScreen>.topbar,#homeScreen>.info-strip,#homeScreen>.today-strip,#homeScreen>.announcement,#homeScreen>.section-label,#homeScreen>footer,#homeScreen>.copyright{grid-column:1/-1}#homeScreen>.card{margin-bottom:18px!important}}
+@media(max-width:520px){.shell{padding:14px 14px 35px!important}.topbar{padding:12px!important}.card{min-height:158px!important}.card h2{font-size:19px!important}.info-pill .n{font-size:18px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Phase 2: shared application surfaces; no modifications to calculation logic */
+@media screen {
+  html {scroll-behavior:smooth}
+  body {color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}
+  input:not([type=checkbox]):not([type=radio]),select,textarea {border-radius:12px;accent-color:#0fa9b5}
+  input:focus-visible,select:focus-visible,textarea:focus-visible {outline:2px solid #20b8c2;outline-offset:2px}
+  button,a,[role=button]{-webkit-tap-highlight-color:transparent}
+  button{transition:filter .15s ease,transform .15s ease}
+  button:hover{filter:brightness(1.035)}
+  button:disabled{opacity:.6;cursor:not-allowed}
+  table{border-collapse:separate;border-spacing:0}
+  th{color:var(--ink)}
+  td{border-color:var(--line)}
+  ::selection{background:#b6e9ee;color:#143947}
+}
+@media(max-width:600px){input,select,textarea{font-size:16px}button{min-height:40px}}
+@media print{body{background:white!important} .no-print{display:none!important}}
+
+
+/* FoodLab Phase 3 — internal layouts and touch ergonomics (screen only) */
+@media screen {
+  body{line-height:1.65}
+  .shell{width:min(100%,1180px);margin-inline:auto;box-sizing:border-box}
+  .view .back-row,.back-row{display:flex;align-items:center;gap:12px;margin-block:0 20px}
+  .view .card,.view .panel,.view .panel-card,.panel-card,.entry-card,.result-card{
+    border:1px solid var(--line,#d6e9ed)!important;border-radius:20px!important;
+    box-shadow:0 8px 24px rgba(23,91,110,.065)!important;
+  }
+  .view .card,.panel-card{background:var(--paper,#fff)!important;padding:clamp(16px,2.5vw,26px)!important;margin-bottom:16px}
+  .card-label,.view-title{font-weight:800;letter-spacing:-.02em}
+  .view .card-label{display:flex;align-items:center;gap:9px;margin-bottom:15px}
+  .view .card-label:before{content:'';display:inline-block;width:5px;height:19px;background:#20b8c2;border-radius:8px;flex:none}
+  .field-row{gap:8px;min-width:0}
+  .field-input-wrap{min-width:0}
+  input:not([type=checkbox]):not([type=radio]),select,textarea{max-width:100%;box-sizing:border-box;min-height:44px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-block:16px 22px}
+  .toolbar>button{flex:1 1 155px;min-height:46px;border-radius:13px}
+  .result-card{padding:clamp(20px,3vw,30px)!important;background:linear-gradient(135deg,#e9fafb,#fff)!important;border-color:#bde7eb!important}
+  .result-value{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .entry-card{background:#fff!important;padding:18px!important;transition:box-shadow .2s ease,transform .2s ease}
+  .entry-card:focus-visible{outline:3px solid #20b8c2;outline-offset:3px}
+  .entry-icon{background:#e2f5fa;border-radius:16px}
+  .progress-bar{overflow:hidden;border-radius:100px}
+  .progress-fill{background:linear-gradient(90deg,#14a8b4,#52cbbb)}
+  .back-btn,[data-back]{cursor:pointer}
+  table{max-width:100%}
+  .view :where(h1,h2,h3),.panel-card :where(h1,h2,h3){overflow-wrap:anywhere}
+}
+@media screen and (min-width:850px){
+  #testView{max-width:900px;margin-inline:auto}
+  #dailyView,#templatesView,#templateView{max-width:900px;margin-inline:auto}
+}
+@media screen and (max-width:640px){
+  .shell{padding-inline:12px!important}
+  .view .card,.panel-card{padding:16px!important;border-radius:17px!important}
+  .entry-card{padding:14px!important}
+  .toolbar{gap:8px}
+  .toolbar>button{flex:1 1 100%;min-height:48px}
+  .result-card{padding:18px!important}
+  .back-row{gap:8px}
+}
+@media print{.result-card,.panel-card,.view .card{box-shadow:none!important}}
+
+/* FoodLab Phase 4 — mobile-only usability safeguards; screen only */
+@media screen and (max-width: 640px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { min-width: 0; }
+  :where(.shell,.view,.panel,.panel-card,.card,.field-row,.field-input-wrap,.toolbar,.result-card,.entry-card) { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  :where(.shell,.view,.panel,.panel-card,.card,.entry-card) { overflow-wrap: break-word; }
+  :where(input:not([type=checkbox]):not([type=radio]),select,textarea) { width: 100%; max-width: 100%; min-width: 0; font-size: 16px !important; }
+  :where(button,.primary,.ghost,.save-btn,[role=button]) { min-height: 44px; touch-action: manipulation; }
+  :where(.toolbar,.action-row,.button-row) { flex-wrap: wrap; }
+  :where(.toolbar>button,.toolbar>a) { min-width: 0; }
+  :where(table) { max-width: 100%; }
+  :where(.table-wrap,.table-wrapper,.table-container,.history-table,.data-table-wrap) { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  :where(.modal-box,[role=dialog]) { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; box-sizing: border-box; }
+  :where(.result-value,.result-sec-value,.history-entry) { overflow-wrap: anywhere; }
+}
+@media screen and (max-width: 380px) {
+  .shell { padding-inline: 10px !important; }
+  .topbar { gap: 8px; }
+  .view .card,.panel-card { padding: 14px !important; }
+}
+@media screen and (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ----- foodlab-design-system.css ----- */
+/* FoodLab UI/UX Design System — Phase A
+   Shared visual foundation. Keep all business logic and print geometry separate. */
+:root {
+  color-scheme: light;
+  --fl-bg: #f1f8fb;
+  --fl-bg-soft: #e7f4f8;
+  --fl-surface: #ffffff;
+  --fl-surface-soft: #f7fbfd;
+  --fl-ink: #17354b;
+  --fl-muted: #688393;
+  --fl-line: #dcebf1;
+  --fl-primary: #123c59;
+  --fl-teal: #16b7c4;
+  --fl-teal-deep: #087e8b;
+  --fl-teal-soft: #e0f7f9;
+  --fl-blue: #3c9bd5;
+  --fl-blue-soft: #e8f4fd;
+  --fl-green: #2fbe91;
+  --fl-green-soft: #e4f8ef;
+  --fl-amber: #f4bf45;
+  --fl-amber-soft: #fff5dc;
+  --fl-red: #ee6875;
+  --fl-red-soft: #fff0f1;
+  --fl-violet: #8b7ce8;
+  --fl-violet-soft: #f0edff;
+  --fl-shadow: 0 10px 28px rgba(27, 86, 111, .075);
+  --fl-shadow-hover: 0 15px 34px rgba(27, 86, 111, .12);
+  --fl-radius-sm: 12px;
+  --fl-radius-md: 18px;
+  --fl-radius-lg: 24px;
+  --fl-radius-xl: 30px;
+  --fl-space-1: 4px;
+  --fl-space-2: 8px;
+  --fl-space-3: 12px;
+  --fl-space-4: 16px;
+  --fl-space-5: 20px;
+  --fl-space-6: 24px;
+  --fl-space-7: 32px;
+  --bg: var(--fl-bg) !important;
+  --bg-2: var(--fl-bg-soft) !important;
+  --paper: var(--fl-surface) !important;
+  --panel: var(--fl-surface) !important;
+  --panel-2: var(--fl-surface-soft) !important;
+  --ink: var(--fl-ink) !important;
+  --muted: var(--fl-muted) !important;
+  --line: var(--fl-line) !important;
+  --frame-line: var(--fl-line) !important;
+  --border: 1px solid var(--fl-line) !important;
+  --shadow: var(--fl-shadow) !important;
+  --shadow-sm: 0 4px 14px rgba(27, 86, 111, .06) !important;
+  --green: var(--fl-teal) !important;
+  --green-deep: var(--fl-teal-deep) !important;
+  --green-soft: var(--fl-teal-soft) !important;
+  --blue: var(--fl-blue) !important;
+  --blue-soft: var(--fl-blue-soft) !important;
+  --teal: var(--fl-teal) !important;
+  --teal-soft: var(--fl-teal-soft) !important;
+  --yellow: var(--fl-amber) !important;
+  --yellow-soft: var(--fl-amber-soft) !important;
+  --coral: var(--fl-red) !important;
+  --accent: var(--fl-teal) !important;
+  --accent-dark: var(--fl-teal-deep) !important;
+  --accent-bright: #4ccad2 !important;
+  --accent-soft: var(--fl-teal-soft) !important;
+  --ok: #16875f !important;
+  --ok-soft: var(--fl-green-soft) !important;
+  --amber: #9a6908 !important;
+  --amber-soft: var(--fl-amber-soft) !important;
+  --chip: var(--fl-surface-soft) !important;
+  --frame: transparent !important;
+  --glow: rgba(22, 183, 196, .12) !important;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fl-bg: #102631;
+  --fl-bg-soft: #173743;
+  --fl-surface: #193743;
+  --fl-surface-soft: #203f4b;
+  --fl-ink: #e8f5f8;
+  --fl-muted: #aac4cc;
+  --fl-line: #345561;
+  --fl-primary: #dff7fa;
+  --fl-teal: #37c5ce;
+  --fl-teal-deep: #7ce1e5;
+  --fl-teal-soft: #214a54;
+  --fl-blue: #61b8e8;
+  --fl-blue-soft: #203f53;
+  --fl-green: #54d1a8;
+  --fl-green-soft: #1d493d;
+  --fl-amber: #f2c55e;
+  --fl-amber-soft: #4c4027;
+  --fl-red: #f28c95;
+  --fl-red-soft: #4a3039;
+  --fl-violet: #b4a8ff;
+  --fl-violet-soft: #35304f;
+  --fl-shadow: 0 10px 28px rgba(0, 0, 0, .18);
+  --fl-shadow-hover: 0 15px 34px rgba(0, 0, 0, .25);
+  --bg: var(--fl-bg) !important;
+  --bg-2: var(--fl-bg-soft) !important;
+  --paper: var(--fl-surface) !important;
+  --panel: var(--fl-surface) !important;
+  --panel-2: var(--fl-surface-soft) !important;
+  --ink: var(--fl-ink) !important;
+  --muted: var(--fl-muted) !important;
+  --line: var(--fl-line) !important;
+  --frame-line: var(--fl-line) !important;
+  --border: 1px solid var(--fl-line) !important;
+  --shadow: var(--fl-shadow) !important;
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, .15) !important;
+  --green: var(--fl-teal) !important;
+  --green-deep: var(--fl-teal-deep) !important;
+  --green-soft: var(--fl-teal-soft) !important;
+  --blue: var(--fl-blue) !important;
+  --blue-soft: var(--fl-blue-soft) !important;
+  --teal: var(--fl-teal) !important;
+  --teal-soft: var(--fl-teal-soft) !important;
+  --yellow: var(--fl-amber) !important;
+  --yellow-soft: var(--fl-amber-soft) !important;
+  --coral: var(--fl-red) !important;
+  --accent: var(--fl-teal) !important;
+  --accent-dark: var(--fl-teal-deep) !important;
+  --accent-bright: #4ccad2 !important;
+  --accent-soft: var(--fl-teal-soft) !important;
+  --ok: #74e0b8 !important;
+  --ok-soft: var(--fl-green-soft) !important;
+  --amber: #f4d17b !important;
+  --amber-soft: var(--fl-amber-soft) !important;
+  --chip: var(--fl-surface-soft) !important;
+  --glow: rgba(55, 197, 206, .08) !important;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body:not(.print-preview-page) {
+  background: radial-gradient(ellipse at 72% -12%, rgba(68, 199, 213, .12), transparent 34%), var(--fl-bg) !important;
+  color: var(--fl-ink) !important;
+  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-weight: 500 !important;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+body:not(.print-preview-page) :where(h1,h2,h3,h4,p,label,small) { overflow-wrap: anywhere; }
+body:not(.print-preview-page) :where(button,a,input,select,textarea,[role="button"]) { -webkit-tap-highlight-color: transparent; }
+body:not(.print-preview-page) :where(button,a,[role="button"]):focus-visible { outline: 3px solid var(--fl-teal) !important; outline-offset: 3px; }
+body:not(.print-preview-page) .shell { width: min(100%, 1180px); max-width: 1180px !important; margin-inline: auto; padding: clamp(14px, 3vw, 30px) clamp(12px, 3vw, 30px) 56px !important; }
+body:not(.print-preview-page) :where(.topbar,.panel,.panel-card,.entry-card,.result-card,.hero-panel,.gate-box,.today-strip,.info-pill,.settings-list,.quick-card,.history-entry,.tpl-card,.test-card,.confirm-box,.modal-box) {
+  border: 1px solid var(--fl-line) !important;
+  border-radius: var(--fl-radius-md) !important;
+  box-shadow: var(--fl-shadow) !important;
+}
+body:not(.print-preview-page) :where(.panel,.panel-card,.entry-card,.gate-box,.modal-box,.settings-list,.quick-card,.tpl-card,.test-card,.confirm-box) { background: var(--fl-surface) !important; color: var(--fl-ink) !important; }
+body:not(.print-preview-page) .topbar { background: rgba(255,255,255,.92) !important; color: var(--fl-ink) !important; }
+:root[data-theme="dark"] body:not(.print-preview-page) .topbar { background: rgba(25,55,67,.94) !important; }
+body:not(.print-preview-page) :where(.card,.quick-card,.entry-card,.test-card,.tpl-card) { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+body:not(.print-preview-page) :where(.card,.quick-card,.entry-card,.test-card,.tpl-card):hover { box-shadow: var(--fl-shadow-hover) !important; }
+body:not(.print-preview-page) :where(button,.primary,.ghost,.danger-ghost,.save-btn,.modal-close,.back-btn,.icon-btn,.order-btn,.nav-item,.entry-arrow,.test-arrow) {
+  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  border-radius: var(--fl-radius-sm) !important;
+  box-shadow: none !important;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s ease, filter .16s ease;
+}
+body:not(.print-preview-page) :where(.primary,.save-btn,.modal-close:not(.modal-secondary),button.primary,button.save-btn) { background: var(--fl-teal) !important; color: #fff !important; border: 1px solid var(--fl-teal) !important; font-weight: 700; }
+body:not(.print-preview-page) :where(.ghost,.danger-ghost,.modal-secondary) { background: var(--fl-surface-soft) !important; color: var(--fl-ink) !important; border: 1px solid var(--fl-line) !important; }
+body:not(.print-preview-page) :where(.danger-ghost) { background: var(--fl-red-soft) !important; color: #a63c4c !important; border-color: #f3cbd0 !important; }
+body:not(.print-preview-page) :where(button,.primary,.ghost,.danger-ghost,.save-btn,.modal-close,.back-btn):hover { filter: brightness(1.025); }
+body:not(.print-preview-page) :where(button,.primary,.ghost,.danger-ghost,.save-btn,.modal-close,.back-btn):active { transform: translateY(1px); }
+body:not(.print-preview-page) :where(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+  min-width: 0; max-width: 100%; min-height: 44px; border: 1px solid #cbdfe7 !important; border-radius: 12px !important;
+  background: var(--fl-surface-soft) !important; color: var(--fl-ink) !important; font: 500 15px/1.5 Vazirmatn,Tahoma,sans-serif !important;
+  padding: 10px 12px !important; box-shadow: none !important;
+}
+body:not(.print-preview-page) textarea { min-height: 92px; }
+body:not(.print-preview-page) :where(input,select,textarea):focus { outline: 2px solid var(--fl-teal) !important; outline-offset: 1px; border-color: var(--fl-teal) !important; }
+body:not(.print-preview-page) :where(input[type="checkbox"],input[type="radio"]) { accent-color: var(--fl-teal); }
+body:not(.print-preview-page) table { border-collapse: separate; border-spacing: 0; width: 100%; }
+body:not(.print-preview-page) :where(th,td) { border-color: var(--fl-line) !important; }
+body:not(.print-preview-page) th { background: var(--fl-surface-soft); color: var(--fl-muted) !important; font-weight: 700; }
+body:not(.print-preview-page) td { color: var(--fl-ink); }
+body:not(.print-preview-page) :where(.modal-overlay,.confirm-overlay,.drawer-overlay,.compare-overlay) { background: rgba(10, 31, 43, .48) !important; backdrop-filter: blur(4px); }
+body:not(.print-preview-page) :where(.modal-box,.confirm-box) { background: var(--fl-surface) !important; }
+body:not(.print-preview-page) :where(.result-card) { background: linear-gradient(135deg, var(--fl-teal-soft), var(--fl-surface)) !important; border-color: #bde7eb !important; }
+body:not(.print-preview-page) :where(.status-badge.pass,.badge.pass,.pass) { background: var(--fl-green-soft); color: #16875f; }
+body:not(.print-preview-page) :where(.status-badge.fail,.badge.fail,.fail) { background: var(--fl-red-soft); color: #a63c4c; }
+body:not(.print-preview-page) :where(.status-badge.pending,.pending) { background: var(--fl-amber-soft); color: #94650c; }
+body:not(.print-preview-page) .announcement { background: var(--fl-amber-soft) !important; color: #74520b !important; border: 1px solid #f2dfac !important; border-radius: 14px !important; padding: 12px 15px !important; box-shadow: none !important; }
+body:not(.print-preview-page) .app-view { background: var(--fl-bg) !important; }
+body:not(.print-preview-page) .app-view-bar { background: var(--fl-surface) !important; border-bottom: 1px solid var(--fl-line) !important; box-shadow: 0 4px 16px rgba(27,86,111,.04); padding: 12px 16px !important; }
+body:not(.print-preview-page) .app-view-bar .back-btn { background: var(--fl-teal-soft) !important; color: var(--fl-teal-deep) !important; border: 1px solid var(--fl-line) !important; width: 42px; height: 42px; }
+body:not(.print-preview-page) .app-view-title { font-size: 16px !important; color: var(--fl-ink) !important; }
+body:not(.print-preview-page) .app-view iframe { background: var(--fl-bg) !important; }
+body:not(.print-preview-page) .copyright { border-color: var(--fl-line) !important; }
+body:not(.print-preview-page) .section-label { color: var(--fl-ink) !important; }
+body:not(.print-preview-page) .field-unit { color: var(--fl-muted) !important; }
+body:not(.print-preview-page) .progress-bar { background: var(--fl-bg-soft) !important; }
+body:not(.print-preview-page) .progress-fill { background: linear-gradient(90deg,var(--fl-teal),#62d1ce) !important; }
+
+/* Phase A dashboard shell */
+#homeScreen.fl-app-shell {
+  display: grid;
+  grid-template-columns: 258px minmax(0, 1fr);
+  width: 100%; max-width: none; min-height: 100vh; margin: 0; padding: 0 !important;
+  gap: 0; align-items: stretch; background: transparent;
+}
+.fl-sidebar { position: sticky; top: 0; align-self: start; height: 100vh; min-height: 640px; padding: 26px 18px 18px; background: rgba(255,255,255,.88); border-left: 1px solid var(--fl-line); display: flex; flex-direction: column; gap: 26px; z-index: 5; backdrop-filter: blur(18px); }
+:root[data-theme="dark"] .fl-sidebar { background: rgba(25,55,67,.95); }
+.fl-brand { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 0 5px; }
+.fl-brand-mark { width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center; color: white; background: linear-gradient(145deg,#29c6ce,#078d9c); box-shadow: 0 9px 20px rgba(22,183,196,.22); flex: 0 0 auto; }
+.fl-brand-mark svg { width: 34px; height: 34px; }
+.fl-brand-copy { min-width: 0; }
+.fl-brand-title { font-size: 21px; line-height: 1.15; font-weight: 900; letter-spacing: -.04em; color: var(--fl-primary); white-space: nowrap; }
+.fl-brand-sub { font-family: Arial,sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .08em; color: var(--fl-muted); margin-top: 5px; white-space: nowrap; }
+.fl-nav { display: flex; flex-direction: column; gap: 7px; }
+.fl-nav-caption { padding: 0 12px 5px; color: var(--fl-muted); font-size: 11px; font-weight: 800; }
+.fl-nav-item { appearance: none; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 11px 13px; text-align: right; text-decoration: none; color: var(--fl-ink); background: transparent !important; border: 1px solid transparent !important; border-radius: 14px !important; font: 700 13px/1.5 Vazirmatn,Tahoma,sans-serif; cursor: pointer; }
+.fl-nav-item svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--fl-muted); }
+.fl-nav-item:hover { background: var(--fl-surface-soft) !important; border-color: var(--fl-line) !important; }
+.fl-nav-item.active { background: linear-gradient(105deg,#2bc4cd,#0daab9) !important; color: #fff !important; border-color: transparent !important; box-shadow: 0 8px 18px rgba(22,183,196,.18) !important; }
+.fl-nav-item.active svg { color: #fff; }
+.fl-nav-separator { height: 1px; background: var(--fl-line); margin: 9px 8px; }
+.fl-sidebar-footer { margin-top: auto; display: flex; align-items: center; gap: 10px; border: 1px solid var(--fl-line); background: var(--fl-surface); border-radius: 16px; padding: 12px; }
+.fl-user-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--fl-teal-soft); display: grid; place-items: center; color: var(--fl-teal-deep); flex: 0 0 auto; }
+.fl-user-avatar svg { width: 20px; height: 20px; }
+.fl-user-copy { min-width: 0; flex: 1; }
+.fl-user-title { font-size: 12px; font-weight: 800; }
+.fl-user-sub { font-size: 10px; color: var(--fl-muted); margin-top: 1px; }
+.fl-main { min-width: 0; padding: clamp(18px, 2.8vw, 34px); max-width: 1760px; width: 100%; margin-inline: auto; }
+.fl-page-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 25px; min-width: 0; }
+.fl-welcome { min-width: 0; }
+.fl-eyebrow { color: var(--fl-teal-deep); font-size: 11px; font-weight: 800; letter-spacing: .02em; margin-bottom: 4px; }
+.fl-welcome h1 { margin: 0; font-size: clamp(22px,2vw,30px); line-height: 1.3; font-weight: 900; color: var(--fl-primary); letter-spacing: -.035em; }
+.fl-welcome p { margin: 6px 0 0; font-size: 13px; color: var(--fl-muted); font-weight: 500; }
+.fl-header-actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.fl-date-chip { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--fl-line); border-radius: 15px; background: rgba(255,255,255,.8); color: var(--fl-ink); min-width: 170px; }
+:root[data-theme="dark"] .fl-date-chip { background: var(--fl-surface); }
+.fl-date-chip svg { width: 23px; height: 23px; color: var(--fl-teal-deep); flex: 0 0 auto; }
+.fl-date-weekday { font-size: 11px; font-weight: 800; }
+.fl-date-value { font-size: 10px; color: var(--fl-muted); margin-top: 1px; }
+.fl-icon-action { width: 44px; height: 44px; display: grid; place-items: center; background: var(--fl-surface) !important; color: var(--fl-teal-deep) !important; border: 1px solid var(--fl-line) !important; border-radius: 14px !important; cursor: pointer; }
+.fl-icon-action svg { width: 20px; height: 20px; }
+.fl-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 26px 0 13px; }
+.fl-section-title { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 16px; font-weight: 900; color: var(--fl-primary); }
+.fl-section-title svg { width: 20px; height: 20px; color: var(--fl-teal-deep); }
+.fl-section-hint { color: var(--fl-muted); font-size: 11px; }
+.fl-stat-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+.fl-stat-card { position: relative; overflow: hidden; display: flex; align-items: center; gap: 13px; min-width: 0; min-height: 122px; padding: 19px; background: var(--fl-surface); border: 1px solid var(--fl-line); border-radius: 21px; box-shadow: var(--fl-shadow); }
+.fl-stat-icon { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 17px; flex: 0 0 auto; }
+.fl-stat-icon svg { width: 27px; height: 27px; }
+.fl-stat-icon.cyan { background: var(--fl-teal-soft); color: var(--fl-teal-deep); }
+.fl-stat-icon.green { background: var(--fl-green-soft); color: #16875f; }
+.fl-stat-icon.amber { background: var(--fl-amber-soft); color: #a36e09; }
+.fl-stat-icon.violet { background: var(--fl-violet-soft); color: var(--fl-violet); }
+.fl-stat-copy { min-width: 0; }
+.fl-stat-value { font-size: clamp(23px,2.2vw,31px); line-height: 1.2; font-weight: 900; color: var(--fl-primary); font-variant-numeric: tabular-nums; }
+.fl-stat-label { color: var(--fl-muted); font-size: 11px; line-height: 1.6; margin-top: 5px; font-weight: 600; }
+.fl-stat-note { font-size: 10px; color: var(--fl-teal-deep); margin-top: 7px; }
+.fl-tools-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+.fl-tool-card { min-width: 0; width: 100%; display: flex; flex-direction: column; align-items: flex-start; text-align: right; padding: 20px 19px 17px !important; background: var(--fl-surface) !important; border: 1px solid var(--fl-line) !important; border-radius: 21px !important; color: var(--fl-ink) !important; cursor: pointer; }
+.fl-tool-card:hover { transform: translateY(-3px); border-color: #b7e3e8 !important; box-shadow: var(--fl-shadow-hover) !important; }
+.fl-tool-icon { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; align-self: center; margin-bottom: 14px; }
+.fl-tool-icon svg { width: 31px; height: 31px; }
+.fl-tool-icon.cyan { background: var(--fl-blue-soft); color: #2796cf; }
+.fl-tool-icon.mint { background: var(--fl-green-soft); color: #22ae9a; }
+.fl-tool-icon.violet { background: var(--fl-violet-soft); color: #7968d7; }
+.fl-tool-icon.orange { background: #fff0e6; color: #e58b4a; }
+.fl-tool-title { font-size: 14px; font-weight: 900; line-height: 1.5; width: 100%; }
+.fl-tool-desc { font-size: 11px; color: var(--fl-muted); line-height: 1.8; font-weight: 500; margin-top: 5px; min-height: 38px; width: 100%; }
+.fl-tool-foot { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 13px; }
+.fl-tool-foot span { font-size: 10px; color: var(--fl-muted); font-weight: 700; }
+.fl-tool-arrow { width: 29px; height: 29px; border-radius: 50%; display: grid; place-items: center; color: var(--fl-teal-deep); background: var(--fl-teal-soft); }
+.fl-tool-arrow svg { width: 16px; height: 16px; }
+.fl-lower-grid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(300px,.85fr); gap: 17px; margin-top: 19px; }
+.fl-panel { min-width: 0; padding: 20px; background: var(--fl-surface); border: 1px solid var(--fl-line); border-radius: 22px; box-shadow: var(--fl-shadow); }
+.fl-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+.fl-panel-title { margin: 0; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 9px; color: var(--fl-primary); }
+.fl-panel-title svg { width: 19px; height: 19px; color: var(--fl-teal-deep); }
+.fl-panel-sub { color: var(--fl-muted); font-size: 10px; margin-top: 4px; }
+.fl-activity-list { display: flex; flex-direction: column; }
+.fl-activity-item { display: grid; grid-template-columns: 38px minmax(0,1fr) auto; align-items: center; gap: 11px; padding: 12px 0; border-top: 1px solid var(--fl-line); min-width: 0; }
+.fl-activity-item:first-child { border-top: 0; }
+.fl-activity-icon { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--fl-teal-soft); color: var(--fl-teal-deep); }
+.fl-activity-icon svg { width: 19px; height: 19px; }
+.fl-activity-copy { min-width: 0; }
+.fl-activity-title { font-size: 12px; font-weight: 800; line-height: 1.5; color: var(--fl-ink); }
+.fl-activity-detail { font-size: 10px; color: var(--fl-muted); line-height: 1.7; margin-top: 2px; overflow-wrap: anywhere; }
+.fl-activity-time { font-size: 9px; color: var(--fl-muted); white-space: nowrap; }
+.fl-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 155px; padding: 20px; text-align: center; color: var(--fl-muted); font-size: 12px; }
+.fl-empty svg { width: 30px; height: 30px; color: #7abec7; }
+.fl-empty strong { color: var(--fl-ink); font-size: 12px; }
+.fl-chart-bars { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 9px; align-items: end; min-height: 176px; padding: 10px 0 0; border-bottom: 1px solid var(--fl-line); background: repeating-linear-gradient(to bottom, transparent 0, transparent 39px, var(--fl-line) 40px, transparent 41px); }
+.fl-chart-day { display: flex; flex-direction: column; justify-content: end; align-items: center; gap: 8px; height: 164px; min-width: 0; }
+.fl-chart-count { font-size: 10px; color: var(--fl-muted); font-variant-numeric: tabular-nums; }
+.fl-chart-track { width: min(28px,80%); height: 112px; display: flex; align-items: end; border-radius: 8px 8px 2px 2px; background: rgba(22,183,196,.07); overflow: hidden; }
+.fl-chart-bar { width: 100%; min-height: 0; border-radius: 8px 8px 2px 2px; background: linear-gradient(180deg,#50d0d5,#16b7c4); transition: height .3s ease; }
+.fl-chart-label { font-size: 9px; color: var(--fl-muted); white-space: nowrap; }
+.fl-chart-legend { display: flex; align-items: center; gap: 7px; color: var(--fl-muted); font-size: 10px; margin-top: 13px; }
+.fl-legend-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fl-teal); }
+.fl-backup-panel { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 18px; padding: 17px 20px; border: 1px solid #c9e8ed; background: linear-gradient(110deg,var(--fl-teal-soft),var(--fl-surface)); border-radius: 20px; }
+.fl-backup-copy { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.fl-backup-icon { width: 43px; height: 43px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 14px; color: var(--fl-teal-deep); background: var(--fl-surface); }
+.fl-backup-icon svg { width: 22px; height: 22px; }
+.fl-backup-title { font-size: 12px; font-weight: 900; }
+.fl-backup-desc { font-size: 10px; color: var(--fl-muted); line-height: 1.7; margin-top: 3px; }
+.fl-backup-actions { display: flex; gap: 8px; flex: 0 0 auto; }
+.fl-backup-actions button { min-height: 40px; padding: 8px 13px; font-size: 11px; }
+.fl-footer-note { color: var(--fl-muted); font-size: 10px; text-align: center; line-height: 1.8; padding: 18px 8px 4px; }
+.fl-footer-note a { color: var(--fl-teal-deep); text-decoration: none; }
+
+
+/* Shared treatment for legacy subpage structures; page-specific flows remain intact. */
+body:not(.print-preview-page) main:not(.fl-main):not(.paper) {
+  width: min(calc(100% - 28px), 860px) !important;
+  max-width: 860px !important;
+  margin: clamp(18px, 4vh, 42px) auto !important;
+  padding: clamp(18px, 3.5vw, 34px) !important;
+  background: var(--fl-surface) !important;
+  color: var(--fl-ink) !important;
+  border: 1px solid var(--fl-line) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--fl-shadow) !important;
+}
+body:not(.print-preview-page) :where(.hero,.hero-panel) {
+  background: linear-gradient(125deg, var(--fl-surface), var(--fl-teal-soft)) !important;
+  color: var(--fl-ink) !important;
+  border: 1px solid var(--fl-line) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--fl-shadow) !important;
+}
+body:not(.print-preview-page) :where(.hero h1,.hero h2,.hero .hero-greet,.hero-panel h1,.hero-panel h2,.hero-panel .hero-greet) { color: var(--fl-primary) !important; }
+body:not(.print-preview-page) :where(.hero p,.hero .hero-sub,.hero-panel p,.hero-panel .hero-sub) { color: var(--fl-muted) !important; }
+body:not(.print-preview-page) :where(.hero-eyebrow,.hero .hero-eyebrow) { color: var(--fl-teal-deep) !important; }
+body:not(.print-preview-page) :where(.hero-headline,.hero-price-value) { color: var(--fl-primary) !important; }
+body:not(.print-preview-page) .hero-headline.amber { color: #a36e09 !important; }
+body:not(.print-preview-page) :where(.hero-price-label,.hero-sub) { color: var(--fl-muted) !important; }
+body:not(.print-preview-page) .hero-divider { background: var(--fl-line) !important; }
+body:not(.print-preview-page) .hero-batch { background: var(--fl-surface-soft) !important; color: var(--fl-muted) !important; border-color: var(--fl-line) !important; }
+body:not(.print-preview-page) .hero-wave { display: none !important; }
+body:not(.print-preview-page) :where(.stat-card,.stat-pill,.stat-pills .stat-pill,.stat-tile,.kpi-card) {
+  background: var(--fl-surface) !important;
+  color: var(--fl-ink) !important;
+  border: 1px solid var(--fl-line) !important;
+  border-radius: 17px !important;
+  box-shadow: var(--fl-shadow) !important;
+}
+body:not(.print-preview-page) :where(.field,.form-field,.input-group,.form-group) { min-width: 0; }
+body:not(.print-preview-page) :where(.field label,.form-field label,.input-group label,.form-group label) { color: var(--fl-muted) !important; font-weight: 700 !important; }
+body:not(.print-preview-page) :where(.section-title,.panel-title,.block-title) { color: var(--fl-primary) !important; }
+body:not(.print-preview-page) :where(.chip,.pill,.badge,.status-pill) { border-radius: 999px !important; }
+body:not(.print-preview-page) :where(.list-row,.history-row,.record-row,.order-row) { border-color: var(--fl-line) !important; }
+
+/* Print preview: style only its on-screen controls; never change A5 paper geometry. */
+@media screen {
+  body.print-preview-page { background: #eef6f9; color: #17354b; }
+  body.print-preview-page .toolbar { max-width: 900px; padding: 18px 16px 12px; }
+  body.print-preview-page .toolbar h1 { color: #17354b; font-weight: 900; }
+  body.print-preview-page .toolbar button, body.print-preview-page .toolbar a.btn { border: 1px solid #dcebf1; border-radius: 12px; box-shadow: none; background: #16b7c4; color: #fff; }
+  body.print-preview-page .toolbar a.btn { background: #fff; color: #17354b; }
+  body.print-preview-page .note { max-width: 900px; color: #688393; }
+  body.print-preview-page .paper { box-shadow: 0 10px 30px rgba(27,86,111,.18); }
+}
+@media (max-width: 1100px) {
+  .fl-stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .fl-tools-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  #homeScreen.fl-app-shell { display: block; }
+  .fl-sidebar { position: relative; height: auto; min-height: 0; padding: 14px 14px 9px; gap: 12px; border-left: 0; border-bottom: 1px solid var(--fl-line); }
+  .fl-brand { padding: 0 2px; }
+  .fl-brand-mark { width: 42px; height: 42px; border-radius: 13px; }
+  .fl-brand-mark svg { width: 27px; height: 27px; }
+  .fl-brand-title { font-size: 18px; }
+  .fl-brand-sub { font-size: 8px; }
+  .fl-nav { flex-direction: row; gap: 7px; overflow-x: auto; padding: 1px 0 5px; scrollbar-width: thin; }
+  .fl-nav-caption,.fl-nav-separator,.fl-sidebar-footer { display: none; }
+  .fl-nav-item { width: auto; min-width: max-content; min-height: 40px; padding: 8px 11px; gap: 7px; font-size: 11px; }
+  .fl-nav-item svg { width: 17px; height: 17px; }
+  .fl-main { padding: 18px 14px 28px; }
+  .fl-page-header { align-items: flex-start; flex-direction: column; gap: 13px; margin-bottom: 20px; }
+  .fl-header-actions { width: 100%; }
+  .fl-date-chip { flex: 1; min-width: 0; }
+  .fl-icon-action { flex: 0 0 42px; }
+  .fl-stat-grid { gap: 10px; }
+  .fl-stat-card { min-height: 98px; padding: 13px; gap: 10px; border-radius: 17px; }
+  .fl-stat-icon { width: 43px; height: 43px; border-radius: 13px; }
+  .fl-stat-icon svg { width: 23px; height: 23px; }
+  .fl-stat-value { font-size: 23px; }
+  .fl-stat-label { font-size: 10px; }
+  .fl-section-head { margin-top: 23px; }
+  .fl-tools-grid { gap: 10px; }
+  .fl-tool-card { padding: 15px 13px 13px !important; border-radius: 17px !important; }
+  .fl-tool-icon { width: 52px; height: 52px; margin-bottom: 11px; }
+  .fl-tool-icon svg { width: 26px; height: 26px; }
+  .fl-tool-title { font-size: 12px; }
+  .fl-tool-desc { font-size: 10px; min-height: 48px; }
+  .fl-tool-foot { margin-top: 9px; }
+  .fl-lower-grid { grid-template-columns: minmax(0,1fr); gap: 13px; margin-top: 15px; }
+  .fl-panel { padding: 16px; border-radius: 18px; }
+  .fl-backup-panel { align-items: flex-start; flex-direction: column; gap: 13px; padding: 15px; }
+  .fl-backup-actions { width: 100%; }
+  .fl-backup-actions button { flex: 1; }
+  .fl-activity-item { grid-template-columns: 34px minmax(0,1fr); gap: 9px; }
+  .fl-activity-time { grid-column: 2; }
+}
+@media (max-width: 390px) {
+  .fl-stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .fl-stat-card { align-items: flex-start; flex-direction: column; }
+  .fl-stat-icon { width: 37px; height: 37px; }
+  .fl-stat-value { font-size: 21px; }
+  .fl-tool-desc { min-height: 58px; }
+  .fl-chart-bars { gap: 4px; }
+  .fl-chart-label { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media print {
+  body:not(.print-preview-page) { background: #fff !important; }
+  body:not(.print-preview-page) .fl-sidebar, body:not(.print-preview-page) .fl-header-actions { display: none !important; }
+}
+
+/* ----- foodlab-operations-ui.css ----- */
+/* QC Toolbox — FoodLab Phase E shared operational UI. Visual-only overrides. */
+@media screen {
+  body.foodlab-orders-page,
+  body.foodlab-checklist-page,
+  body.foodlab-backup-page {
+    background: radial-gradient(ellipse at 76% -12%, rgba(22,183,196,.12), transparent 34%), var(--fl-bg, #f1f8fb) !important;
+    color: var(--fl-ink, #17354b) !important;
+    font-family: Vazirmatn, Tahoma, sans-serif !important;
+  }
+
+  /* Orders / export statistics */
+  body.foodlab-orders-page { padding: 0 18px 110px !important; }
+  body.foodlab-orders-page .frame {
+    display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:18px;
+    width:min(100%,1180px); max-width:1180px; margin:0 auto; padding:24px 0 120px;
+  }
+  body.foodlab-orders-page .top-title { grid-column:1/-1; margin:0; color:var(--fl-primary); font-size:clamp(22px,2.5vw,29px); font-weight:900; line-height:1.5; }
+  body.foodlab-orders-page .hero-panel {
+    grid-column:1/-1; margin:0; padding:clamp(20px,3vw,30px); overflow:hidden;
+    background:linear-gradient(120deg,#087e8b 0%,#16b7c4 64%,#5bcfd2 100%) !important;
+    border:1px solid rgba(255,255,255,.45)!important; border-radius:26px!important; box-shadow:var(--fl-shadow)!important;
+  }
+  body.foodlab-orders-page .hero-top { margin-bottom:22px; }
+  body.foodlab-orders-page .hero-avatar { border:1px solid rgba(255,255,255,.7); box-shadow:none; background:rgba(255,255,255,.18); color:#fff; }
+  body.foodlab-orders-page .hero-greet { color:#fff; font-size:clamp(18px,2vw,22px); }
+  body.foodlab-orders-page .hero-sub { color:rgba(255,255,255,.88); }
+  body.foodlab-orders-page .stat-pills { gap:12px; }
+  body.foodlab-orders-page .stat-pill { background:rgba(255,255,255,.96); border:1px solid rgba(255,255,255,.6); border-radius:17px; box-shadow:none; }
+  body.foodlab-orders-page .pill-chip { background:var(--fl-teal-soft); border:0; }
+  body.foodlab-orders-page .section-title { grid-column:1/-1; margin:0 0 -8px; color:var(--fl-primary); font-size:18px; font-weight:900; }
+  body.foodlab-orders-page .settings-list { grid-column:1/-1; margin:0; overflow:hidden; background:var(--fl-surface); border:1px solid var(--fl-line)!important; border-radius:20px!important; box-shadow:var(--fl-shadow)!important; }
+  body.foodlab-orders-page .settings-row { border-color:var(--fl-line)!important; }
+  body.foodlab-orders-page .row-chip { background:var(--fl-teal-soft); color:var(--fl-teal-deep); border:0; }
+  body.foodlab-orders-page .settings-row.danger .row-chip { background:var(--fl-red-soft); color:#a63c4c; }
+  body.foodlab-orders-page .settings-row.danger .row-title { color:#a63c4c; }
+  body.foodlab-orders-page .params-body { padding-top:2px; }
+  body.foodlab-orders-page .config-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body.foodlab-orders-page .field input,
+  body.foodlab-orders-page .order-fields input,
+  body.foodlab-orders-page .order-fields select,
+  body.foodlab-orders-page .pallet-override-input {
+    min-height:44px; width:100%; min-width:0; padding:10px 12px;
+    border:1px solid #cbdfe7!important; border-radius:12px!important;
+    background:var(--fl-surface-soft)!important; color:var(--fl-ink)!important;
+    font:500 14px/1.5 Vazirmatn,Tahoma,sans-serif!important; box-shadow:none!important;
+  }
+  body.foodlab-orders-page .field input:focus,
+  body.foodlab-orders-page .order-fields input:focus,
+  body.foodlab-orders-page .order-fields select:focus { outline:2px solid var(--fl-teal)!important; outline-offset:1px; }
+  body.foodlab-orders-page #ordersSection { grid-column:span 7; }
+  body.foodlab-orders-page #resultsSection { grid-column:span 5; }
+  body.foodlab-orders-page #historySection,
+  body.foodlab-orders-page footer.note { grid-column:1/-1; }
+  body.foodlab-orders-page .panel-card { min-width:0; margin:0; padding:clamp(16px,2vw,24px); background:var(--fl-surface)!important; border:1px solid var(--fl-line)!important; border-radius:22px!important; box-shadow:var(--fl-shadow)!important; }
+  body.foodlab-orders-page .panel-card h2 { color:var(--fl-primary); font-size:17px; font-weight:900; margin-bottom:16px; }
+  body.foodlab-orders-page .order-card { min-width:0; padding:15px; background:var(--fl-surface-soft)!important; border:1px solid var(--fl-line)!important; border-radius:17px!important; }
+  body.foodlab-orders-page .order-index { background:var(--fl-teal-soft); color:var(--fl-teal-deep); border:0; }
+  body.foodlab-orders-page .order-fields { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  body.foodlab-orders-page .order-fields label,
+  body.foodlab-orders-page .field label { color:var(--fl-muted); font-size:12px; font-weight:700; }
+  body.foodlab-orders-page .row-del { width:36px;height:36px; border:1px solid var(--fl-line)!important; border-radius:11px!important; background:var(--fl-red-soft)!important; color:#a63c4c!important; }
+  body.foodlab-orders-page .qc-details { border-top:1px solid var(--fl-line); }
+  body.foodlab-orders-page .check-label { background:#fff; border:1px solid var(--fl-line); border-radius:12px; }
+  body.foodlab-orders-page .toolbar { gap:9px; }
+  body.foodlab-orders-page button.primary,
+  body.foodlab-orders-page button.ghost { min-height:44px; border-radius:12px!important; box-shadow:none!important; font:700 13px/1.4 Vazirmatn,Tahoma,sans-serif!important; padding:11px 14px; }
+  body.foodlab-orders-page button.primary { background:var(--fl-teal)!important; border:1px solid var(--fl-teal)!important; color:#fff!important; }
+  body.foodlab-orders-page button.ghost { background:var(--fl-surface-soft)!important; border:1px solid var(--fl-line)!important; color:var(--fl-ink)!important; }
+  body.foodlab-orders-page .stat { background:var(--fl-surface-soft); border:1px solid var(--fl-line); border-radius:14px; }
+  body.foodlab-orders-page .stat.highlight { background:var(--fl-green-soft); border-color:#cceee0; }
+  body.foodlab-orders-page .stat .k { color:var(--fl-muted); }
+  body.foodlab-orders-page .stat .v { color:var(--fl-primary); font-family:Vazirmatn,Tahoma,sans-serif; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  body.foodlab-orders-page .stat.highlight .v { color:#16875f; }
+  body.foodlab-orders-page .group { background:var(--fl-surface-soft); border:1px solid var(--fl-line); border-radius:15px; }
+  body.foodlab-orders-page .pallet-bar { border:0; background:var(--fl-bg-soft); height:9px; }
+  body.foodlab-orders-page .pallet-bar-fill { border-radius:99px; background:linear-gradient(90deg,var(--fl-teal),#60d2d0); }
+  body.foodlab-orders-page .history-entry { background:var(--fl-surface-soft); border:1px solid var(--fl-line); border-radius:15px; }
+  body.foodlab-orders-page .history-actions button { min-height:36px; border:1px solid var(--fl-line); border-radius:9px; background:#fff; color:var(--fl-muted); }
+  body.foodlab-orders-page .bottom-nav { width:min(92vw,480px); bottom:12px; padding:8px; border:1px solid var(--fl-line)!important; border-radius:20px!important; background:rgba(255,255,255,.94)!important; box-shadow:0 8px 28px rgba(20,70,90,.15)!important; backdrop-filter:blur(12px); }
+  body.foodlab-orders-page .nav-item { border:0!important; box-shadow:none!important; }
+  body.foodlab-orders-page .nav-item.active { background:var(--fl-teal)!important; color:#fff!important; }
+  body.foodlab-orders-page footer.note { color:var(--fl-muted); line-height:1.9; }
+
+  /* Checklists / inspection records */
+  body.foodlab-checklist-page { padding:0 16px 36px!important; }
+  body.foodlab-checklist-page .shell { width:min(100%,1000px); max-width:1000px!important; padding:clamp(16px,3vw,30px) 0 60px!important; }
+  body.foodlab-checklist-page .topbar { padding:16px 18px; border:1px solid var(--fl-line)!important; border-radius:21px!important; box-shadow:var(--fl-shadow)!important; margin-bottom:22px; }
+  body.foodlab-checklist-page .icon-badge { background:var(--fl-teal-soft)!important; color:var(--fl-teal-deep)!important; border:0!important; box-shadow:none!important; border-radius:15px!important; }
+  body.foodlab-checklist-page .brand-title h1 { color:var(--fl-primary); font-size:22px; font-weight:900; }
+  body.foodlab-checklist-page .brand-title p { color:var(--fl-muted); }
+  body.foodlab-checklist-page #homeScreen:not(.hidden) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  body.foodlab-checklist-page #homeScreen > .topbar { grid-column:1/-1; }
+  body.foodlab-checklist-page .entry-card,
+  body.foodlab-checklist-page .tpl-card { min-width:0; padding:18px; margin:0 0 12px; background:var(--fl-surface)!important; border:1px solid var(--fl-line)!important; border-radius:20px!important; box-shadow:var(--fl-shadow)!important; }
+  body.foodlab-checklist-page .entry-icon,
+  body.foodlab-checklist-page .tpl-chip { background:var(--fl-teal-soft)!important; color:var(--fl-teal-deep)!important; border:0!important; border-radius:15px!important; }
+  body.foodlab-checklist-page .entry-title,
+  body.foodlab-checklist-page .tpl-name { color:var(--fl-primary); font-size:15px; font-weight:900; }
+  body.foodlab-checklist-page .entry-sub,
+  body.foodlab-checklist-page .tpl-sub { color:var(--fl-muted); line-height:1.8; }
+  body.foodlab-checklist-page .entry-count { background:var(--fl-blue-soft); color:#287eaf; border:0; }
+  body.foodlab-checklist-page .entry-arrow { background:var(--fl-teal-soft); color:var(--fl-teal-deep); border:0; }
+  body.foodlab-checklist-page .card { min-height:0!important; margin-bottom:15px!important; padding:clamp(16px,2.5vw,24px)!important; background:var(--fl-surface)!important; border:1px solid var(--fl-line)!important; border-radius:20px!important; box-shadow:var(--fl-shadow)!important; }
+  body.foodlab-checklist-page .card-label { color:var(--fl-muted); font-size:12px; font-weight:800; }
+  body.foodlab-checklist-page .add-row input,
+  body.foodlab-checklist-page .editor-name-input,
+  body.foodlab-checklist-page .editor-item-row input { min-width:0; width:100%; min-height:44px; background:var(--fl-surface-soft)!important; border:1px solid #cbdfe7!important; border-radius:12px!important; color:var(--fl-ink)!important; font:500 14px/1.5 Vazirmatn,Tahoma,sans-serif!important; box-shadow:none!important; }
+  body.foodlab-checklist-page .add-row button { min-width:46px; min-height:44px; width:auto; border:0!important; border-radius:12px!important; background:var(--fl-teal)!important; color:#fff!important; box-shadow:none!important; }
+  body.foodlab-checklist-page .progress-bar { height:8px; border:0; background:var(--fl-bg-soft)!important; }
+  body.foodlab-checklist-page .progress-fill { border-radius:99px; background:linear-gradient(90deg,var(--fl-teal),#5ccfce)!important; }
+  body.foodlab-checklist-page .progress-text { color:var(--fl-muted); }
+  body.foodlab-checklist-page .progress-text.done { color:#16875f; }
+  body.foodlab-checklist-page .check-item { padding:13px 3px; gap:10px; }
+  body.foodlab-checklist-page .check-item + .check-item { border-top:1px solid var(--fl-line)!important; }
+  body.foodlab-checklist-page .check-box { width:28px;height:28px; border:1.5px solid #a9c6d1; border-radius:9px; background:var(--fl-surface-soft); }
+  body.foodlab-checklist-page .check-input:checked + .check-box { background:var(--fl-teal)!important; border-color:var(--fl-teal)!important; }
+  body.foodlab-checklist-page .check-text { color:var(--fl-ink); font-size:14px; line-height:1.8; }
+  body.foodlab-checklist-page .order-btn { min-height:26px; border:1px solid var(--fl-line)!important; border-radius:7px!important; background:var(--fl-surface-soft)!important; color:var(--fl-muted)!important; }
+  body.foodlab-checklist-page .toolbar { gap:9px; }
+  body.foodlab-checklist-page button.primary,
+  body.foodlab-checklist-page button.ghost,
+  body.foodlab-checklist-page button.danger-ghost { min-height:44px; border-radius:12px!important; box-shadow:none!important; font:700 13px/1.5 Vazirmatn,Tahoma,sans-serif!important; padding:11px 14px; }
+  body.foodlab-checklist-page button.primary { background:var(--fl-teal)!important; border:1px solid var(--fl-teal)!important; color:#fff!important; }
+  body.foodlab-checklist-page button.ghost { background:var(--fl-surface-soft)!important; border:1px solid var(--fl-line)!important; color:var(--fl-ink)!important; }
+  body.foodlab-checklist-page button.danger-ghost { background:var(--fl-red-soft)!important; border:1px solid #f3cbd0!important; color:#a63c4c!important; }
+  body.foodlab-checklist-page .new-tpl-btn { min-height:48px; border:1px dashed #9dcfd7!important; border-radius:16px!important; background:var(--fl-teal-soft)!important; color:var(--fl-teal-deep)!important; }
+  body.foodlab-checklist-page .empty-note { color:var(--fl-muted); }
+  body.foodlab-checklist-page .confirm-box { padding:22px!important; border:1px solid var(--fl-line)!important; border-radius:20px!important; box-shadow:var(--fl-shadow)!important; }
+
+  /* Backup and restore */
+  body.foodlab-backup-page { min-height:100vh; padding:clamp(14px,4vw,38px)!important; }
+  body.foodlab-backup-page main { width:min(100%,780px)!important; max-width:780px!important; margin:0 auto!important; padding:clamp(20px,4vw,34px)!important; background:var(--fl-surface)!important; border:1px solid var(--fl-line)!important; border-radius:25px!important; box-shadow:var(--fl-shadow)!important; }
+  body.foodlab-backup-page main h1 { display:flex; align-items:center; gap:12px; color:var(--fl-primary); font-size:clamp(21px,3vw,28px); line-height:1.5; margin:0 0 10px; }
+  body.foodlab-backup-page main h1::before { content:'↕'; display:grid; place-items:center; width:48px;height:48px; flex:none; border-radius:15px; background:var(--fl-teal-soft); color:var(--fl-teal-deep); font-size:25px; }
+  body.foodlab-backup-page main p { color:var(--fl-muted); line-height:1.9; }
+  body.foodlab-backup-page main hr { border:0; border-top:1px solid var(--fl-line); margin:22px 0; }
+  body.foodlab-backup-page main button { min-height:46px; padding:11px 16px!important; margin:6px 6px 6px 0; border:1px solid var(--fl-teal)!important; border-radius:12px!important; background:var(--fl-teal)!important; color:#fff!important; font:700 13px/1.5 Vazirmatn,Tahoma,sans-serif!important; box-shadow:none!important; }
+  body.foodlab-backup-page main button:disabled { background:var(--fl-surface-soft)!important; color:#91a5af!important; border-color:var(--fl-line)!important; }
+  body.foodlab-backup-page main a { min-height:44px; padding:11px 15px!important; margin-top:14px; border:1px solid var(--fl-line)!important; border-radius:12px!important; background:var(--fl-surface-soft)!important; color:var(--fl-ink)!important; text-decoration:none; }
+  body.foodlab-backup-page main input[type=file] { display:block; width:100%; padding:12px!important; border:1px dashed #a7cbd5!important; border-radius:13px!important; background:var(--fl-surface-soft)!important; }
+  body.foodlab-backup-page #status { margin-top:14px; color:var(--fl-ink); line-height:1.9; overflow-wrap:anywhere; }
+  body.foodlab-backup-page #status:empty { display:none; }
+  body.foodlab-backup-page #status:not(:empty) { padding:14px 16px; border:1px solid var(--fl-line); border-radius:14px; background:var(--fl-surface-soft); }
+  body.foodlab-backup-page main small { display:block; padding:13px 15px; border:1px solid #f0dfb2; border-radius:13px; background:var(--fl-amber-soft); color:#795d18; line-height:1.9; }
+
+  :root[data-theme="dark"] body.foodlab-orders-page .panel-card,
+  :root[data-theme="dark"] body.foodlab-checklist-page .card,
+  :root[data-theme="dark"] body.foodlab-backup-page main { background:var(--fl-surface)!important; }
+}
+
+@media screen and (min-width:850px) {
+  body.foodlab-checklist-page #homeScreen:not(.hidden) > .entry-card { min-height:160px; }
+}
+@media screen and (max-width:760px) {
+  body.foodlab-orders-page { padding:0 12px 100px!important; }
+  body.foodlab-orders-page .frame { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; padding:14px 0 115px; }
+  body.foodlab-orders-page .top-title,
+  body.foodlab-orders-page .hero-panel,
+  body.foodlab-orders-page .section-title,
+  body.foodlab-orders-page .settings-list,
+  body.foodlab-orders-page #ordersSection,
+  body.foodlab-orders-page #resultsSection,
+  body.foodlab-orders-page #historySection,
+  body.foodlab-orders-page footer.note { grid-column:1/-1; }
+  body.foodlab-orders-page .hero-panel { padding:18px 15px; border-radius:21px!important; }
+  body.foodlab-orders-page .hero-greet { font-size:17px; }
+  body.foodlab-orders-page .hero-sub { font-size:12px; }
+  body.foodlab-orders-page .stat-pills { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  body.foodlab-orders-page .stat-pill { padding:11px 10px; gap:8px; }
+  body.foodlab-orders-page .pill-chip { width:32px;height:32px; }
+  body.foodlab-orders-page .pill-num { font-size:17px; }
+  body.foodlab-orders-page .pill-label { font-size:10px; }
+  body.foodlab-orders-page .panel-card { padding:15px; border-radius:18px!important; }
+  body.foodlab-orders-page .order-fields { grid-template-columns:minmax(0,1fr); }
+  body.foodlab-orders-page .config-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body.foodlab-orders-page .summary-strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body.foodlab-orders-page .stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body.foodlab-orders-page .bottom-nav { bottom:9px; }
+  body.foodlab-checklist-page { padding:0 12px 30px!important; }
+  body.foodlab-checklist-page .shell { padding:14px 0 50px!important; }
+  body.foodlab-checklist-page #homeScreen { grid-template-columns:minmax(0,1fr); gap:11px; }
+  body.foodlab-checklist-page #homeScreen > .topbar { margin-bottom:6px; padding:13px; }
+  body.foodlab-checklist-page .entry-card { padding:15px; margin-bottom:0; }
+  body.foodlab-checklist-page .card { padding:16px!important; }
+  body.foodlab-checklist-page .add-row { gap:8px; }
+  body.foodlab-checklist-page .add-row input { min-width:0; }
+  body.foodlab-checklist-page .toolbar button { flex:1 1 100%; }
+  body.foodlab-backup-page { padding:14px!important; }
+  body.foodlab-backup-page main { padding:20px!important; border-radius:20px!important; }
+  body.foodlab-backup-page main button { width:100%; margin:6px 0; }
+  body.foodlab-backup-page main a { display:block; text-align:center; }
+}
+@media screen and (max-width:360px) {
+  body.foodlab-orders-page .stat-pills,
+  body.foodlab-orders-page .summary-strip,
+  body.foodlab-orders-page .stat-grid,
+  body.foodlab-orders-page .config-grid { grid-template-columns:minmax(0,1fr); }
+  body.foodlab-checklist-page .add-row { flex-wrap:wrap; }
+  body.foodlab-checklist-page .add-row input { flex:1 1 100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  body.foodlab-orders-page *, body.foodlab-checklist-page *, body.foodlab-backup-page * { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
+}
+
+
+/* QC Toolbox — Phase F: screenshot-driven mobile corrections. */
+@media screen {
+  /* Export/order screen: preserve readable contrast in the teal hero. */
+  body.foodlab-orders-page .hero-panel .hero-greet {
+    color: #ffffff !important;
+    text-shadow: 0 1px 1px rgba(0, 48, 62, .12);
+  }
+  body.foodlab-orders-page .hero-panel .hero-sub {
+    color: rgba(255,255,255,.96) !important;
+  }
+  body.foodlab-orders-page .hero-panel .hero-avatar {
+    color: #ffffff !important;
+  }
+
+  /* A details element is a block/accordion; only its summary should be flex. */
+  body.foodlab-orders-page details.settings-row {
+    display: block !important;
+    padding: 0 !important;
+  }
+  body.foodlab-orders-page details.settings-row > summary {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    padding: 16px !important;
+    width: 100%;
+  }
+  body.foodlab-orders-page details.settings-row > .params-body {
+    display: block !important;
+    width: 100%;
+    padding: 0 16px 18px !important;
+  }
+  body.foodlab-orders-page .config-grid { min-width: 0; }
+
+  /* Keep fixed navigation clear of the Netlify badge; reserve scroll space below. */
+  body.foodlab-orders-page .frame { padding-bottom: 205px !important; }
+  body.foodlab-orders-page .bottom-nav {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 30 !important;
+  }
+
+  /* Backup page: custom Persian file chooser, with the native input still accessible. */
+  body.foodlab-backup-page .backup-file-picker {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 100%;
+    margin: 12px 0 16px;
+    padding: 12px;
+    border: 1px dashed #a7cbd5;
+    border-radius: 15px;
+    background: var(--fl-surface-soft);
+  }
+  body.foodlab-backup-page .backup-file-picker label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 15px;
+    border-radius: 11px;
+    background: var(--fl-teal) !important;
+    color: #fff !important;
+    font: 700 13px/1.5 Vazirmatn,Tahoma,sans-serif;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+  body.foodlab-backup-page .backup-file-picker #fileName {
+    flex: 1 1 150px;
+    min-width: 0;
+    color: var(--fl-muted);
+    font: 600 12px/1.8 Vazirmatn,Tahoma,sans-serif;
+    overflow-wrap: anywhere;
+  }
+  body.foodlab-backup-page .backup-file-picker input[type="file"] {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0,0,0,0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+  body.foodlab-backup-page .backup-file-picker:focus-within {
+    outline: 3px solid rgba(22,183,196,.25);
+    outline-offset: 2px;
+  }
+  body.foodlab-backup-page #status { overflow-wrap: anywhere; }
+}
+
+@media screen and (max-width: 760px) {
+  /* Specificity intentionally beats #homeScreen:not(.hidden) desktop grid. */
+  body.foodlab-checklist-page #homeScreen:not(.hidden) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 11px !important;
+  }
+  body.foodlab-checklist-page #homeScreen:not(.hidden) > .entry-card {
+    grid-column: 1 / -1 !important;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+  }
+  body.foodlab-checklist-page .entry-body { min-width: 0; }
+  body.foodlab-checklist-page .entry-title { font-size: 16px !important; line-height: 1.6 !important; overflow-wrap: normal; word-break: normal; }
+  body.foodlab-checklist-page .entry-sub { font-size: 12.5px !important; line-height: 1.75 !important; overflow-wrap: break-word; word-break: normal; }
+  body.foodlab-checklist-page { padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)) !important; }
+  body.foodlab-checklist-page .shell { padding-bottom: 130px !important; }
+
+  body.foodlab-orders-page .hero-panel { background: linear-gradient(120deg,#087e8b 0%,#16aab6 64%,#3abfc5 100%) !important; }
+  body.foodlab-orders-page .hero-panel .hero-sub { font-size: 13px !important; line-height: 1.7; }
+  body.foodlab-orders-page .config-grid { grid-template-columns: minmax(0,1fr) !important; gap: 12px !important; }
+  body.foodlab-orders-page .field label { line-height: 1.7; }
+  body.foodlab-orders-page .field input { min-height: 46px; }
+  body.foodlab-orders-page .bottom-nav { width: min(92vw, 480px); }
+
+  body.foodlab-backup-page { padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)) !important; }
+  body.foodlab-backup-page main { padding: 18px !important; }
+  body.foodlab-backup-page .backup-file-picker { align-items: stretch; flex-direction: column; }
+  body.foodlab-backup-page .backup-file-picker label { width: 100%; }
+  body.foodlab-backup-page .backup-file-picker #fileName { width: 100%; flex-basis: auto; text-align: center; }
+}
+
+@media screen and (min-width: 761px) {
+  body.foodlab-backup-page .backup-file-picker { flex-wrap: nowrap; }
+}
+
+
+/* QC Toolbox — Phase G: final mobile footer clearance and keyboard focus. */
+@media screen {
+  /* Keep the last backup-page action scrollable above the floating hosting badge. */
+  body.foodlab-backup-page main > p:last-child {
+    margin-bottom: 104px !important;
+  }
+  body.foodlab-backup-page main > p:last-child a {
+    width: 100%;
+    text-align: center;
+  }
+  /* Visible keyboard focus without changing click/touch behavior. */
+  body.foodlab-backup-page main button:focus-visible,
+  body.foodlab-backup-page main a:focus-visible,
+  body.foodlab-backup-page .backup-file-picker label:focus-visible,
+  body.foodlab-orders-page .bottom-nav a:focus-visible,
+  body.foodlab-checklist-page button:focus-visible,
+  body.foodlab-checklist-page a:focus-visible {
+    outline: 3px solid rgba(8,126,139,.48) !important;
+    outline-offset: 3px !important;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  body.foodlab-backup-page { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important; }
+  body.foodlab-backup-page main { margin-bottom: 18px !important; }
+  body.foodlab-backup-page main > p:last-child { margin-bottom: 112px !important; }
+}
+
+/* ----- foodlab-polish-phaseH.css ----- */
+/* QC Toolbox / FoodLab — Phase H final visual polish.
+   Presentation and accessibility only. No calculation, storage, auth, or print-template logic. */
+
+@media screen {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-bottom: 120px; }
+  body:not(.print-preview-page) { text-rendering: optimizeLegibility; }
+  :where(button, a, input, select, textarea, [role="button"]) { touch-action: manipulation; }
+  :where(button, a, [role="button"], input, select, textarea):focus-visible {
+    outline: 3px solid rgba(22, 183, 196, .62) !important;
+    outline-offset: 3px !important;
+  }
+  :where(button, input, select, textarea)[disabled], button:disabled {
+    cursor: not-allowed !important;
+    opacity: .62;
+    filter: saturate(.72);
+  }
+  :where(input, select, textarea)[aria-invalid="true"] {
+    border-color: #d75d6c !important;
+    box-shadow: 0 0 0 3px rgba(215, 93, 108, .10) !important;
+  }
+  ::selection { background: #b9edf0; color: #123c4a; }
+
+  /* Main workspace: calmer rhythm and readable small-screen labels. */
+  #homeScreen.fl-app-shell .fl-stat-card,
+  #homeScreen.fl-app-shell .fl-tool-card,
+  #homeScreen.fl-app-shell .fl-panel {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #homeScreen.fl-app-shell .fl-stat-card { border-radius: 19px; }
+  #homeScreen.fl-app-shell .fl-tool-card { min-height: 100%; }
+  #homeScreen.fl-app-shell .fl-tool-title { line-height: 1.65; }
+  #homeScreen.fl-app-shell .fl-tool-desc { line-height: 1.8; }
+  #homeScreen.fl-app-shell .fl-panel-title { line-height: 1.6; }
+  #homeScreen.fl-app-shell .fl-activity-time { font-variant-numeric: tabular-nums; }
+
+  /* Admin login and admin workspace use the same soft FoodLab surfaces. */
+  #gate {
+    background: radial-gradient(ellipse at 50% 0%, rgba(22,183,196,.14), transparent 52%), var(--fl-bg) !important;
+  }
+  #gate .gate-box {
+    width: min(100%, 400px);
+    padding: clamp(22px, 5vw, 32px) !important;
+    border: 1px solid var(--fl-line) !important;
+    border-radius: 24px !important;
+    background: var(--fl-surface) !important;
+    box-shadow: var(--fl-shadow) !important;
+  }
+  #gate .gate-box .ic {
+    width: 56px; height: 56px;
+    border: 0 !important;
+    border-radius: 17px !important;
+    background: var(--fl-teal-soft) !important;
+    color: var(--fl-teal-deep) !important;
+  }
+  #gate .gate-box h2 { color: var(--fl-primary); font-size: 21px; line-height: 1.5; }
+  #gate .gate-box p { font-size: 13px; line-height: 1.9; }
+  #gate .gate-box input { min-height: 48px; border: 1px solid var(--fl-line) !important; border-radius: 13px !important; background: var(--fl-surface-soft) !important; }
+  #gate .gate-box button { min-height: 48px; border: 1px solid var(--fl-teal) !important; border-radius: 13px !important; background: var(--fl-teal) !important; box-shadow: none !important; }
+  #dash.shell { width: min(100%, 900px); max-width: 900px !important; padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important; }
+  #dash .topbar { align-items: center; gap: 14px; padding: 16px 18px; }
+  #dash .topbar h1 { font-size: clamp(20px, 3vw, 25px); line-height: 1.45; }
+  #dash .topbar p { line-height: 1.8; }
+  #dash .panel { padding: clamp(16px, 2.5vw, 24px) !important; }
+  #dash .panel h3 { font-size: 16px; line-height: 1.6; }
+  #dash .panel .sub { font-size: 12px; line-height: 1.8; }
+  #dash .price-fields { gap: 12px; }
+  #dash .price-fields input { min-height: 46px; border: 1px solid var(--fl-line) !important; border-radius: 11px !important; }
+  #dash .save-btn { min-height: 48px; border: 1px solid var(--fl-teal) !important; border-radius: 13px !important; background: var(--fl-teal) !important; box-shadow: none !important; }
+  #dash .toast { border: 1px solid rgba(255,255,255,.3) !important; border-radius: 14px !important; box-shadow: 0 10px 26px rgba(12,70,83,.18) !important; }
+
+  /* Lab calculations: input/output hierarchy and readable supporting notes. */
+  .fl-lab-hero { border-radius: 25px; }
+  .fl-lab-fields .field-row label { font-size: 12px; line-height: 1.8; }
+  .fl-lab-constant-note, .fl-lab-sop-note { font-size: 12px !important; line-height: 1.9 !important; }
+  .fl-lab-range-copy small, .fl-lab-range-hint { font-size: 11px; line-height: 1.9; }
+  .fl-lab-history-section .history-entry { font-size: 12.5px; }
+  .fl-lab-actions button { min-height: 46px; }
+
+  /* Production / expiry: avoid tiny helper text on the phone while keeping date layout intact. */
+  body.foodlab-production-page .field label { font-size: 11.5px !important; line-height: 1.65; }
+  body.foodlab-production-page .page-subtitle { font-size: 12px; }
+  body.foodlab-production-page .production-note { font-size: 10.5px !important; }
+  body.foodlab-production-page .hero-sub { font-size: 11px !important; line-height: 1.8; }
+  body.foodlab-production-page .hero-price-label { font-size: 10px !important; line-height: 1.6; }
+  body.foodlab-production-page .hero-price-value { font-size: clamp(13px, 2vw, 22px) !important; }
+  body.foodlab-production-page .hero-price-value.pending { font-size: 12px !important; }
+  body.foodlab-production-page .hero-batch { font-size: 10.5px !important; }
+  body.foodlab-production-page .badge-label { font-size: 9px !important; line-height: 1.6; }
+  body.foodlab-production-page .activity-text { font-size: 11px !important; line-height: 1.8; }
+  body.foodlab-production-page .hero-actions button,
+  body.foodlab-production-page .compare-open-btn,
+  body.foodlab-production-page #officialPrintOpen,
+  body.foodlab-production-page #officialPrintShift { min-height: 44px; }
+  body.foodlab-production-page .drawer { box-shadow: -12px 0 32px rgba(15, 55, 68, .16); }
+
+  /* Orders: clearer microcopy, steady number alignment, and safer floating navigation. */
+  body.foodlab-orders-page .pill-label { font-size: 11px !important; line-height: 1.65; }
+  body.foodlab-orders-page .hero-sub { font-size: 12.5px !important; line-height: 1.8; }
+  body.foodlab-orders-page .order-fields label,
+  body.foodlab-orders-page .field label { font-size: 12px !important; line-height: 1.7; }
+  body.foodlab-orders-page .stat .k { font-size: 11px; line-height: 1.7; }
+  body.foodlab-orders-page .stat .v { font-variant-numeric: tabular-nums; }
+  body.foodlab-orders-page .merged-note,
+  body.foodlab-orders-page footer.note { font-size: 11.5px; line-height: 1.9; }
+  body.foodlab-orders-page .bottom-nav { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important; }
+  body.foodlab-orders-page .nav-item { min-width: 44px; min-height: 44px; border-radius: 12px !important; }
+
+  /* Checklists: better scanability for template cards and inspection tasks. */
+  body.foodlab-checklist-page .entry-title { font-size: 16px !important; line-height: 1.65 !important; }
+  body.foodlab-checklist-page .entry-sub { font-size: 13px !important; line-height: 1.85 !important; }
+  body.foodlab-checklist-page .entry-count { font-size: 11px; line-height: 1.6; }
+  body.foodlab-checklist-page .check-text { font-size: 14px; line-height: 1.85; }
+  body.foodlab-checklist-page .check-item { min-height: 50px; }
+  body.foodlab-checklist-page .progress-text { font-size: 11px; line-height: 1.8; }
+
+  /* Backup and restore: readable security notice and obvious file-validation feedback. */
+  body.foodlab-backup-page main > p { font-size: 14px; line-height: 1.95; }
+  body.foodlab-backup-page main small { font-size: 12px; line-height: 1.95; }
+  body.foodlab-backup-page #status:not(:empty) { font-size: 13px; line-height: 1.9; }
+  body.foodlab-backup-page .backup-file-picker label { min-height: 46px; }
+
+  /* Print-preview chrome only. The official A5 paper and its print geometry are untouched. */
+  body.print-preview-page .toolbar { gap: 10px; }
+  body.print-preview-page .toolbar button,
+  body.print-preview-page .toolbar a.btn { min-height: 44px; font-family: Vazirmatn, Tahoma, sans-serif; }
+  body.print-preview-page .note { border: 1px solid var(--fl-line); border-radius: 13px; background: rgba(255,255,255,.78); }
+}
+
+@media screen and (max-width: 760px) {
+  #homeScreen.fl-app-shell .fl-nav-item { min-height: 42px; padding: 8px 10px; font-size: 11px; }
+  #homeScreen.fl-app-shell .fl-welcome p { font-size: 11.5px; -webkit-line-clamp: 2; line-height: 1.7; }
+  #homeScreen.fl-app-shell .fl-tool-title { font-size: 12px; }
+  #homeScreen.fl-app-shell .fl-tool-desc { font-size: 10px; min-height: 36px; }
+  #homeScreen.fl-app-shell .fl-tool-foot span { font-size: 10px; }
+  #homeScreen.fl-app-shell .fl-stat-label { font-size: 9.5px; line-height: 1.6; }
+  #homeScreen.fl-app-shell .fl-section-hint { font-size: 10px; }
+
+  #dash .topbar { align-items: flex-start; }
+  #dash .topbar > div:first-child { min-width: 0; }
+  #dash .topbar p { font-size: 11px; }
+  #dash .panel .sub { font-size: 12px; }
+
+  body.foodlab-production-page .page-subtitle { font-size: 11.5px; }
+  body.foodlab-production-page .hero-sub { font-size: 10.5px !important; }
+  body.foodlab-production-page .hero-price-label { font-size: 9.5px !important; }
+  body.foodlab-production-page .hero-price-value { font-size: 13.5px !important; }
+  body.foodlab-production-page .hero-price-value.pending { font-size: 11px !important; }
+  body.foodlab-production-page .hero-batch { font-size: 10px !important; }
+  body.foodlab-production-page .activity-text { font-size: 10.5px !important; }
+  body.foodlab-production-page .badge-label { font-size: 9px !important; }
+
+  body.foodlab-orders-page .bottom-nav { max-width: calc(100vw - 24px); }
+  body.foodlab-orders-page .pill-label { font-size: 10.5px !important; }
+  body.foodlab-checklist-page .entry-card { gap: 12px; }
+  body.foodlab-checklist-page .entry-sub { font-size: 12.5px !important; }
+  body.foodlab-backup-page main > p { font-size: 13.5px; }
+  body.foodlab-backup-page main small { font-size: 11.5px; }
+}
+
+@media screen and (max-width: 390px) {
+  #homeScreen.fl-app-shell .fl-tool-desc { font-size: 10px; min-height: 40px; }
+  #homeScreen.fl-app-shell .fl-stat-label { font-size: 9px; }
+  #dash .price-fields { flex-direction: column; }
+  #dash .price-fields input { font-size: 16px !important; }
+  body.foodlab-orders-page .bottom-nav { gap: 4px; }
+  body.foodlab-checklist-page .entry-title { font-size: 15px !important; }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Phase H contrast pass: primary actions and filled navigation must remain legible. */
+@media screen {
+  body:not(.print-preview-page) :where(.primary, .save-btn, button.primary, button.save-btn) {
+    background: #087e8b !important;
+    border-color: #087e8b !important;
+    color: #ffffff !important;
+  }
+  #homeScreen.fl-app-shell .fl-nav-item.active {
+    background: linear-gradient(110deg, #0a6f7a, #087e8b) !important;
+    color: #ffffff !important;
+  }
+  #gate .gate-box button,
+  #dash .save-btn { background: #087e8b !important; border-color: #087e8b !important; color: #ffffff !important; }
+  body.foodlab-production-page .hero-actions button#prodToday,
+  body.foodlab-production-page .admin-open-btn,
+  body.foodlab-production-page .compare-open-btn,
+  body.foodlab-production-page #officialPrintOpen {
+    background: #087e8b !important; border-color: #087e8b !important; color: #ffffff !important;
+  }
+  body.foodlab-orders-page .hero-panel {
+    background: linear-gradient(120deg, #0a6f7a 0%, #087e8b 64%, #0a6f7a 100%) !important;
+  }
+  body.foodlab-orders-page button.primary,
+  body.foodlab-checklist-page button.primary,
+  body.foodlab-backup-page main button,
+  body.foodlab-backup-page .backup-file-picker label,
+  body.print-preview-page .toolbar button {
+    background: #087e8b !important; border-color: #087e8b !important; color: #ffffff !important;
+  }
+  body.foodlab-orders-page .nav-item.active { background: #087e8b !important; color: #ffffff !important; }
+}
+@media screen {
+  body .fl-lab-actions .primary {
+    background: #087e8b !important;
+    border-color: #087e8b !important;
+    color: #ffffff !important;
+  }
+}
+
+/* ----- foodlab-accessibility-phaseI.css ----- */
+/* QC Toolbox Phase I — consistent accessible light/dark palette, screen only. */
+@media screen {
+  :root:not([data-theme="dark"]){
+    color-scheme:light;
+    --fl-bg:#e8f0f3;--fl-bg-soft:#dce9ed;--fl-surface:#f7fafb;--fl-surface-soft:#eef5f7;
+    --fl-ink:#183540;--fl-muted:#496671;--fl-line:#b9cfd7;--fl-primary:#163f50;
+    --fl-teal:#087f8b;--fl-teal-deep:#076874;--fl-teal-soft:#d4ecee;
+    --bg:#e8f0f3!important;--bg-2:#dce9ed!important;--paper:#f7fafb!important;
+    --ink:#183540!important;--muted:#496671!important;--line:#b9cfd7!important;
+    --shadow:0 9px 24px rgba(18,55,70,.11)!important;
+    --shadow-sm:0 3px 12px rgba(18,55,70,.09)!important;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --fl-bg:#101c25;--fl-bg-soft:#192b36;--fl-surface:#203340;--fl-surface-soft:#293e4b;
+    --fl-ink:#f0f6f8;--fl-muted:#bfd0d9;--fl-line:#4a6470;--fl-primary:#f0f8fa;
+    --fl-teal:#1b98a8;--fl-teal-deep:#8be7e7;--fl-teal-soft:#214955;
+    --fl-blue-soft:#263e56;--fl-green-soft:#214637;--fl-amber-soft:#463d26;--fl-red-soft:#482e36;
+    --bg:#101c25!important;--bg-2:#192b36!important;--paper:#203340!important;
+    --ink:#f0f6f8!important;--muted:#bfd0d9!important;--line:#4a6470!important;
+    --green-soft:#214637!important;--teal-soft:#214955!important;--blue-soft:#263e56!important;
+    --yellow-soft:#463d26!important;--shadow:0 12px 30px rgba(0,0,0,.3)!important;
+    --shadow-sm:0 4px 18px rgba(0,0,0,.22)!important;
+  }
+  html,body { color:var(--fl-ink); }
+  body:not(.print-preview-page) { background-color:var(--fl-bg)!important; }
+  /* Remove glaring white surfaces and preserve text contrast in both modes. */
+  body:not(.print-preview-page) :where(.card,.panel,.panel-card,.entry-card,.result-card,.stat,.stat-card,.fl-stat-card,.fl-tool-card,.fl-panel,.info-pill,.today-strip,.topbar,.gate-box,.modal-box,.confirm-box,.drawer,.fl-sidebar-footer,.history-entry,.check-item,.section-card,.calculator-card,.glass-card) {
+    border-color:var(--fl-line)!important;
+  }
+  body:not(.print-preview-page) :where(input:not([type="checkbox"]):not([type="radio"]),select,textarea){
+    background:var(--fl-surface-soft)!important;color:var(--fl-ink)!important;border-color:var(--fl-line)!important;
+    -webkit-text-fill-color:var(--fl-ink);
+  }
+  body:not(.print-preview-page) :where(input,textarea)::placeholder {color:var(--fl-muted)!important;opacity:1}
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.card,.panel,.panel-card,.entry-card,.result-card,.stat,.stat-card,.fl-stat-card,.fl-tool-card,.fl-panel,.info-pill,.today-strip,.topbar,.gate-box,.modal-box,.confirm-box,.drawer,.history-entry,.check-item,.section-card,.calculator-card,.glass-card,.backup-file-picker) {
+    background:var(--fl-surface)!important;color:var(--fl-ink)!important;
+  }
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.card,.panel,.panel-card,.entry-card,.result-card,.stat,.stat-card,.fl-tool-card,.fl-panel,.gate-box,.history-entry,.check-item,.section-card,.calculator-card) :where(h1,h2,h3,h4,p,span,label,strong,small) {color:inherit}
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.muted,.sub,.hint,.subtitle,.helper,.help-text,.card p,.fl-tool-desc,.field label,.fl-stat-label,small){color:var(--fl-muted)!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(table,tbody,tr,td,th){border-color:var(--fl-line)!important;color:var(--fl-ink)}
+  :root[data-theme="dark"] body:not(.print-preview-page) th{background:var(--fl-surface-soft)!important;color:var(--fl-ink)!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.result-card,.entry-card,.fl-stat-card,.fl-tool-card,.check-item) {box-shadow:var(--fl-shadow-sm)!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.fl-sidebar){background:#192c38!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.app-view,.app-view-bar){background:var(--fl-bg)!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.fl-tool-card,.fl-tool-card:visited){color:var(--fl-ink)!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.fl-tool-card .fl-tool-desc,.card p){color:var(--fl-muted)!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.primary,.save-btn,.modal-close:not(.modal-secondary),.fl-nav-item.active){background:#126e7d!important;color:#fff!important;border-color:#258da0!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.ghost,.modal-secondary,.card-tag,.card-arrow,.entry-icon){background:var(--fl-surface-soft)!important;color:var(--fl-ink)!important;border-color:var(--fl-line)!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.announcement){background:var(--fl-amber-soft)!important;color:#fae4a7!important;border-color:#73633f!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.status-badge.pass,.badge.pass,.pass){background:var(--fl-green-soft)!important;color:#a4eac9!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.status-badge.fail,.badge.fail,.fail){background:var(--fl-red-soft)!important;color:#ffc4cb!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.status-badge.pending,.pending){background:var(--fl-amber-soft)!important;color:#f4d493!important}
+  /* Legacy pages frequently use fixed white inline surfaces. Scope to page containers, not prints or color-coded buttons. */
+  :root[data-theme="dark"] body.foodlab-production-page :where(.main-card,.form-card,.summary-card,.result-box,.history-card,.modal-content,.hero-price,.stats-card),
+  :root[data-theme="dark"] body.foodlab-orders-page :where(.main-card,.form-card,.summary-card,.result-box,.history-card,.modal-content,.stat,.hero-card),
+  :root[data-theme="dark"] body.foodlab-checklist-page :where(.main-card,.form-card,.summary-card,.result-box,.history-card,.modal-content),
+  :root[data-theme="dark"] body.foodlab-backup-page main {background:var(--fl-surface)!important;color:var(--fl-ink)!important;border-color:var(--fl-line)!important}
+  :root[data-theme="dark"] body.foodlab-backup-page a {background:var(--fl-surface-soft)!important;color:var(--fl-ink)!important}
+  /* Readable controls for legacy surfaces (do not recolor buttons with semantic warning/error styles). */
+  :root[data-theme="dark"] body:not(.print-preview-page) :where(.info-pill,.today-strip,.panel,.card,.result-card,.entry-card) :where(.n,.v,.value,.result-value){color:var(--fl-ink)!important}
+  body:not(.print-preview-page) :where(a,button):focus-visible {outline:3px solid #0b8997!important;outline-offset:3px}
+  .qc-quick-actions {position:relative;z-index:50;display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap;padding:9px clamp(12px,3vw,26px);background:var(--fl-surface);border-bottom:1px solid var(--fl-line);color:var(--fl-ink);font:700 13px/1.5 Vazirmatn,Tahoma,sans-serif;}
+  .qc-quick-actions a,.qc-quick-actions button {min-height:40px!important;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;border-radius:11px!important;border:1px solid var(--fl-line)!important;background:var(--fl-surface-soft)!important;color:var(--fl-ink)!important;padding:7px 14px!important;box-shadow:none!important;font:700 13px/1.5 Vazirmatn,Tahoma,sans-serif!important;cursor:pointer}
+  .qc-quick-actions a:hover,.qc-quick-actions button:hover {background:var(--fl-teal-soft)!important}
+  .qc-quick-actions button[aria-pressed="true"]{border-color:var(--fl-teal)!important}
+  @media(max-width:520px){.qc-quick-actions{padding:7px 10px}.qc-quick-actions a,.qc-quick-actions button{min-height:42px!important}}
+}
+@media print {.qc-quick-actions{display:none!important}}
+
+/* ----- foodlab-theme-repair-phaseJ.css ----- */
+/* QC Toolbox Phase J: cross-page theme contrast repair. Screen UI only, never change printed A5 documents. */
+@media screen {
+  :root:not([data-theme="dark"]){
+    --fl-bg:#e6eef2; --fl-bg-soft:#dae6ec; --fl-surface:#f4f8fa; --fl-surface-soft:#eaf1f5;
+    --fl-ink:#18313e; --fl-muted:#49616c; --fl-line:#aebfc8; --fl-primary:#143c4d;
+    --fl-teal:#096b78; --fl-teal-deep:#075965; --fl-teal-soft:#d6e9eb;
+    --fl-blue-soft:#dce8f1;--fl-green-soft:#d9ece4;--fl-amber-soft:#f6ecd2;--fl-red-soft:#f3dfe2;
+    --fl-shadow:0 6px 22px rgba(18,43,56,.10);--fl-shadow-sm:0 3px 12px rgba(18,43,56,.08);
+  }
+  :root[data-theme="dark"]{
+    --fl-bg:#101922;--fl-bg-soft:#172633;--fl-surface:#20303d;--fl-surface-soft:#293c49;
+    --fl-ink:#edf4f7;--fl-muted:#c0d0d9;--fl-line:#516977;--fl-primary:#edf4f7;
+    --fl-teal:#188999;--fl-teal-deep:#81dae4;--fl-teal-soft:#254751;
+    --fl-blue-soft:#263e52;--fl-green-soft:#224536;--fl-amber-soft:#4a3c29;--fl-red-soft:#502e37;
+    --fl-shadow:0 8px 22px rgba(0,0,0,.3);--fl-shadow-sm:0 4px 12px rgba(0,0,0,.25);
+  }
+  html {color-scheme:light}
+  html[data-theme="dark"]{color-scheme:dark}
+  body:not(.print-preview-page){background:var(--fl-bg)!important;color:var(--fl-ink)!important}
+  /* Common light/bright panels in older tool-specific CSS. */
+  body:not(.print-preview-page) :is(.topbar,.panel,.panel-card,.card,.stat,.stat-card,.fl-stat-card,.fl-panel,.fl-tool-card,.info-pill,.today-strip,.entry-card,.result-card,.main-card,.form-card,.summary-card,.history-card,.history-entry,.calculator-card,.section-card,.modal-content,.modal-box,.confirm-box,.gate-box,.glass-card,.check-item,.fl-lab-history-section .history-entry,.fl-lab-history-section .history-empty,.fl-backup-panel){
+    background:var(--fl-surface)!important; background-image:none!important; color:var(--fl-ink)!important;
+    border-color:var(--fl-line)!important;box-shadow:var(--fl-shadow-sm)!important;
+  }
+  body:not(.print-preview-page) :is(.result-card,.fl-backup-panel,.fl-lab-result,.result-box){
+    background:var(--fl-teal-soft)!important;background-image:none!important;
+    color:var(--fl-ink)!important;border-color:var(--fl-line)!important;
+  }
+  body:not(.print-preview-page) :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){
+    background:var(--fl-surface-soft)!important;background-image:none!important;
+    color:var(--fl-ink)!important;-webkit-text-fill-color:var(--fl-ink)!important;
+    border:1px solid var(--fl-line)!important;
+  }
+  body:not(.print-preview-page) :is(input,textarea)::placeholder{color:var(--fl-muted)!important;opacity:1}
+  body:not(.print-preview-page) :is(.fl-lab-history-section .history-empty,.muted,.hint,.sub,.subtitle,.helper,.help-text,.fl-stat-label,.fl-tool-desc){color:var(--fl-muted)!important}
+  body:not(.print-preview-page) :is(.topbar,.panel,.panel-card,.card,.entry-card,.result-card,.main-card,.form-card,.summary-card,.history-card,.calculator-card,.section-card,.modal-content,.modal-box,.confirm-box,.gate-box,.check-item) :is(h1,h2,h3,h4,legend,label,strong){color:var(--fl-ink)!important}
+  body:not(.print-preview-page) table{color:var(--fl-ink)!important;border-color:var(--fl-line)!important}
+  body:not(.print-preview-page) :is(td,th){border-color:var(--fl-line)!important}
+  body:not(.print-preview-page) th{background:var(--fl-surface-soft)!important;color:var(--fl-ink)!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :is(.card-arrow,.card-tag,.entry-icon,.fl-tool-icon,.ghost,.modal-secondary,.fl-sidebar-footer){background:var(--fl-surface-soft)!important;color:var(--fl-ink)!important;border-color:var(--fl-line)!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :is(.fl-sidebar,.drawer,.app-view,.app-view-bar){background:#192b38!important;color:var(--fl-ink)!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :is(.primary,.save-btn,button.primary,button.save-btn,.fl-nav-item.active,.nav-item.active){background:#14788a!important;background-image:none!important;color:#fff!important;border-color:#3196a5!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :is(.announcement){background:var(--fl-amber-soft)!important;color:#f5dbab!important;border-color:#8d784d!important}
+  :root[data-theme="dark"] body:not(.print-preview-page) :is(a:not(.primary),button:not(.primary):not(.save-btn)):focus-visible{outline:3px solid #64c9d4!important;outline-offset:2px}
+  /* Home cards: prevent low-contrast pale icon text and over-bright white surface. */
+  :root[data-theme="dark"] body.qc-is-index :is(.card,.info-pill,.today-strip,.topbar,.fl-panel,.fl-tool-card){background:var(--fl-surface)!important;color:var(--fl-ink)!important}
+  :root[data-theme="dark"] body.qc-is-index :is(.card p,.fl-tool-desc,.fl-stat-label){color:var(--fl-muted)!important}
+  :root[data-theme="dark"] body.qc-is-index :is(.card-arrow,.card-tag){background:#2a4c57!important;color:#b8edf1!important}
+  /* Maintain print controls on screen, but preserve the paper itself and print output. */
+  body.print-preview-page .qc-quick-actions {background:var(--fl-surface)!important}
+}
+@media print{
+  .qc-quick-actions{display:none!important}
+}
+
+/* ----- foodlab-theme-repair-phaseK.css ----- */
+/* QC Toolbox Phase K — targeted laboratory night mode and no hamburger on subpages.
+   Screen only. Print layout remains unchanged. */
+@media screen {
+  html[data-theme="dark"] body .fl-lab-hero,
+  html[data-theme="dark"] body .fl-lab-section,
+  html[data-theme="dark"] body .fl-lab-test-grid .test-card,
+  html[data-theme="dark"] body .fl-lab-count,
+  html[data-theme="dark"] body .fl-lab-detail-header .back-btn,
+  html[data-theme="dark"] body .fl-lab-history-section .history-entry,
+  html[data-theme="dark"] body .fl-lab-history-section .history-empty {
+    background:#203340 !important;
+    background-image:none !important;
+    color:#eff6fa !important;
+    border-color:#506b78 !important;
+    box-shadow:0 5px 18px rgba(0,0,0,.20) !important;
+  }
+  html[data-theme="dark"] body .fl-lab-result-section {
+    background:#214652 !important;
+    background-image:none !important;
+    border-color:#418695 !important;
+    color:#eff8fb !important;
+  }
+  html[data-theme="dark"] body .fl-lab-result-section .result-sec-item {
+    background:#203a46 !important;
+    color:#eff8fb !important;
+    border-color:#4b7280 !important;
+  }
+  html[data-theme="dark"] body .fl-lab-result-section :is(.result-value,.result-value .unit,.result-label,.result-sec-value,.fl-lab-eyebrow) {
+    color:#f1fbff !important;
+    -webkit-text-fill-color:#f1fbff !important;
+  }
+  html[data-theme="dark"] body .fl-lab-result-section :is(.result-sec-label,.fl-lab-inline-status.pending,.result-value.pending) {
+    color:#c6dce5 !important;
+    -webkit-text-fill-color:#c6dce5 !important;
+  }
+  html[data-theme="dark"] body .fl-lab-result-section .fl-lab-inline-status.fail{color:#ffb5bd !important}
+  html[data-theme="dark"] body .fl-lab-result-section .fl-lab-inline-status.pass{color:#9ceacb !important}
+  html[data-theme="dark"] body .fl-lab-hero-mark,
+  html[data-theme="dark"] body .fl-lab-test-grid .test-icon,
+  html[data-theme="dark"] body .fl-lab-result-icon,
+  html[data-theme="dark"] body .fl-lab-range-symbol,
+  html[data-theme="dark"] body .fl-lab-step {background:#2d515e !important;color:#abf0f2 !important}
+  html[data-theme="dark"] body .fl-lab-test-grid .test-card:nth-child(2) .test-icon {background:#324967 !important}
+  html[data-theme="dark"] body .fl-lab-test-grid .test-arrow,
+  html[data-theme="dark"] body .fl-lab-actions .ghost,
+  html[data-theme="dark"] body .fl-lab-range-toggle .range-chevron {background:#2b4552 !important;color:#edf7fa !important;border-color:#537282 !important}
+  html[data-theme="dark"] body .fl-lab-fields .field-input-wrap,
+  html[data-theme="dark"] body .fl-lab-fields .field-input-wrap:focus-within {
+    background:#172934 !important;border-color:#637f8b !important;
+  }
+  html[data-theme="dark"] body .fl-lab-fields :is(input,input:focus) {color:#f4fbff !important;-webkit-text-fill-color:#f4fbff !important;background:transparent !important;border:0 !important}
+  html[data-theme="dark"] body .fl-lab-constant-note {background:#213d48 !important;color:#c0e4ed !important;border-color:#527b87 !important}
+  html[data-theme="dark"] body .fl-lab-sop-note,
+  html[data-theme="dark"] body .fl-lab-footnote {background:#453a27 !important;color:#f4dbaa !important;border-color:#766142 !important}
+  html[data-theme="dark"] body .fl-lab-footnote-icon {background:#5d4b2d !important;color:#f3dfb0 !important}
+  html[data-theme="dark"] body :is(.fl-lab-hero h1,.fl-lab-section-heading h2,.fl-lab-detail-heading .view-title,.fl-lab-test-grid .test-name,.fl-lab-card-heading h2,.fl-lab-range-copy strong){color:#f2f9fb !important}
+  html[data-theme="dark"] body :is(.fl-lab-hero p,.fl-lab-section-heading p,.fl-lab-test-grid .test-summary,.fl-lab-card-heading p,.fl-lab-detail-heading .test-desc,.fl-lab-fields .field-row label,.fl-lab-range-copy small,.fl-lab-history-section .history-time){color:#c0d4dd !important}
+  html[data-theme="dark"] body :is(.fl-lab-eyebrow,.fl-lab-test-grid .test-tag,.fl-lab-count strong,.fl-lab-fields .field-unit){color:#abedf4 !important}
+  html[data-theme="dark"] body .fl-lab-test-grid .test-tag {background:#294c56 !important}
+  html[data-theme="dark"] body .fl-lab-ready-chip,
+  html[data-theme="dark"] body .fl-lab-hero-chip {background:#264e43 !important;color:#b5f0d5 !important}
+  html[data-theme="dark"] body .fl-lab-result-section .fl-lab-inline-status.warning {background:#4b3e27 !important;color:#f6dca8 !important;border-color:#8a7148 !important}
+  html:not([data-theme="dark"]) body .fl-lab-test-grid .test-card,
+  html:not([data-theme="dark"]) body .fl-lab-hero,
+  html:not([data-theme="dark"]) body .fl-lab-section {background:#f3f8fa !important;background-image:none !important}
+  html:not([data-theme="dark"]) body .fl-lab-result-section {background:#d9ebee !important;background-image:none !important}
+
+  /* In case a cached legacy page retains the old menu, do not display it. */
+  body:not(.qc-is-index) #menuBtn, body:not(.qc-is-index) .menu-btn,
+  body:not(.qc-is-index) #drawer, body:not(.qc-is-index) #drawerOverlay {display:none !important}
+}
+
+/* ----- qc-approved-brand-phaseL.css ----- */
+/* Phase L — approved brand identity, no calculator or persistence changes. */
+.fl-brand-mark:has(.qc-approved-mark){background:#fff!important;border:1px solid #d6e8eb;box-shadow:0 4px 14px rgba(5,51,68,.10)!important;overflow:hidden;padding:4px}
+.fl-brand-mark .qc-approved-mark{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
+.qc-approved-signature{display:block;width:min(100%,295px);height:auto;max-height:215px;margin:0 auto 10px;object-fit:contain;border-radius:13px;background:#fff}
+.qc-quick-actions a:has(.qc-nav-brand-icon){display:inline-flex;align-items:center;gap:7px;min-height:40px}
+.qc-nav-brand-icon{display:block;width:35px;height:26px;object-fit:contain;background:#fff;border-radius:7px;padding:2px}
+.qc-admin-logo{background:#fff!important;border-color:#cfe2e8!important;overflow:hidden;padding:5px}
+.qc-admin-logo img{width:100%;height:auto;object-fit:contain}
+@media(max-width:500px){.qc-approved-signature{width:min(100%,225px)}.qc-nav-brand-icon{width:30px;height:23px}}
+
+/* ----- qc-readable-interface-phaseM.css ----- */
+/* QC Toolbox / FoodLab — Phase M: safety-first legibility audit.
+   UI-only; screen-only. Preserve official print A5, calculations, data and API calls.
+   Scale: primary text 16px+, labels 16px, notes 14-15px,
+   inputs and critical results 18px+. No transformations of numeric content. */
+@media screen {
+  :root { --qc-font-body: 16px; --qc-font-label: 16px; --qc-font-input: 18px; --qc-font-note: 15px; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body:not(.print-preview-page) {
+    font-family: Vazirmatn, Tahoma, Arial, sans-serif !important;
+    font-size: var(--qc-font-body) !important;
+    line-height: 1.78 !important;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body:not(.print-preview-page) :is(main,section,article,div,form,aside) { min-width:0; }
+  body:not(.print-preview-page) :is(p,li,td,th,summary) { line-height:1.85; }
+  body:not(.print-preview-page) :is(input:not([type=checkbox]):not([type=radio]),textarea,select){
+    font-size:18px !important; line-height:1.55 !important;
+    min-height:50px; font-weight:700; border-width:1.5px !important;
+    font-family:Vazirmatn,Tahoma,Arial,sans-serif;
+  }
+  body:not(.print-preview-page) :is(input[type=number],input[inputmode=numeric],input[inputmode=decimal]) {
+    font-family:'JetBrains Mono',Vazirmatn,Tahoma,sans-serif !important;
+    font-variant-numeric:tabular-nums; font-size:19px !important; font-weight:800 !important;
+  }
+  body:not(.print-preview-page) :is(input,textarea)::placeholder { opacity:1; }
+  body:not(.print-preview-page) :is(label,.field label,.field-row label,.order-fields label,.fl-lab-fields .field-row label) {
+    font-size:16px !important; line-height:1.7 !important; font-weight:800 !important;
+  }
+  body:not(.print-preview-page) :is(button,.primary,.ghost,.save-btn,[role=button]) {
+    font-family:Vazirmatn,Tahoma,Arial,sans-serif;
+    font-size:16px !important; font-weight:800;
+    line-height:1.55; min-height:46px;
+  }
+  body:not(.print-preview-page) :is(button,a,[role=button],input,select,textarea):focus-visible {
+    outline:3px solid #0d8e9a!important; outline-offset:3px!important;
+  }
+  body:not(.print-preview-page) :is(h1,h2,h3,h4) { line-height:1.5; text-wrap:pretty; }
+  body:not(.print-preview-page) h1 { font-size:clamp(24px,3vw,31px) !important; font-weight:900; }
+  body:not(.print-preview-page) h2 { font-size:clamp(20px,2.5vw,25px) !important; font-weight:900; }
+  body:not(.print-preview-page) h3 { font-size:clamp(18px,2.2vw,22px) !important; font-weight:850; }
+  body:not(.print-preview-page) :is(.muted,.subtitle,.sub,.hint,.helper,.help-text,.caption,.field-hint) {
+    font-size:15px !important; line-height:1.85!important;
+  }
+  body:not(.print-preview-page) small {font-size:14px!important;line-height:1.8!important;}
+  body:not(.print-preview-page) :is(.qc-quick-actions,.qc-quick-actions a,.qc-quick-actions button) {font-size:15px!important;}
+  body:not(.print-preview-page) .qc-quick-actions a,
+  body:not(.print-preview-page) .qc-quick-actions button {min-height:46px!important;padding:9px 14px!important;}
+
+  /* Homepage: legible navigation, descriptions and KPIs without cramped 9px captions. */
+  #homeScreen.fl-app-shell :is(.fl-nav-item,.fl-tool-foot span,.fl-tool-desc,.fl-welcome p,
+    .fl-stat-label,.fl-section-hint,.fl-activity-time,.fl-panel-subtitle) {
+    font-size:15px!important;line-height:1.8!important;
+  }
+  #homeScreen.fl-app-shell .fl-tool-title {font-size:19px!important;line-height:1.65!important;font-weight:900!important;}
+  #homeScreen.fl-app-shell .fl-stat-value {font-size:clamp(23px,3vw,31px)!important;font-variant-numeric:tabular-nums;}
+  #homeScreen.fl-app-shell .fl-nav-item {min-height:48px!important;padding:10px 13px!important;}
+  #homeScreen.fl-app-shell .fl-tool-card {padding:clamp(16px,2.4vw,23px)!important;min-height:0!important;}
+  #homeScreen.fl-app-shell .fl-tool-desc {min-height:0!important;display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;}
+  #homeScreen.fl-app-shell .fl-stat-card {padding:16px!important;}
+  #homeScreen.fl-app-shell .fl-welcome p {display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;}
+  /* Duplicated instructional micro-label, not a function or measurement. */
+  #homeScreen.fl-app-shell .fl-section-hint {display:none!important;}
+
+  /* LAB: high-visibility test selection, mandatory numeric data, calculated output. */
+  .fl-lab-hero {gap:16px!important;margin-bottom:20px!important;padding:18px!important;}
+  .fl-lab-hero p,.fl-lab-section-heading p,
+  .fl-lab-detail-heading .test-desc,.fl-lab-card-heading p {
+    font-size:16px!important;line-height:1.85!important;
+  }
+  .fl-lab-section-heading h2 {font-size:23px!important;}
+  .fl-lab-test-grid .test-name {font-size:19px!important;line-height:1.6!important;}
+  .fl-lab-test-grid .test-summary {font-size:15px!important;line-height:1.8!important;margin-top:6px!important;}
+  .fl-lab-test-grid .test-tag {font-size:14px!important;padding:4px 9px!important;}
+  .fl-lab-count {font-size:15px!important;}
+  .fl-lab-count strong {font-size:18px!important;}
+  .fl-lab-test-grid .test-card {min-height:0!important;}
+  .fl-lab-detail-heading .view-title {font-size:clamp(22px,3vw,27px)!important;}
+  .fl-lab-section {padding:clamp(18px,2.8vw,26px)!important;}
+  .fl-lab-card-heading h2 {font-size:21px!important;}
+  .fl-lab-fields {gap:17px 18px!important;}
+  .fl-lab-fields .field-row {gap:9px!important;margin-bottom:0!important;}
+  .fl-lab-fields .field-row label {font-size:17px!important;color:var(--fl-ink)!important;}
+  .fl-lab-fields .field-input-wrap {min-height:56px!important;padding:3px 14px!important;border-width:2px!important;}
+  .fl-lab-fields .field-input-wrap input {min-height:52px!important;font-size:20px!important;letter-spacing:.01em;}
+  .fl-lab-fields .field-unit {font-size:15px!important;white-space:nowrap;}
+  .fl-lab-constant-note,.fl-lab-sop-note {font-size:15px!important;line-height:1.9!important;}
+  .fl-lab-result-section {padding:clamp(19px,3vw,28px)!important;}
+  .fl-lab-result-head .result-label {font-size:17px!important;}
+  .fl-lab-result-main .result-value {font-size:clamp(36px,6vw,50px)!important;line-height:1.4!important;}
+  .fl-lab-result-main .result-value.pending {font-size:17px!important;}
+  .fl-lab-result-main .result-value .unit {font-size:20px!important;}
+  .fl-lab-inline-status {font-size:16px!important;line-height:1.85!important;}
+  .fl-lab-result-section .result-sec-label {font-size:15px!important;}
+  .fl-lab-result-section .result-sec-value {font-size:20px!important;line-height:1.65!important;font-variant-numeric:tabular-nums;}
+  .fl-lab-result-section .result-sec-item {padding:15px!important;}
+  .fl-lab-range-copy strong {font-size:17px!important;}
+  .fl-lab-range-copy small,.fl-lab-range-hint {font-size:15px!important;}
+  .fl-lab-actions button {min-height:52px!important;padding:12px 16px!important;font-size:16px!important;}
+  .fl-lab-history-section .history-entry {font-size:16px!important;line-height:1.9!important;}
+  .fl-lab-history-section .history-time {font-size:14px!important;}
+  .fl-lab-footnote strong {font-size:16px!important;}
+  .fl-lab-footnote p {font-size:15px!important;line-height:1.9!important;}
+  /* Remove English decoration and redundant status chips; retain SOP warning and all measurements. */
+  .fl-lab-eyebrow,.fl-lab-hero-chip,.fl-lab-ready-chip,.fl-lab-step {display:none!important;}
+
+  /* Production: batch, price and expiration fields readable on bright monitors. */
+  body.foodlab-production-page :is(.page-subtitle,.hero-sub,.production-note,.activity-text,.pill-label) {font-size:15px!important;line-height:1.85!important;}
+  body.foodlab-production-page :is(.hero-price-label,.badge-label,.hero-batch,.field-unit) {font-size:15px!important;line-height:1.65!important;}
+  body.foodlab-production-page .hero-price-value {font-size:clamp(19px,3vw,26px)!important;line-height:1.55!important;overflow-wrap:anywhere;}
+  body.foodlab-production-page .hero-price-value.pending {font-size:16px!important;}
+  body.foodlab-production-page .field label {font-size:16px!important;}
+  body.foodlab-production-page :is(.keypad-key,.modal-btn,.compare-open-btn,.hero-actions button) {font-size:18px!important;min-height:48px;}
+  body.foodlab-production-page :is(.hero-date,.date-value,.date-val,.big-value) {font-size:clamp(22px,4vw,32px)!important;line-height:1.5!important;}
+
+  /* Orders: statistical values, SKU inputs, report actions. */
+  body.foodlab-orders-page :is(.hero-sub,.pill-label,.field-note,.merged-note,footer.note,.stat .k) {font-size:15px!important;line-height:1.85!important;}
+  body.foodlab-orders-page :is(.order-fields label,.field label) {font-size:16px!important;}
+  body.foodlab-orders-page .stat .v {font-size:clamp(22px,3vw,30px)!important;font-variant-numeric:tabular-nums;}
+  body.foodlab-orders-page .bottom-nav .nav-item {font-size:15px!important;min-height:48px!important;}
+
+  /* Checklists: meaningful task text and completion actions. */
+  body.foodlab-checklist-page .entry-title {font-size:20px!important;}
+  body.foodlab-checklist-page :is(.entry-sub,.entry-count,.progress-text,.check-text) {font-size:16px!important;line-height:1.85!important;}
+  body.foodlab-checklist-page .check-item {min-height:56px!important;padding-block:13px!important;}
+  body.foodlab-checklist-page :is(.new-tpl-btn,.add-item-ghost,.primary,.ghost) {min-height:48px!important;}
+
+  /* Admin: don't obscure values, login feedback and price settings. */
+  #gate .gate-box p, #dash .topbar p, #dash .panel .sub {font-size:15px!important;line-height:1.85!important;}
+  #dash .panel h3 {font-size:20px!important;}
+  #dash .price-fields input,#gate .gate-box input {min-height:54px!important;font-size:18px!important;}
+  #dash .save-btn,#gate .gate-box button {min-height:50px!important;font-size:16px!important;}
+  #dash .toast {font-size:16px!important;}
+
+  /* Backup: keep all data-loss warnings prominent and intact. */
+  body.foodlab-backup-page main > p,body.foodlab-backup-page main small,
+  body.foodlab-backup-page #status:not(:empty) {font-size:16px!important;line-height:1.9!important;}
+  body.foodlab-backup-page .backup-file-picker label {min-height:48px!important;}
+
+  /* Remaining small operational labels in legacy pages. */
+  #homeScreen.fl-app-shell :is(.info-pill .l,.today-weekday,.card-tag) {font-size:15px!important;}
+  #homeScreen.fl-app-shell .copyright {display:none!important;}
+  body.foodlab-checklist-page :is(.tpl-sub,.order-btn) {font-size:15px!important;}
+  body.foodlab-production-page :is(.stat-value .unit,.stat-sub,.checklist-progress-text,.admin-price-fields label,.hero-price-value .unit) {font-size:15px!important;line-height:1.7!important;}
+  body.foodlab-orders-page :is(.summary-strip .k,.stat .v small,.lh-box,.official-sign) {font-size:15px!important;line-height:1.75!important;}
+  /* Screen-only preview readability; the paper's @media print styles still apply. */
+  body.foodlab-orders-page .official-table {font-size:13px!important;}
+  body.foodlab-orders-page .official-table th {font-size:13px!important;}
+
+  /* Official print preview: toolbar only; never alter A5 sheet/grid/print CSS. */
+  body.print-preview-page .toolbar :is(button,a.btn) {font-size:16px!important;min-height:48px!important;}
+  body.print-preview-page .toolbar :is(h1,p,.note) {font-size:15px!important;}
+}
+@media screen and (max-width:760px) {
+  #homeScreen.fl-app-shell :is(.fl-nav-item,.fl-tool-desc,.fl-tool-foot span,.fl-stat-label,.fl-welcome p) {font-size:15px!important;}
+  #homeScreen.fl-app-shell .fl-tool-title {font-size:19px!important;}
+  #homeScreen.fl-app-shell .fl-tool-desc {min-height:0!important;}
+  #homeScreen.fl-app-shell .fl-stat-label {line-height:1.8!important;}
+  .fl-lab-test-grid .test-name {font-size:18px!important;}
+  .fl-lab-test-grid .test-summary {font-size:15px!important;}
+  .fl-lab-test-grid .test-card {grid-template-columns:48px minmax(0,1fr) 32px!important;gap:12px!important;padding:15px!important;}
+  .fl-lab-hero {flex-wrap:wrap!important;}
+  .fl-lab-section {padding:17px!important;}
+  .fl-lab-actions {gap:10px!important;}
+  .fl-lab-actions button {font-size:16px!important;white-space:normal!important;}
+  body.foodlab-production-page :is(.hero-price-value,.hero-price-value.pending) {font-size:19px!important;}
+}
+@media screen and (max-width:390px) {
+  .fl-lab-test-grid .test-card {grid-template-columns:44px minmax(0,1fr) 28px!important;gap:10px!important;}
+  .fl-lab-test-grid .test-icon {width:44px!important;height:44px!important;}
+  .fl-lab-result-section .result-secondary {grid-template-columns:minmax(0,1fr)!important;}
+  body:not(.print-preview-page) .qc-quick-actions {gap:6px!important;}
+  body:not(.print-preview-page) .qc-quick-actions :is(button,a) {flex:1 1 auto;}
+}
+@media print {
+ /* Typography changes in this file deliberately do not affect official print outputs. */
+}
+
+/* ----- qc-brand-navigation-phaseN.css ----- */
+/* Phase N – Approved transparent emblem and compact back/theme controls. */
+.fl-brand-mark:has(.qc-approved-mark){background:linear-gradient(145deg,#09415b,#082b43)!important;border:1px solid #245d70!important;box-shadow:0 4px 14px rgba(5,36,58,.17)!important;overflow:hidden;padding:2px!important}
+.fl-brand-mark .qc-approved-mark{display:block;width:100%;height:100%;object-fit:contain;max-height:100%;background:transparent!important}
+.qc-approved-signature{display:block;width:min(100%,240px);height:auto;max-height:240px;margin:0 auto 10px;object-fit:contain;border-radius:0;background:transparent!important}
+.qc-admin-logo{background:linear-gradient(145deg,#09415b,#082b43)!important;border-color:#245d70!important;overflow:hidden;padding:3px!important}
+.qc-admin-logo img{width:100%;height:100%;object-fit:contain;background:transparent}
+/* Previous large navigation bar removed – only 2 isolated square actions. */
+.qc-quick-actions{display:none!important}
+.qc-corner-actions{box-sizing:border-box;position:relative;z-index:15;width:min(100%,920px);margin:0 auto;min-height:54px;padding:8px 16px 2px;display:flex;justify-content:space-between;align-items:center;direction:rtl;background:transparent!important;border:0!important;box-shadow:none!important}
+.qc-corner-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;border-radius:12px!important;border:1px solid var(--fl-line,#587080)!important;background:var(--fl-surface,#243b49)!important;color:var(--fl-ink,#eef4f7)!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer;line-height:1!important;font-size:22px!important;font-family:Vazirmatn,Tahoma,sans-serif!important;font-weight:800!important}
+.qc-corner-btn:hover{background:var(--fl-teal-soft,#24505b)!important}
+.qc-corner-btn:focus-visible,.qc-view-theme:focus-visible{outline:3px solid #f3b651!important;outline-offset:3px}
+.qc-corner-btn[aria-pressed="true"]{border-color:var(--fl-teal,#11afb0)!important}
+.qc-corner-btn .qc-action-icon{display:block;line-height:1;text-align:center}
+.qc-view-theme{margin-inline-start:auto!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;border-radius:12px!important;border:1px solid var(--fl-line,#587080)!important;background:var(--fl-surface,#253b48)!important;color:var(--fl-ink,#eff4f7)!important;font-family:inherit!important;font-size:22px!important;font-weight:800!important;box-shadow:none!important;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.qc-view-theme:hover{background:var(--fl-teal-soft,#24505b)!important}
+body.qc-is-index .app-view-bar{gap:10px!important}
+/* standalone top corners should not appear in the embedded tool iframe */
+body.qc-embedded-tool>.qc-corner-actions{display:none!important}
+@media print{.qc-corner-actions,.qc-view-theme{display:none!important}}
+
+/* ----- qc-unified-theme-phaseQ.css ----- */
+/* QC Toolbox Phase Q — one semantic color system, screen only.
+   This file is intentionally loaded last. Print geometry and form templates are untouched. */
+@media screen {
+  :root:not([data-theme="dark"]) {
+    color-scheme:light;
+    --fl-bg:#e8f0f3;--fl-bg-soft:#dde9ee;
+    --fl-surface:#f5f9fb;--fl-surface-soft:#eaf2f5;
+    --fl-ink:#152f3d;--fl-muted:#415e6c;--fl-line:#a8bfcb;
+    --fl-primary:#12394a;--fl-teal:#087b87;--fl-teal-deep:#086773;
+    --fl-teal-soft:#d5ebee;--fl-blue-soft:#deebf2;
+    --fl-green-soft:#d9eee4;--fl-amber-soft:#f7e9cb;--fl-red-soft:#f5e0e3;
+    --qc-bg:#e8f0f3;--qc-panel:#f5f9fb;--qc-raised:#eaf2f5;
+    --qc-text:#152f3d;--qc-secondary:#415e6c;--qc-border:#a8bfcb;
+    --qc-action:#086773;--qc-action-text:#ffffff;
+    --qc-warning-bg:#fff0cf;--qc-warning-ink:#644209;--qc-warning-line:#b48b3e;
+  }
+  :root[data-theme="dark"] {
+    color-scheme:dark;
+    --fl-bg:#101b26;--fl-bg-soft:#172735;
+    --fl-surface:#203441;--fl-surface-soft:#2a4351;
+    --fl-ink:#f2f8fa;--fl-muted:#c5d9e2;--fl-line:#567483;
+    --fl-primary:#f2f8fa;--fl-teal:#33bdc7;--fl-teal-deep:#a4e9ed;
+    --fl-teal-soft:#284c57;--fl-blue-soft:#2b455a;
+    --fl-green-soft:#21483c;--fl-amber-soft:#493b27;--fl-red-soft:#4d303b;
+    --qc-bg:#101b26;--qc-panel:#203441;--qc-raised:#2a4351;
+    --qc-text:#f2f8fa;--qc-secondary:#c5d9e2;--qc-border:#567483;
+    --qc-action:#197e90;--qc-action-text:#ffffff;
+    --qc-warning-bg:#42321b;--qc-warning-ink:#ffedc5;--qc-warning-line:#d7ae5b;
+  }
+  html { background:var(--qc-bg); }
+  body:not(.print-preview-page) { background:var(--qc-bg)!important;color:var(--qc-text)!important; }
+  body:not(.print-preview-page) :is(.topbar,.panel,.panel-card,.card,.entry-card,.stat-card,.info-pill,.today-strip,.gate-box,.settings-row,.checklist-card,.fl-lab-hero,.fl-lab-section,.fl-lab-test-grid .test-card,.fl-lab-history-section .history-entry,.history-card,.history-entry,.fl-backup-panel) {
+    background:var(--qc-panel)!important;background-image:none!important;
+    color:var(--qc-text)!important;border-color:var(--qc-border)!important;
+  }
+  body:not(.print-preview-page) :is(.result-card,.fl-lab-result-section,.result-box) {
+    background:var(--fl-teal-soft)!important;background-image:none!important;
+    color:var(--qc-text)!important;border-color:var(--qc-border)!important;
+  }
+  body:not(.print-preview-page) :is(.section-label,.view-title,.page-title,.top-title,.card h2,.panel h2,.panel h3,.fl-lab-section-heading h2,.fl-lab-test-grid .test-name) {color:var(--qc-text)!important;}
+  body:not(.print-preview-page) :is(.subtitle,.sub,.helper,.hint,.help-text,.entry-sub,.stat-sub,.pill-label,.fl-lab-test-grid .test-summary,.fl-lab-section-heading p) {color:var(--qc-secondary)!important;}
+  body:not(.print-preview-page) :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+    background:var(--qc-raised)!important;color:var(--qc-text)!important;
+    -webkit-text-fill-color:var(--qc-text)!important;
+    border-color:var(--qc-border)!important;
+  }
+  body:not(.print-preview-page) :is(input,textarea)::placeholder {color:var(--qc-secondary)!important;opacity:1;}
+  body:not(.print-preview-page) :is(input,textarea,select,button,a):focus-visible {outline:3px solid var(--fl-teal-deep)!important;outline-offset:3px;}
+  body:not(.print-preview-page) :is(.ghost,.modal-secondary,.card-arrow,.card-tag,.entry-arrow,.qc-corner-btn,.qc-view-theme) {
+    background:var(--qc-raised)!important;color:var(--qc-text)!important;border-color:var(--qc-border)!important;
+  }
+  body:not(.print-preview-page) :is(.primary,.save-btn,button.primary) {
+    background:var(--qc-action)!important;color:var(--qc-action-text)!important;border-color:var(--qc-action)!important;
+  }
+  body:not(.print-preview-page) :is(th,td) {border-color:var(--qc-border)!important;color:var(--qc-text)!important;}
+  body:not(.print-preview-page) th {background:var(--qc-raised)!important;}
+  body:not(.print-preview-page) :is(.qc-corner-actions,.app-view-bar){color:var(--qc-text)!important;}
+  /* Laboratory: form fields, units, history and numerical result panels. */
+  body .fl-lab-fields .field-input-wrap {background:var(--qc-raised)!important;border-color:var(--qc-border)!important;}
+  body .fl-lab-fields .field-input-wrap:focus-within {background:var(--qc-panel)!important;border-color:var(--fl-teal-deep)!important;}
+  body .fl-lab-fields input {background:transparent!important;color:var(--qc-text)!important;-webkit-text-fill-color:var(--qc-text)!important;border:0!important;}
+  body .fl-lab-result-section .result-sec-item {background:var(--qc-panel)!important;color:var(--qc-text)!important;border-color:var(--qc-border)!important;}
+  body .fl-lab-result-section :is(.result-value,.result-label,.result-sec-value,.result-value .unit) {color:var(--qc-text)!important;-webkit-text-fill-color:var(--qc-text)!important;}
+  body .fl-lab-result-section :is(.result-sec-label,.result-value.pending,.fl-lab-inline-status.pending) {color:var(--qc-secondary)!important;-webkit-text-fill-color:var(--qc-secondary)!important;}
+  body .fl-lab-constant-note {background:var(--qc-raised)!important;color:var(--qc-secondary)!important;border-color:var(--qc-border)!important;}
+  body :is(.fl-lab-sop-note,.fl-lab-footnote,.fl-lab-inline-status.warning) {background:var(--qc-warning-bg)!important;color:var(--qc-warning-ink)!important;border-color:var(--qc-warning-line)!important;}
+  body .fl-lab-sop-note :is(p,strong,span),body .fl-lab-footnote :is(p,strong,span) {color:var(--qc-warning-ink)!important;}
+  body .fl-lab-history-section :is(.history-entry,.history-empty) {background:var(--qc-panel)!important;color:var(--qc-text)!important;border-color:var(--qc-border)!important;}
+  body .fl-lab-history-section .history-time {color:var(--qc-secondary)!important;}
+  /* Export: remove legacy pale-white stat chips and correct primary hero text. */
+  body.foodlab-orders-page .hero-panel {background:#126979!important;color:#fff!important;border-color:#488e9b!important;}
+  body.foodlab-orders-page .hero-panel :is(.hero-greet,.hero-sub) {color:#fff!important;}
+  body.foodlab-orders-page :is(.stat-pill,.quick-card,.order-card,.group,.summary-strip,.history-entry,.settings-row,.panel-card) {
+    background:var(--qc-panel)!important;color:var(--qc-text)!important;border-color:var(--qc-border)!important;
+  }
+  body.foodlab-orders-page :is(.pill-num,.pill-label,.row-title,.row-sub,.group-title,.history-time,.history-lines) {color:var(--qc-text)!important;}
+  body.foodlab-orders-page :is(.pill-chip,.row-chip,.stat-pill .pill-chip) {background:var(--qc-raised)!important;color:var(--qc-text)!important;}
+  /* Production/expiry: original page uses brown legacy variables and hardcoded white surfaces. */
+  body.foodlab-production-page {
+    --bg:var(--qc-bg);--surface:var(--qc-panel);--surface-2:var(--qc-raised);
+    --text:var(--qc-text);--text-soft:var(--qc-secondary);--text-faint:var(--qc-secondary);
+    --border:var(--qc-border);--border-soft:var(--qc-border);
+    --teal:#3caeab;--teal-deep:var(--fl-teal-deep);--teal-bg:var(--fl-teal-soft);
+    --green:var(--fl-teal-deep);--amber:var(--qc-warning-ink);--amber-bg:var(--qc-warning-bg);
+    --border-w:1.5px solid var(--qc-border);--shadow:var(--fl-shadow);--shadow-sm:var(--fl-shadow);
+  }
+  body.foodlab-production-page :is(.controls,.stat-card,.checklist-card,.settings-card,.modal,.drawer,.hero-price-col,.hero-batch,.badge-core,.hero-actions button:not(#prodToday)) {
+    background:var(--qc-panel)!important;color:var(--qc-text)!important;border-color:var(--qc-border)!important;
+  }
+  body.foodlab-production-page .hero {background:#a6ddd8!important;border-color:var(--qc-border)!important;box-shadow:var(--fl-shadow)!important;}
+  body.foodlab-production-page .hero :is(.hero-eyebrow,.hero-headline,.hero-headline.amber,.hero-sub,.date-block-label,.date-block-label.amber,.badge-label) {color:#103b43!important;}
+  body.foodlab-production-page .hero :is(.hero-price-value,.hero-price-label,.hero-price-value .unit,.hero-batch,.badge-core) {color:var(--qc-text)!important;}
+  body.foodlab-production-page .hero-actions button#prodToday {background:#0b5867!important;color:#fff!important;border-color:#0b5867!important;}
+  body.foodlab-production-page :is(.stat-label,.stat-sub,.stat-value .unit,.checklist-progress-text,.field label,.page-subtitle) {color:var(--qc-secondary)!important;}
+  body.foodlab-production-page :is(.stat-value,.check-text,.page-title,.stat-card.amber .stat-value,.stat-card.teal .stat-value) {color:var(--qc-text)!important;}
+  body.foodlab-production-page :is(.status-pill,.stat-icon,.check-box) {background:var(--qc-raised)!important;color:var(--qc-text)!important;border-color:var(--qc-border)!important;}
+  body.foodlab-production-page .production-note {background:var(--qc-warning-bg)!important;color:var(--qc-warning-ink)!important;border-color:var(--qc-warning-line)!important;}
+  body.foodlab-production-page .production-note #priceSyncInfo {color:var(--qc-warning-ink)!important;}
+  body.foodlab-production-page #shelfError {color:var(--qc-warning-ink)!important;}
+  body.foodlab-production-page #officialPrintOpen {background:var(--qc-raised)!important;color:var(--qc-text)!important;}
+  /* Admin and backup: surfaces, status text and switches. */
+  body.foodlab-backup-page main {background:var(--qc-panel)!important;color:var(--qc-text)!important;border:1px solid var(--qc-border)!important;}
+  body.foodlab-backup-page :is(a,small,#status) {color:var(--qc-text)!important;}
+  body.foodlab-backup-page a {background:var(--qc-raised)!important;}
+  body:not(.print-preview-page) :is(.gate-box p,.gate-err,.panel .sub,.price-fields label) {color:var(--qc-secondary)!important;}
+  body:not(.print-preview-page) .slider {border-color:var(--qc-border)!important;background:var(--qc-raised)!important;}
+  /* Preview toolbar and surrounding stage follow theme, but printed paper stays white. */
+  body.print-preview-page {background:var(--qc-bg)!important;color:var(--qc-text)!important;}
+  body.print-preview-page :is(.toolbar,.note,.preview-stage,.preview-holder) {color:var(--qc-text)!important;}
+  body.print-preview-page .paper {background:#fff!important;color:#111!important;color-scheme:light!important;}
+  body.print-preview-page .qc-corner-btn {background:var(--qc-raised)!important;color:var(--qc-text)!important;border-color:var(--qc-border)!important;}
+  :root[data-theme="dark"] body.foodlab-production-page .hero {background:#235966!important;border-color:#5a96a2!important;}
+  :root[data-theme="dark"] body.foodlab-production-page .hero :is(.hero-eyebrow,.hero-headline,.hero-headline.amber,.hero-sub,.date-block-label,.date-block-label.amber,.badge-label) {color:#f2f8fa!important;}
+  :root[data-theme="dark"] body.foodlab-production-page .hero :is(.hero-price-col,.hero-batch,.badge-core,.hero-actions button:not(#prodToday)) {background:#203441!important;color:#f2f8fa!important;border-color:#628794!important;}
+  :root[data-theme="dark"] body.foodlab-production-page .hero :is(.hero-price-value,.hero-price-label,.hero-price-value .unit,.hero-batch,.badge-core) {color:#f2f8fa!important;}
+  :root[data-theme="dark"] body.foodlab-production-page .hero-actions button#prodToday {background:#b8e6e8!important;color:#12333f!important;border-color:#b8e6e8!important;}
+  :root[data-theme="dark"] body.foodlab-production-page .hero-divider {background:#7da5af!important;}
+  :root[data-theme="dark"] body.foodlab-orders-page .hero-panel {background:#174f61!important;border-color:#567f8d!important;}
+  :root[data-theme="dark"] body.foodlab-orders-page .stat-pill {background:#203441!important;color:#f2f8fa!important;}
+  :root[data-theme="dark"] body.foodlab-orders-page .stat-pill :is(.pill-num,.pill-label) {color:#f2f8fa!important;}
+  :root[data-theme="dark"] body:not(.print-preview-page) :is(.card-arrow,.card-tag,.entry-icon,.fl-tool-icon,.fl-lab-test-grid .test-icon) {background:var(--qc-raised)!important;color:var(--qc-text)!important;}
+  :root[data-theme="dark"] body:not(.print-preview-page) :is(.announcement,.fl-lab-inline-status.warning) {background:var(--qc-warning-bg)!important;color:var(--qc-warning-ink)!important;border-color:var(--qc-warning-line)!important;}
+  :root[data-theme="dark"] body:not(.print-preview-page) :is(.card p,.entry-sub,.fl-tool-desc,.fl-stat-label) {color:var(--qc-secondary)!important;}
+  :root[data-theme="dark"] body:not(.print-preview-page) :is(.fl-lab-inline-status.fail,.gate-err) {color:#ffb8c1!important;}
+  :root[data-theme="dark"] body:not(.print-preview-page) .fl-lab-inline-status.pass {color:#a1f0c6!important;}
+  :root[data-theme="dark"] body:not(.print-preview-page) :is(.danger-ghost,.fl-lab-reset) {background:#4b303a!important;color:#ffcad0!important;border-color:#925e6d!important;}
+  @media(max-width:640px){
+    body.foodlab-orders-page {padding-bottom:35px!important;}
+    body.foodlab-orders-page .frame {padding-bottom:40px!important;}
+  }
+}
+/* Print must retain original white forms and official A4/A5 geometry. */
+
+/* ----- qc-operator-ux-phaseS.css ----- */
+/* Phase S — Industrial operator UX: presentation only; no changes to calculations or print layouts. */
+@media screen {
+  body:not(.print-preview-page) { font-size:16px; line-height:1.65; }
+  body:not(.print-preview-page) :is(button,select,input,textarea,[role="button"],summary) { touch-action:manipulation; }
+  body:not(.print-preview-page) :is(button,select,input:not([type="checkbox"]):not([type="radio"]),textarea) { min-height:52px; font-size:16px!important; }
+  body:not(.print-preview-page) :is(button,[role="button"],summary) { -webkit-tap-highlight-color:transparent; }
+  body:not(.print-preview-page) :is(input,select,textarea,button,summary,[role="button"]):focus-visible { outline:3px solid var(--fl-teal-deep,#087b87)!important; outline-offset:3px!important; }
+  body:not(.print-preview-page) :is(input,select,textarea):disabled { opacity:.6; cursor:not-allowed; }
+  body:not(.print-preview-page) :is(.card,.panel-card,.fl-lab-section,.order-card,.entry-card) { box-shadow:none!important; }
+  .qc-s-danger { color:var(--qc-text)!important; border:1.5px solid var(--qc-warning-line,#b48b3e)!important; background:var(--qc-panel)!important; }
+  .qc-s-history { margin-top:12px; }
+  .qc-s-history>summary,.qc-s-extra>summary { display:flex; align-items:center; justify-content:space-between; min-height:56px; padding:13px 16px; border:1.5px solid var(--qc-border); border-radius:13px; background:var(--qc-raised); color:var(--qc-text); font-size:16px; font-weight:800; cursor:pointer; list-style:none; }
+  .qc-s-history>summary::-webkit-details-marker,.qc-s-extra>summary::-webkit-details-marker {display:none}
+  .qc-s-history>summary:after,.qc-s-extra>summary:after { content:'⌄'; font-size:22px; margin-inline-start:12px; }
+  .qc-s-history[open]>summary:after,.qc-s-extra[open]>summary:after {content:'⌃'}
+  .qc-s-history[open]>summary,.qc-s-extra[open]>summary {margin-bottom:14px}
+  .qc-s-extra {margin-top:14px}
+  .qc-s-extra button {width:100%;margin-top:4px}
+  /* Lab: prioritize inputs -> result -> record; one clearly dominant action. */
+  body .fl-lab-hero { padding-block:16px!important; }
+  body .fl-lab-hero-mark,body .fl-lab-result-icon,body .fl-lab-ready-chip {display:none!important}
+  body .fl-lab-hero-copy h1 {font-size:clamp(23px,5vw,30px)!important}
+  body .fl-lab-section-heading {margin-block:18px 12px!important}
+  body .fl-lab-test-grid .test-card {min-height:94px!important;box-shadow:none!important;align-items:center!important}
+  body .fl-lab-test-grid .test-name {font-size:17px!important}
+  body .fl-lab-test-grid .test-summary {font-size:13px!important}
+  body .fl-lab-fields .field-row label {font-size:15px!important;color:var(--qc-text)!important}
+  body .fl-lab-fields .field-input-wrap input {min-height:54px!important;font-size:19px!important;font-weight:700!important}
+  body .fl-lab-result-section .result-value {font-size:clamp(27px,7vw,39px)!important;line-height:1.4!important;overflow-wrap:anywhere}
+  body .fl-lab-actions {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  body .fl-lab-actions #saveHistoryBtn {grid-column:1/-1;min-height:60px!important;font-size:18px!important}
+  body .fl-lab-actions :is(#copyResultBtn,#resetBtn) {min-height:54px!important;font-size:15px!important}
+  body .fl-lab-footnote {margin-top:20px!important}
+  /* Production: product and dates are the primary task; quiet status decoration. */
+  body.foodlab-production-page .header-row {margin-bottom:16px!important}
+  body.foodlab-production-page .page-title {font-size:clamp(23px,5vw,30px)!important}
+  body.foodlab-production-page .page-subtitle {font-size:14px!important;line-height:1.65}
+  body.foodlab-production-page .controls {gap:12px!important}
+  body.foodlab-production-page .controls .field {flex:1 1 150px!important;min-width:0}
+  body.foodlab-production-page .controls label {font-size:15px!important;font-weight:800!important}
+  body.foodlab-production-page .controls :is(input,select) {font-size:18px!important;min-height:56px!important}
+  body.foodlab-production-page .hero-wave,body.foodlab-production-page .badge-glow {display:none!important}
+  body.foodlab-production-page .hero-headline {font-size:clamp(30px,8vw,45px)!important;letter-spacing:0!important}
+  body.foodlab-production-page .date-block-label {font-size:16px!important}
+  body.foodlab-production-page .hero-actions button {min-height:54px!important;font-size:16px!important}
+  body.foodlab-production-page .print-actions-row {gap:10px!important}
+  body.foodlab-production-page .print-actions-row #officialPrintOpen {font-size:16px!important;min-height:56px!important}
+  /* Checklists: large checkbox targets and clear primary save. */
+  body.foodlab-checklist-page .entry-card {min-height:100px!important;box-shadow:none!important}
+  body.foodlab-checklist-page .entry-title {font-size:19px!important}
+  body.foodlab-checklist-page .entry-sub {font-size:14px!important}
+  body.foodlab-checklist-page :is(.toolbar,.confirm-actions) {gap:10px!important}
+  body.foodlab-checklist-page :is(#runSaveRecord,#editorSaveBtn,#dailyAddBtn,#newTplBtn) {min-height:58px!important;font-size:17px!important}
+  body.foodlab-checklist-page :is(input[type="checkbox"],input[type="radio"]) {width:23px!important;height:23px!important;accent-color:var(--qc-action)}
+  body.foodlab-checklist-page .back-btn {min-width:52px!important;min-height:52px!important}
+  /* Export: eliminate decorative metrics; keep calculations and parameters. */
+  body.foodlab-orders-page .qc-s-decorative-hero {display:none!important}
+  body.foodlab-orders-page .top-title {font-size:clamp(24px,5vw,30px)!important;margin-bottom:18px!important}
+  body.foodlab-orders-page .section-title {font-size:16px!important}
+  body.foodlab-orders-page .order-card {padding:16px!important}
+  body.foodlab-orders-page :is(.field label,.field-label) {font-size:15px!important}
+  body.foodlab-orders-page :is(.f-qty,#perPack,#perPallet) {font-size:19px!important;font-weight:800!important}
+  body.foodlab-orders-page #addRow {width:100%;min-height:58px!important;font-size:18px!important}
+  body.foodlab-orders-page #exportToolbar {display:flex;flex-wrap:wrap;gap:10px}
+  body.foodlab-orders-page #exportToolbar[style*="display:none"] {display:none!important}
+  body.foodlab-orders-page #exportToolbar button {flex:1 1 160px;min-height:54px!important}
+  body.foodlab-orders-page #printReport {flex-basis:100%!important;order:-1;font-size:17px!important;min-height:58px!important}
+  body.foodlab-orders-page #clearAll {cursor:pointer;min-height:64px}
+  @media (max-width:600px) {
+    body .fl-lab-test-grid {grid-template-columns:1fr!important}
+    body .fl-lab-test-grid .test-card {padding:16px!important}
+    body .fl-lab-actions {grid-template-columns:1fr 1fr!important}
+    body.foodlab-production-page .hero-top {gap:12px!important}
+    body.foodlab-orders-page .toolbar button {width:100%}
+    body.foodlab-checklist-page .toolbar {display:grid!important;grid-template-columns:1fr!important}
+  }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after {scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important} }
+}
+
+/* ----- qc-error-prevention-phaseU.css ----- */
+/* Phase U — operator error prevention, mobile-safe, dark/light neutral */
+.qc-u-field-error{display:block;min-height:0;color:#ad3428;font-size:13px;font-weight:700;line-height:1.65;margin-top:3px}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{outline:3px solid #cf493c!important;outline-offset:2px;border-color:#cf493c!important}
+button:disabled{cursor:not-allowed!important;opacity:.48!important;filter:grayscale(.15)}
+:focus-visible{outline:3px solid #148aa0!important;outline-offset:3px}
+@media(max-width:600px){.qc-u-field-error{font-size:14px}input,select,textarea{scroll-margin-top:100px}}
+[data-theme="dark"] .qc-u-field-error{color:#ffaaa0}
+[data-theme="dark"] input[aria-invalid="true"],[data-theme="dark"] select[aria-invalid="true"]{outline-color:#ff8177!important;border-color:#ff8177!important}
