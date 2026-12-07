@@ -394,6 +394,7 @@
   </div>
 </div>
 
+<script src="foodlab-core.js"></script>
 <script>
 // ============ haptic feedback on every tap ============
 document.addEventListener('click', () => {
@@ -401,28 +402,17 @@ document.addEventListener('click', () => {
 }, { capture: true });
 
 // ============ dark mode (follows the main app; also togglable standalone) ============
-const THEME_KEY = 'qc-theme';
-function applyTheme(mode){ document.documentElement.setAttribute('data-theme', mode); }
-applyTheme(localStorage.getItem(THEME_KEY) || 'light');
-window.addEventListener('message', (e) => {
-  if (e.data && e.data.type === 'qc-theme') {
-    applyTheme(e.data.mode);
-    localStorage.setItem(THEME_KEY, e.data.mode);
-  }
-});
+// Shared implementation in foodlab-core.js; its message listener verifies the origin.
+FoodLabCore.initThemeSync();
 
 // ============ persistence helpers ============
-function storageGet(key, fallback){
-  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
-  catch (e) { return fallback; }
-}
+const storageGet = FoodLabCore.storageGet;
+// storageSet stays local on purpose (Phase AB): unlike the silent core
+// version, it warns the user with an alert when saving fails.
 function storageSet(key, value){
   try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { alert('ذخیره اطلاعات ناموفق بود؛ فضای مرورگر یا مجوز ذخیره‌سازی را بررسی کنید.'); return false; }
 }
-function toFa(str){
-  const d = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-  return String(str).replace(/[0-9]/g, x => d[x]);
-}
+const toFa = FoodLabCore.toFa;
 
 // ============ manual item reordering (daily items + template items) ============
 function moveItem(list, idx, dir){
@@ -625,11 +615,15 @@ function renderTemplatesList(){
     card.innerHTML = `
       <div class="tpl-chip">📋</div>
       <div class="tpl-body">
-        <div class="tpl-name">${tpl.name || '(بدون نام)'}</div>
-        <div class="tpl-sub">${toFa(tpl.items.length)} مورد</div>
+        <div class="tpl-name"></div>
+        <div class="tpl-sub"></div>
       </div>
       <div class="entry-arrow">‹</div>
     `;
+    // Template names are user input: assign them as text, never through
+    // innerHTML interpolation (Phase AB security fix).
+    card.querySelector('.tpl-name').textContent = tpl.name || '(بدون نام)';
+    card.querySelector('.tpl-sub').textContent = toFa(tpl.items.length) + ' مورد';
     card.addEventListener('click', () => openRun(tpl.id));
     host.appendChild(card);
   });
@@ -729,7 +723,7 @@ function loadArchive(){
   catch(e){return [];}
 }
 let inspectionArchive=loadArchive();
-function htmlEscape(value){const div=document.createElement('div');div.textContent=String(value??'');return div.innerHTML;}
+const htmlEscape = FoodLabCore.escapeHtml;
 function writeArchive(){
   try{localStorage.setItem(INSPECTION_ARCHIVE_KEY,JSON.stringify(inspectionArchive.slice(-200)));return true;}
   catch(e){alert('ثبت انجام نشد؛ فضای ذخیره مرورگر را بررسی کن.');return false;}

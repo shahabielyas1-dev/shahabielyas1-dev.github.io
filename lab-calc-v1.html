@@ -318,6 +318,7 @@
   </section>
 </div>
 
+<script src="foodlab-core.js"></script>
 <script>
 // Gentle haptic feedback only for deliberate action controls (not every page tap).
 document.addEventListener('click', (event) => {
@@ -326,24 +327,13 @@ document.addEventListener('click', (event) => {
 }, { capture: true });
 
 // ============ dark mode (follows the main app; also togglable standalone) ============
-const THEME_KEY = 'qc-theme';
-function applyTheme(mode){ document.documentElement.setAttribute('data-theme', mode); }
-applyTheme(localStorage.getItem(THEME_KEY) || 'light');
-window.addEventListener('message', (e) => {
-  if (e.data && e.data.type === 'qc-theme') {
-    applyTheme(e.data.mode);
-    localStorage.setItem(THEME_KEY, e.data.mode);
-  }
-});
+// Shared implementation in foodlab-core.js; its message listener verifies the origin.
+FoodLabCore.initThemeSync();
 
-// ============ shared helpers ============
-const persianDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-function toFa(str){ return String(str).replace(/[0-9]/g, d => persianDigits[d]); }
+// ============ shared helpers (foodlab-core.js) ============
+const toFa = FoodLabCore.toFa;
+const fmtNum = FoodLabCore.formatNumber;
 function num(v){ if(String(v).trim()==='') return NaN; const n=Number(v); return Number.isFinite(n) ? n : NaN; }
-function fmtNum(n, digits){
-  if (!Number.isFinite(n)) return '—';
-  return toFa(n.toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: 0 }));
-}
 
 // ============ test registry ============
 // Each test declares its own inputs and calc() — add new tests here later.
@@ -435,7 +425,7 @@ function saveLabHistory(){
   try{localStorage.setItem(LAB_HISTORY_KEY,JSON.stringify(historyStore));return true;}
   catch(e){ alert('نتیجه ذخیره نشد؛ فضای حافظه مرورگر را بررسی کن.');return false; }
 }
-function esc(s){const div=document.createElement('div');div.textContent=String(s??'');return div.innerHTML;}
+const esc = FoodLabCore.escapeHtml;
 
 // ============ navigation ============
 const homeScreen = document.getElementById('homeScreen');

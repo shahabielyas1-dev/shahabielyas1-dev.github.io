@@ -390,6 +390,7 @@
 <div id="printArea"></div>
 
 <script src="qc-product-catalog.js"></script>
+<script src="foodlab-core.js"></script>
 <script>
 // ============ haptic feedback on every tap ============
 document.addEventListener('click', () => {
@@ -397,15 +398,8 @@ document.addEventListener('click', () => {
 }, { capture: true });
 
 // ============ dark mode (follows the main app; also togglable standalone) ============
-const THEME_KEY = 'qc-theme';
-function applyTheme(mode){ document.documentElement.setAttribute('data-theme', mode); }
-applyTheme(localStorage.getItem(THEME_KEY) || 'light');
-window.addEventListener('message', (e) => {
-  if (e.data && e.data.type === 'qc-theme') {
-    applyTheme(e.data.mode);
-    localStorage.setItem(THEME_KEY, e.data.mode);
-  }
-});
+// Shared implementation in foodlab-core.js; its message listener verifies the origin.
+FoodLabCore.initThemeSync();
 
 const rowsBody = document.getElementById('orderRows');
 // Coalesce bursts of edits into at most one calculation per animation frame.
@@ -506,13 +500,8 @@ function loadCatalogProductNames(){
 const PRODUCTS = loadCatalogProductNames() || FALLBACK_PRODUCTS;
 const LOGO_URL = new URL('./alis-export-print-logo.webp', window.location.href).href;
 
-function toFaDigits(str){
-  const fa = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-  return String(str).replace(/[0-9]/g, d => fa[d]);
-}
-function fmt(n){
-  return toFaDigits(Number(n).toLocaleString('en-US'));
-}
+const toFaDigits = FoodLabCore.toFa;
+const fmt = FoodLabCore.formatGrouped;
 
 function makeRow(data={}){
   const card = document.createElement('div');
@@ -833,15 +822,8 @@ function buildReportText(groupList, perPack, resolvePerPallet, fixedDate){
   return lines.join('\n');
 }
 
-function escapeHtml(str){
-  const div = document.createElement('div');
-  div.textContent = str || '';
-  return div.innerHTML;
-}
-
-function escapeAttr(str){
-  return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-}
+const escapeHtml = FoodLabCore.escapeHtml;
+const escapeAttr = FoodLabCore.escapeAttr;
 
 function officialLetterhead(){
   return `

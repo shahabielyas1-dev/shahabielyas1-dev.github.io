@@ -1043,6 +1043,7 @@
   </div>
 
 <script src="qc-product-catalog.js"></script>
+<script src="foodlab-core.js"></script>
 <script>
 // ============ haptic feedback on every tap ============
 document.addEventListener('click', () => {
@@ -1050,15 +1051,8 @@ document.addEventListener('click', () => {
 }, { capture: true });
 
 // ============ dark mode (follows the main app; also togglable standalone) ============
-const THEME_KEY = 'qc-theme';
-function applyTheme(mode){ document.documentElement.setAttribute('data-theme', mode); }
-applyTheme(localStorage.getItem(THEME_KEY) || 'light');
-window.addEventListener('message', (e) => {
-  if (e.data && e.data.type === 'qc-theme') {
-    applyTheme(e.data.mode);
-    localStorage.setItem(THEME_KEY, e.data.mode);
-  }
-});
+// Shared implementation in foodlab-core.js; its message listener verifies the origin.
+FoodLabCore.initThemeSync();
 
 // ---- Jalali (Persian) calendar conversion — standard algorithm ----
 function div(a, b) { return Math.trunc(a / b); }
@@ -1155,10 +1149,7 @@ function addJalaliMonths(jy, jm, jd, monthsToAdd) {
   return [newJy, newJm, newJd];
 }
 
-const persianDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-function toPersianDigits(str) {
-  return String(str).replace(/[0-9]/g, d => persianDigits[d]);
-}
+const toPersianDigits = FoodLabCore.toFa;
 
 const monthNames = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
 
@@ -1663,20 +1654,9 @@ document.getElementById('compareCloseBtn').addEventListener('click', () => {
 });
 
 // ---- inspection checklist ----
-// ---- safe local persistence (degrades silently if storage is unavailable) ----
-function storageGet(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch (e) {
-    return fallback;
-  }
-}
-function storageSet(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch (e) { /* ignore — falls back to in-memory only for this session */ }
-}
+// (The local storageGet/storageSet copies that used to sit here were never
+// called anywhere in this page; they were removed in Phase AB. The canonical
+// implementations live in foodlab-core.js.)
 
 
 render();
