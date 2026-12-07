@@ -263,14 +263,16 @@ button:disabled{opacity:.42;cursor:not-allowed}
     status.textContent='اطلاعات محاسبه‌شده ناقص یا نامعتبر است. برای جلوگیری از چاپ اشتباه، فرم غیرفعال شده است؛ از صفحه تولید و انقضا دوباره فرم رسمی را باز کنید.';
   }
   function checkReady(){
-    const imageReady=img.complete&&img.naturalWidth>0;
+    // Same gate as the restaurant form: the template must be the exact
+    // 1049 × 1489 revision-5 image, not just any successfully loaded image.
+    const imageReady=img.complete&&img.naturalWidth===1049&&img.naturalHeight===1489;
     const typographyReady=mode==='sleeve'||priceFontReady;
     const ready=valid&&imageReady&&typographyReady;
     button.disabled=!ready;
     if(valid){
       status.classList.toggle('error',!imageReady||!typographyReady);
       status.textContent=!imageReady
-        ?'تصویر فرم رسمی بارگذاری نشده است؛ تا بارگذاری صحیح فرم، چاپ غیرفعال است.'
+        ?'قالب رسمی فرم بارگذاری نشده یا اندازه آن معتبر نیست؛ چاپ تا بارگذاری صحیح قالب غیرفعال است.'
         :!typographyReady
           ?'فونت B Titr هنوز بارگذاری نشده است؛ برای جلوگیری از چاپ با فونت جایگزین، کمی صبر کنید.'
           :mode==='sleeve'

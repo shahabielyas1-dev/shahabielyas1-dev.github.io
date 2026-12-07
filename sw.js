@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qc-toolbox-v59';
+const CACHE_NAME = 'qc-toolbox-v60';
 const ASSETS = [
   './index.html',
   './assets/bundles/index.css',
@@ -36,8 +36,18 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  // Any missing local file fails install rather than silently promising offline access.
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
+  // Precache asset by asset: a single missing or renamed file must not abort
+  // the whole install and silently kill offline support for every other page.
+  // Failures are logged by name so the missing asset is visible in the console.
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const results = await Promise.allSettled(ASSETS.map(asset => cache.add(asset)));
+    results.forEach((result, i) => {
+      if (result.status === 'rejected') {
+        console.warn('[qc-toolbox] precache failed for ' + ASSETS[i] + ':', result.reason);
+      }
+    });
+  })());
   self.skipWaiting();
 });
 

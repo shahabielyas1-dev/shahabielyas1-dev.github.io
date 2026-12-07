@@ -462,6 +462,119 @@ function persistExportHistory(){
   try { localStorage.setItem(EXPORT_HISTORY_KEY, JSON.stringify(historyList.slice(-150))); return true; }
   catch(e){ alert('فضای ذخیره مرورگر کافی نیست؛ گزارش جدید ذخیره نشد. لطفاً نسخه پشتیبان بگیر.'); return false; }
 }
+// ============ in-progress draft autosave ============
+// The form being filled (order rows with all QC fields, per-product pallet
+// overrides and the conversion params) is autosaved on every recalculation
+// and restored on load, so a reload or crash no longer loses an export form
+// mid-entry. This draft is transient working state — unlike the history
+// above it is deliberately NOT part of the backup file (see PHASE_AC note):
+// restoring a stale draft from an old backup would resurrect a finished form.
+const EXPORT_DRAFT_KEY = 'qc-export-draft-v1';
+const FORM_DEFAULT_PER_PACK = perPackEl.value;
+const FORM_DEFAULT_PER_PALLET = perPalletEl.value;
+function readDraftRow(card){
+  const value = (selector) => card.querySelector(selector).value;
+  return {
+    product: value('.f-product'),
+    qty: value('.f-qty'),
+    country: value('.f-country'),
+    size: value('.f-size'),
+    label: value('.f-label'),
+    palletmat: value('.f-palletmat'),
+    prodDate: value('.f-proddate'),
+    shelfLife: value('.f-shelflife'),
+    expDate: value('.f-expdate'),
+    expert: value('.f-expert'),
+    labSample: value('.f-labsample'),
+    forExport: card.querySelector('.f-forexport').checked,
+    notes: value('.f-notes'),
+  };
+}
+function draftRowIsEmpty(card, row){
+  const labelDefault = card.querySelector('.f-label').options[0].value;
+  const palletmatDefault = card.querySelector('.f-palletmat').options[0].value;
+  return row.product === '' && row.qty.trim() === '' && row.country.trim() === '' &&
+    row.size.trim() === '' && row.shelfLife.trim() === '' && row.prodDate === '' &&
+    row.expDate === '' && row.expert.trim() === '' && row.labSample.trim() === '' &&
+    row.notes.trim() === '' && !row.forExport &&
+    row.label === labelDefault && row.palletmat === palletmatDefault;
+}
+function saveExportDraft(){
+  try {
+    const cards = Array.from(rowsBody.querySelectorAll('.order-card'));
+    const rows = cards.map(readDraftRow);
+    const hasContent = rows.some((row, i) => !draftRowIsEmpty(cards[i], row)) ||
+      Object.keys(perPalletOverrides).length > 0 ||
+      perPackEl.value !== FORM_DEFAULT_PER_PACK || perPalletEl.value !== FORM_DEFAULT_PER_PALLET;
+    // An untouched form leaves no draft behind; this also makes row-by-row
+    // deletion and «پاک‌کردن همه» end with no stored draft.
+    if (!hasContent) { localStorage.removeItem(EXPORT_DRAFT_KEY); return; }
+    localStorage.setItem(EXPORT_DRAFT_KEY, JSON.stringify({
+      version: 1,
+      savedAt: new Date().toISOString(),
+      perPack: perPackEl.value,
+      perPallet: perPalletEl.value,
+      perPalletOverrides: { ...perPalletOverrides },
+      rows,
+    }));
+  } catch (e) { /* best-effort: a full or blocked storage must never break the form */ }
+}
+function clearExportDraft(){
+  try { localStorage.removeItem(EXPORT_DRAFT_KEY); } catch (e) {}
+}
+function restoreExportDraft(){
+  try {
+    const raw = localStorage.getItem(EXPORT_DRAFT_KEY);
+    if (!raw) return null;
+    const draft = JSON.parse(raw);
+    if (!draft || draft.version !== 1 || !Array.isArray(draft.rows)) return null;
+    const str = (v, max) => (typeof v === 'string' && v.length <= max) ? v : '';
+    const rows = draft.rows.slice(0, 100)
+      .filter(r => r && typeof r === 'object' && !Array.isArray(r))
+      .map(r => {
+        const qty = str(r.qty, 32);
+        return {
+          product: str(r.product, 200),
+          // qty is interpolated into the row template; never let markup into it.
+          qty: /["<]/.test(qty) ? '' : qty,
+          country: str(r.country, 200),
+          size: str(r.size, 100),
+          label: str(r.label, 100),
+          palletmat: str(r.palletmat, 100),
+          prodDate: str(r.prodDate, 32),
+          shelfLife: str(r.shelfLife, 100),
+          expDate: str(r.expDate, 32),
+          expert: str(r.expert, 200),
+          labSample: str(r.labSample, 32),
+          forExport: r.forExport === true,
+          notes: str(r.notes, 1000),
+        };
+      });
+    const overrides = {};
+    if (draft.perPalletOverrides && typeof draft.perPalletOverrides === 'object' && !Array.isArray(draft.perPalletOverrides)) {
+      for (const [product, value] of Object.entries(draft.perPalletOverrides)) {
+        if (product && Number.isSafeInteger(value) && value > 0) overrides[product] = value;
+      }
+    }
+    if (!rows.length && !Object.keys(overrides).length) return null;
+    return {
+      perPack: str(draft.perPack, 32),
+      perPallet: str(draft.perPallet, 32),
+      perPalletOverrides: overrides,
+      rows,
+    };
+  } catch (e) { return null; }
+}
+function initFromDraft(){
+  const draft = restoreExportDraft();
+  if (!draft) { addEmptyRow(); return; }
+  if (draft.perPack) perPackEl.value = draft.perPack;
+  if (draft.perPallet) perPalletEl.value = draft.perPallet;
+  Object.assign(perPalletOverrides, draft.perPalletOverrides);
+  if (draft.rows.length) draft.rows.forEach(row => makeRow(row));
+  else addEmptyRow();
+  runCalcNow();
+}
 function validPositiveInteger(v){return v!=='' && Number.isSafeInteger(Number(v)) && Number(v)>0;}
 function validNonnegativeInteger(v){return v!=='' && Number.isSafeInteger(Number(v)) && Number(v)>=0;}
 function getPerPallet(product){
@@ -582,6 +695,19 @@ function makeRow(data={}){
     </details>
   `;
   rowsBody.appendChild(card);
+  // When a row is rebuilt from the autosaved draft, restore its QC detail
+  // fields too (product and qty are handled by the template above).
+  if (typeof data.qty === 'string' && data.qty !== '') card.querySelector('.f-qty').value = data.qty;
+  const detailValues = {
+    '.f-country': data.country, '.f-size': data.size, '.f-label': data.label,
+    '.f-palletmat': data.palletmat, '.f-proddate': data.prodDate,
+    '.f-shelflife': data.shelfLife, '.f-expdate': data.expDate,
+    '.f-expert': data.expert, '.f-labsample': data.labSample, '.f-notes': data.notes,
+  };
+  for (const [selector, value] of Object.entries(detailValues)) {
+    if (typeof value === 'string' && value !== '') card.querySelector(selector).value = value;
+  }
+  if (data.forExport === true) card.querySelector('.f-forexport').checked = true;
   reindexRows();
 }
 
@@ -597,9 +723,13 @@ function clearAll(){
   if (!window.confirm('تمام سفارش‌های فعلی پاک شوند؟ این عمل قابل بازگشت نیست.')) return;
   rowsBody.innerHTML = '';
   addEmptyRow();
+  clearExportDraft();
 }
 
 function calc(){
+  // Every recalculation is a meaningful edit (the callers coalesce bursts via
+  // requestAnimationFrame), so this is the single point that autosaves the draft.
+  saveExportDraft();
   const packRaw=perPackEl.value.trim(), palletRaw=perPalletEl.value.trim();
   const perPack=Number(packRaw);
   const cards=Array.from(rowsBody.querySelectorAll('.order-card'));
@@ -1006,6 +1136,8 @@ document.getElementById('saveHistory').addEventListener('click', () => {
   historyList.push(snapshot);
   if(!persistExportHistory()){historyList.pop();return;}
   renderHistory();
+  // The report now lives in the history; the working draft is done.
+  clearExportDraft();
   const btn = document.getElementById('saveHistory');
   btn.textContent = '✓ ذخیره شد';
   setTimeout(() => { btn.textContent = '📌 ذخیره در تاریخچه'; }, 1400);
@@ -1019,8 +1151,8 @@ perPalletEl.addEventListener('input', () => { perPalletEl.setCustomValidity('');
 perPackEl.addEventListener('click', e => e.stopPropagation());
 perPalletEl.addEventListener('click', e => e.stopPropagation());
 
-// init
-addEmptyRow();
+// init — restore the autosaved draft (if any) before the first render.
+initFromDraft();
 updateParamsPreview();
 renderHistory();
 </script>
