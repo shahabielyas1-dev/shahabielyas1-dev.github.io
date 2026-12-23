@@ -156,6 +156,7 @@
     color:var(--ds-muted)!important;
     font-size:.94rem!important;
     line-height:1.9!important;
+    text-wrap:balance!important;
   }
   body.ds-page .ds-date-pill{
     flex:0 0 auto!important;
@@ -630,6 +631,11 @@
     color:#b87308!important;
   }
   body.ds-page .ds-notice-icon svg{width:21px!important;height:21px!important}
+  /* Keep short banners and notices from ending with a single orphan word. */
+  body.ds-page :is(.ds-notice,.production-note,.info-note,.info-strip-note,.merged-note,.announcement,.data-status,.fl-lab-sop-note,.fl-lab-inline-status,.ds-backup-note,.empty-note,.fl-lab-footnote,.page-note,.section-footnote,.announcement-preview p){
+    text-wrap:pretty!important;
+  }
+  body.ds-page.ds-home .announcement{text-wrap:balance!important}
 
   /* Details, progress, modal, toast */
   body.ds-page details > summary{
