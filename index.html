@@ -160,15 +160,16 @@
   .qc-mandegari-badge[hidden]{display:none}
 </style>
 <link rel="stylesheet" href="assets/bundles/index.css">
+<link rel="stylesheet" href="assets/design-system.css">
 
 <script defer src="foodlab-theme-controls-phaseI.js"></script>
 </head>
-<body class="qc-is-index">
+<body class="qc-is-index ds-page ds-home">
 <div class="fl-app-shell" id="homeScreen">
   <main class="fl-main" id="mainContent">
     <header class="qc-r-header">
       <div class="qc-r-brand">
-        <img src="qc-toolbox-logo-symbol.webp" alt="" width="48" height="48" aria-hidden="true">
+        <span class="ds-logo-tile"><img src="qc-toolbox-logo-symbol.webp" alt="" width="48" height="48" aria-hidden="true"></span>
         <div><span class="qc-r-brand-en">QC Toolbox</span><h1>کنترل کیفیت</h1></div>
       </div>
       <div class="qc-r-actions">
@@ -176,7 +177,7 @@
         <button type="button" class="fl-icon-action qc-r-theme" id="themeToggleBtn" title="تغییر حالت روشن و شب" aria-label="تغییر حالت روشن و شب"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button>
       </div>
     </header>
-    <div class="qc-r-date" aria-label="تاریخ امروز"><span id="todayWeekday">—</span><span id="todayDate">—</span></div>
+    <div class="ds-page-head"><div><p class="ds-eyebrow">فضای کاری آزمایشگاه</p><p class="ds-page-lead">ابزارهای کنترل کیفیت، ماندگاری و آمار صادرات در یک برنامهٔ واحد.</p></div><div class="qc-r-date ds-date-pill" aria-label="تاریخ امروز"><span id="todayWeekday">—</span><span id="todayDate">—</span></div></div>
     <div class="announcement" id="cloudAnnouncement" role="status" aria-live="polite"></div>
     <section class="qc-r-work" aria-labelledby="qc-r-work-title">
       <h2 id="qc-r-work-title">ابزار موردنظر را انتخاب کنید</h2>
@@ -347,7 +348,7 @@
       const { text, active } = data.value;
       if(active && text){
         const el = document.getElementById('cloudAnnouncement');
-        el.textContent = '📌 ' + text;
+        el.textContent = text;
         el.style.display = 'block';
       }
     } catch(e){ /* offline — just skip the banner */ }

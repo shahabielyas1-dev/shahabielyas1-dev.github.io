@@ -247,14 +247,15 @@
   .confirm-actions button{flex:1;}
 </style>
 <link rel="stylesheet" href="assets/bundles/checklist-hub.css">
+<link rel="stylesheet" href="assets/design-system.css">
 <script defer src="foodlab-theme-controls-phaseI.js"></script>
 </head>
-<body class="foodlab-checklist-page">
+<body class="foodlab-checklist-page ds-page ds-checklist">
 <div class="shell">
 
   <div id="homeScreen">
     <div class="topbar">
-      <div class="icon-badge">✅</div>
+      <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 11l1.6 1.6L14 9.2M9 17h6"/></svg></div>
       <div class="brand-title">
         <h1>چک‌لیست‌ها</h1>
         <p>چک‌لیست روزانه‌ی شخصی، یا قالب‌های آماده‌ای که خودت می‌سازی</p>
@@ -262,7 +263,7 @@
     </div>
 
     <div class="entry-card" id="openDaily" role="button" tabindex="0">
-      <div class="entry-icon">📝</div>
+      <div class="entry-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 12l2 2 4-4.5M9 18h6"/></svg></div>
       <div class="entry-body">
         <div class="entry-title">چک‌لیست روزانه من</div>
         <div class="entry-sub">لیست شخصی و آزاد — هرچی امروز باید انجام بشه</div>
@@ -272,7 +273,7 @@
     </div>
 
     <div class="entry-card" id="openTemplates" role="button" tabindex="0">
-      <div class="entry-icon">📋</div>
+      <div class="entry-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M10 12h5M10 16h5"/></svg></div>
       <div class="entry-body">
         <div class="entry-title">چک‌لیست‌های آماده</div>
         <div class="entry-sub">قالب‌هایی که خودت می‌سازی و هر بار دوباره استفاده می‌کنی</div>
@@ -352,7 +353,7 @@
     <div class="back-row">
       <div class="back-btn" data-back="templatesListView">←</div>
       <div class="view-title" id="runTitle">—</div>
-      <div class="header-action" id="runEditBtn" title="ویرایش">✎</div>
+      <div class="header-action" id="runEditBtn" title="ویرایش" aria-label="ویرایش قالب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14.5 6.5 3 3"/></svg></div>
     </div>
 
     <div class="card">
@@ -375,7 +376,7 @@
       <div style="font-size:12px;line-height:1.8;color:var(--muted);">هر مورد را «قبول»، «رد» یا «بررسی‌نشده» مشخص کن. ذخیره، یک رکورد مستقل با زمان و نسخه موارد ایجاد می‌کند؛ این رکورد محلی و بدون امضای دیجیتال است.</div>
     </div>
     <div class="toolbar">
-      <button type="button" class="primary" id="runSaveRecord">📌 ثبت این نوبت بازرسی</button>
+      <button type="button" class="primary" id="runSaveRecord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 7 3 3H7l3-3-1-7Z"/><path d="M12 14v7"/></svg><span>ثبت این نوبت بازرسی</span></button>
       <button type="button" class="ghost qc-s-danger" id="runResetBtn">پاک‌کردن تیک‌ها</button>
     </div>
     <div class="card">
@@ -615,7 +616,7 @@ function renderTemplatesList(){
     const card = document.createElement('div');
     card.className = 'tpl-card';
     card.innerHTML = `
-      <div class="tpl-chip">📋</div>
+      <div class="tpl-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M10 12h5M10 16h5"/></svg></div>
       <div class="tpl-body">
         <div class="tpl-name"></div>
         <div class="tpl-sub"></div>

@@ -8,6 +8,7 @@ const ASSETS = [
   './assets/bundles/checklist-hub.css',
   './assets/bundles/order-merge-v19.css',
   './assets/bundles/backup-manager.css',
+  './assets/design-system.css',
   './foodlab-theme-controls-phaseI.js',
   './foodlab-core.js',
   './qc-config.js',
