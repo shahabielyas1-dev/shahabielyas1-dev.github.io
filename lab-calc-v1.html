@@ -2,7 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('qc-theme')==='dark'?'dark':'light')}catch(_){document.documentElement.setAttribute('data-theme','light')}</script>
-<script src="qc-lock.js"></script>
+<script src="qc-config.js"></script>
+<script src="qc-auth.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>آزمایشگاه محاسبات</title>
@@ -218,13 +219,14 @@
   .history-empty{text-align:center;font-size:12.5px;color:var(--muted);font-weight:700;padding:14px 4px;}
 </style>
 <link rel="stylesheet" href="assets/bundles/lab-calc-v1.css">
+<link rel="stylesheet" href="assets/design-system.css">
 <script defer src="foodlab-theme-controls-phaseI.js"></script>
 </head>
-<body>
+<body class="ds-page ds-lab">
 <div class="shell fl-lab-shell">
   <section id="homeScreen" class="fl-lab-home">
     <header class="fl-lab-hero">
-      <div class="fl-lab-hero-mark" aria-hidden="true">🧪</div>
+      <div class="fl-lab-hero-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.2 9.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9V3"/><path d="M7.5 15h9"/></svg></div>
       <div class="fl-lab-hero-copy">
         
         <h1>آزمایشگاه محاسبات</h1>
@@ -243,7 +245,7 @@
     </div>
     <div id="testList" class="fl-lab-test-grid"></div>
     <aside class="fl-lab-footnote">
-      <span class="fl-lab-footnote-icon" aria-hidden="true">ⓘ</span>
+      <span class="fl-lab-footnote-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg></span>
       <div><strong>یادآوری کنترل کیفیت</strong><p>نتایج محاسبات را با روش اجرایی مصوب آزمایشگاه (SOP) و تأیید مسئول فنی تطبیق بده. این ابزار جایگزین روش آزمایشگاهی نیست.</p></div>
     </aside>
   </section>
@@ -271,7 +273,7 @@
     <section class="result-card fl-lab-result-section" aria-live="polite">
       <div class="fl-lab-result-head">
         <div><div class="result-label" id="resultLabel">نتیجه محاسبه</div></div>
-        <span class="fl-lab-result-icon" aria-hidden="true">∑</span>
+        <span class="fl-lab-result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5H7l6 7-6 7h11"/></svg></span>
       </div>
       <div class="fl-lab-result-main"><div class="result-value pending" id="resultValue">ورودی‌ها را تکمیل کن</div></div>
       <div id="resultStatus" class="fl-lab-inline-status pending">برای نمایش نتیجه، همه مقادیر ضروری را وارد کن.</div>
@@ -280,7 +282,7 @@
 
     <section class="card fl-lab-section fl-lab-range-section">
       <button type="button" class="range-toggle fl-lab-range-toggle" id="rangeToggle" aria-expanded="false" aria-controls="rangeFields">
-        <span class="fl-lab-range-symbol" aria-hidden="true">↔</span>
+        <span class="fl-lab-range-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M7 8l-3 4 3 4M17 8l3 4-3 4"/></svg></span>
         <span class="fl-lab-range-copy"><strong>بازه پذیرش</strong><small>اختیاری · بر اساس معیار مصوب آزمایشگاه</small></span>
         <span class="range-chevron" id="rangeChevron" aria-hidden="true">＋</span>
       </button>
@@ -300,7 +302,7 @@
         <div class="field-row"><label for="sampleId">شماره نمونه / بچ</label><div class="field-input-wrap"><input type="text" id="sampleId" maxlength="100" placeholder="مثلاً LOT-2026-01" style="font-family:inherit;"></div></div>
         <div class="field-row"><label for="analystName">نام آزمایشگر</label><div class="field-input-wrap"><input type="text" id="analystName" maxlength="100" placeholder="نام آزمایشگر" style="font-family:inherit;"></div></div>
       </div>
-      <div class="info-strip-note fl-lab-sop-note">⚠️ نتیجه محاسبات و بازه پذیرش جایگزین روش اجرایی مصوب آزمایشگاه (SOP) یا تأیید مسئول فنی نیست.</div>
+      <div class="info-strip-note fl-lab-sop-note ds-notice ds-notice-warning"><span class="ds-notice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 22 20H2L12 3.5Z"/><path d="M12 9.5v5M12 17.6h.01"/></svg></span><span>نتیجه محاسبات و بازه پذیرش جایگزین روش اجرایی مصوب آزمایشگاه (SOP) یا تأیید مسئول فنی نیست.</span></div>
     </section>
 
     <div class="toolbar fl-lab-actions" aria-label="اقدامات نتیجه">
@@ -341,7 +343,7 @@ function num(v){ if(String(v).trim()==='') return NaN; const n=Number(v); return
 const TESTS = [
   {
     id: 'naoh-purity',
-    icon: '🧪',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.2 9.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9V3"/><path d="M7.5 15h9"/></svg>',
     name: 'خلوص سود غلیظ (NaOH)',
     tag: 'تیتراسیون اسید-باز',
     desc: '۱ میلی‌لیتر نمونه غلیظ را با آب مقطر به حجم نهایی ۱۰۰ میلی‌لیتر برسان (رقت ۱:۱۰۰)، سپس ۱۰ سی‌سی از رقیق‌شده بردار، با فنل‌فتالئین و اسید کلریدریک ۰.۱ نرمال تیتر کن تا بی‌رنگ بشه. حجم اسید مصرفی رو یادداشت کن.',
@@ -374,7 +376,7 @@ const TESTS = [
   },
   {
     id: 'hno3-purity',
-    icon: '🧫',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.2 9.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9V3"/><path d="M7.5 15h9"/></svg>',
     name: 'خلوص اسید نیتریک (HNO₃)',
     tag: 'تیتراسیون اسید-باز',
     desc: '۱ میلی‌لیتر نمونه غلیظ را با آب مقطر به حجم نهایی ۱۰۰ میلی‌لیتر برسان (رقت ۱:۱۰۰)، سپس ۱۰ سی‌سی از رقیق‌شده بردار، با فنل‌فتالئین و سود ۰.۱ نرمال تیتر کن تا رنگ صورتی ایجاد بشه. حجم سود مصرفی رو یادداشت کن.',

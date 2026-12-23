@@ -1,7 +1,7 @@
 {
   "name": "QC Toolbox — FoodLab",
   "short_name": "QC Toolbox",
-  "description": "جعبه ابزار کنترل کیفیت صنایع غذایی",
+  "description": "جعبه ابزار کنترل کیفیت صنایع غذایی و فرم‌های ماندگاری",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

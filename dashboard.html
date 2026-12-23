@@ -165,6 +165,7 @@
 
 </style>
 <link rel="stylesheet" href="assets/bundles/dashboard.css">
+<link rel="stylesheet" href="assets/design-system.css">
 
 <script defer src="foodlab-theme-controls-phaseI.js"></script>
 
@@ -341,11 +342,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 
 </head>
-<body>
+<body class="ds-page ds-dashboard">
 
 <div id="gate">
   <div class="gate-box">
-    <div class="ic qc-admin-logo"><img src="qc-toolbox-logo-symbol.webp" width="64" height="40" alt="نشان QC Toolbox"></div>
+    <div class="ic qc-admin-logo ds-logo-tile"><img src="qc-toolbox-logo-symbol.webp" width="64" height="40" alt="نشان QC Toolbox"></div>
     <h2>ورود مدیر</h2>
     <p>ورود امن مدیر با حساب ثبت‌شده در Supabase</p>
     <input type="email" id="adminEmail" autocomplete="username" inputmode="email" placeholder="ایمیل مدیر" style="font-family:inherit;letter-spacing:normal;font-size:15px;direction:ltr;">
@@ -358,7 +359,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div id="dash" class="shell">
   <header class="admin-header">
     <div class="admin-brand">
-      <div class="admin-logo"><img src="qc-toolbox-logo-symbol.webp" width="46" height="42" alt="QC Toolbox"></div>
+      <div class="admin-logo ds-logo-tile"><img src="qc-toolbox-logo-symbol.webp" width="46" height="42" alt="QC Toolbox"></div>
       <div class="admin-brand-copy">
         <h1>مدیریت QC Toolbox</h1>
         <p>مدیریت اطلاعات عملیاتی برنامه</p>

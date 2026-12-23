@@ -2,7 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('qc-theme')==='dark'?'dark':'light')}catch(_){document.documentElement.setAttribute('data-theme','light')}</script>
-<script src="qc-lock.js"></script>
+<script src="qc-config.js"></script>
+<script src="qc-auth.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مرکز محاسبه تاریخ تولید و انقضا</title>
@@ -874,10 +875,11 @@
 
 </style>
 <link rel="stylesheet" href="assets/bundles/qc-dairy-v2.css">
+<link rel="stylesheet" href="assets/design-system.css">
 
 <script defer src="foodlab-theme-controls-phaseI.js"></script>
 </head>
-<body class="foodlab-production-page">
+<body class="foodlab-production-page ds-page ds-dairy">
 
   <!-- numeric keypad for batch sequence entry -->
   <div class="modal-overlay" id="keypadOverlay">
@@ -944,8 +946,9 @@
 
   <div class="wrap">
 
-    <div class="header-row">
+    <div class="header-row ds-page-head">
       <div>
+        <p class="ds-eyebrow">تولید و انقضا</p>
         <div class="page-title">مرکز محاسبه تاریخ</div>
         <div class="page-subtitle">موتور محاسبه تاریخ تولید و انقضا، بر پایه تقویم شمسی، همراه با کد بچ و قیمت‌گذاری</div>
       </div>
@@ -959,18 +962,18 @@
           <option value="" selected>— انتخاب کنید —</option>
         </select>
       </div>
-      <div class="field" style="flex:.6;">
+      <div class="field ds-field-shelf">
         <label for="shelfMonths">ماندگاری</label>
-        <input id="shelfMonths" type="number" min="1" max="36" step="1" value="" placeholder="از کاتالوگ محصول" readonly aria-readonly="true">
+        <input id="shelfMonths" type="number" min="1" max="36" step="1" value="" placeholder="از کاتالوگ" readonly aria-readonly="true">
       </div>
-      <div class="field" style="flex:.7;">
+      <div class="field ds-field-batch">
         <label for="batchSeq">شماره بچ</label>
-        <input id="batchSeq" type="text" maxlength="6" placeholder="مثال: 1" inputmode="numeric" readonly style="cursor:pointer;">
+        <input id="batchSeq" type="text" maxlength="6" placeholder="مثال: ۱۲۳" inputmode="numeric" readonly style="cursor:pointer;">
       </div>
     </div>
 
     <div id="shelfError" role="alert" style="display:none;color:#a83e26;font-size:12px;font-weight:700;padding:0 8px 12px;"></div>
-    <div class="production-note">⚠ ماندگاری و ساختار بچ باید طبق دستورالعمل مصوب هر محصول تأیید شوند؛ تاریخ از ساعت همین دستگاه گرفته می‌شود. <span id="priceSyncInfo">قیمت‌ها: مرجع داخلی؛ وضعیت دریافت از سرور نامشخص</span></div>
+    <div class="production-note ds-notice ds-notice-warning"><span class="ds-notice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 22 20H2L12 3.5Z"/><path d="M12 9.5v5M12 17.6h.01"/></svg></span><span>ماندگاری و ساختار بچ باید طبق دستورالعمل مصوب هر محصول تأیید شوند؛ تاریخ از ساعت همین دستگاه گرفته می‌شود. <span id="priceSyncInfo">قیمت‌ها: مرجع داخلی؛ وضعیت دریافت از سرور نامشخص</span></span></div>
     <div class="hero">
       <svg class="hero-wave" viewBox="0 0 460 56" preserveAspectRatio="none">
         <path d="M0,40 C60,10 120,55 180,30 C240,8 300,50 360,28 C400,14 430,34 460,24" fill="none" stroke="#2fbf71" stroke-width="1.4" opacity="0.35"/>
@@ -1021,7 +1024,7 @@
           <option value="2">شیفت ۲</option>
           <option value="3">شیفت ۳</option>
         </select>
-        <button type="button" id="officialPrintOpen" class="compare-open-btn" style="margin:0;flex:1;background:#fffdf6;color:#18140d;">🖨 فرم رسمی چاپ</button>
+        <button type="button" id="officialPrintOpen" class="compare-open-btn" style="margin:0;flex:1;background:#fffdf6;color:#18140d;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 13h10v8H7zM17.5 11h.01"/></svg><span>فرم رسمی چاپ</span></button>
       </div>
       <div class="print-note">برای چاپ فرم رسمی، شیفت را انتخاب کنید.</div>
       <div class="hero-actions">
