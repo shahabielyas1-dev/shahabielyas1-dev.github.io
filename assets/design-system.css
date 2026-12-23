@@ -1699,3 +1699,22 @@ body.ds-orders .field input[type="checkbox"]{width:22px!important;height:22px!im
 html body.ds-orders[class] .field input:not([type="checkbox"]),html body.ds-orders[class] .field select{box-sizing:border-box!important;width:100%!important;max-width:100%!important}
 html body.ds-page.ds-dairy[class] .hero{background:var(--ds-card-strong)!important;border:1px solid var(--ds-line)!important;box-shadow:var(--ds-shadow)!important}
 html body.ds-page.ds-dairy[class] .hero-actions button#prodToday{background:var(--ds-primary-gradient)!important;color:#fff!important;box-shadow:var(--ds-primary-shadow)!important;border:1px solid rgba(255,255,255,.55)!important}
+
+/* Header spacing + modal backdrop fixes (owner phone review, cache v67).
+   Dairy: legacy bundle reserved 56-58px on the right of .header-row for a
+   floating button that no longer exists, offsetting the title block from
+   the card edge. Orders: stacked title/head/section margins left a large
+   empty gap under the page title. Modals: the legacy bundle caps every
+   [role=dialog] at calc(100vw - 24px) x calc(100dvh - 24px), which also
+   shrank full-screen overlays carrying that role and left an uncovered
+   strip; overlays must be truly full-bleed (the inner box keeps its cap). */
+body.ds-dairy .header-row{padding-right:0!important}
+body.ds-orders .top-title{margin-bottom:0!important}
+body.ds-orders .ds-orders-head{margin-bottom:4px!important}
+body.ds-orders .section-title{margin-top:16px!important}
+body.ds-page .modal-overlay,
+body.ds-page .confirm-overlay,
+body.ds-page .compare-overlay{
+  max-width:none!important;max-height:none!important;
+  width:100%!important;height:100dvh!important;margin:0!important;
+}
