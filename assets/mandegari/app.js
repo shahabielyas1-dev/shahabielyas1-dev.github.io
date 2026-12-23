@@ -87,6 +87,23 @@
   function allTests() {
     return products.flatMap(product => (product.tests || []).map(test => ({ product, test, state: testState(test) })));
   }
+  /* Production range for UI lines, same data as the print form
+     (production_start_jalali/production_end_jalali), formatted like the
+     date-range button: short start, full end, single date when equal. */
+  function productionRangeText(product) {
+    const start = J.parse(product.production_start_jalali);
+    const end = J.parse(product.production_end_jalali);
+    if (!start || !end) return '';
+    return J.compare(start, end) === 0
+      ? `تولید: ${faDate(start)}`
+      : `تولید: ${faDateShort(start)} تا ${faDate(end)}`;
+  }
+  /* Earliest not-done test of a product — its test-date priority. */
+  function nextPendingTest(product) {
+    return (product.tests || [])
+      .filter(test => test.status !== 'done')
+      .sort((a, b) => a.due_date.localeCompare(b.due_date))[0] || null;
+  }
   function renderStats() {
     const tests = allTests();
     const count = state => tests.filter(item => item.state === state).length;
@@ -113,6 +130,7 @@
         <div class="task-copy">
           <strong>${P.escapeHtml(product.name)} · ${P.escapeHtml(product.size)}</strong>
           <span>${P.escapeHtml(test.interval_label)} · ${stateText} · ${faDate(J.parse(test.due_jalali))}</span>
+          <span>${productionRangeText(product)}</span>
         </div>
         <button class="task-action" type="button" data-action="toggle-test" data-id="${P.escapeHtml(test.id)}" data-status="done">انجام شد</button>
       </article>`;
@@ -127,7 +145,20 @@
   }
   function renderProducts() {
     renderStats();
-    const visible = products.filter(productMatches);
+    let visible = products.filter(productMatches);
+    if (activeFilter === 'upcoming') {
+      /* «پیش‌رو»: nearest test first — same priority as «اولویت انجام»
+         (overdue, today, then nearest due date). Other filters keep
+         the server order. */
+      const rank = { overdue: 0, today: 1, upcoming: 2, done: 3 };
+      visible = [...visible].sort((a, b) => {
+        const nextA = nextPendingTest(a);
+        const nextB = nextPendingTest(b);
+        if (!nextA || !nextB) return nextA ? -1 : nextB ? 1 : 0;
+        return rank[testState(nextA)] - rank[testState(nextB)]
+          || nextA.due_date.localeCompare(nextB.due_date);
+      });
+    }
     $('emptyState').hidden = visible.length > 0;
     $('productList').innerHTML = visible.map(product => {
       const tests = product.tests || [];

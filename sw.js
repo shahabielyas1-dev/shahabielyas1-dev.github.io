@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qc-toolbox-v68';
+const CACHE_NAME = 'qc-toolbox-v69';
 const ASSETS = [
   './index.html',
   './assets/bundles/index.css',
