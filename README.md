@@ -30,7 +30,7 @@
 
 ### ابری — Supabase
 
-پروژهٔ Supabase با شناسهٔ `ubrydkyqmradyuiinjla` تنها منبع مشترک داده است:
+پروژهٔ Supabase با شناسهٔ `ulamcsanfwgdwgjxevgd` تنها منبع مشترک داده است:
 
 | جدول | محتوا |
 |---|---|
