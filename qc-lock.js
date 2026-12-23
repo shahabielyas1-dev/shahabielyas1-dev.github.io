@@ -44,6 +44,10 @@
      overlay ([role=dialog] max-width) or restyle its input/button. */
   var style = doc.createElement('style');
   style.textContent =
+    /* B Titr (already precached for the print forms) is the lock screen's
+       typeface, per the owner's request; Vazirmatn/Tahoma stay as fallback. */
+    '@font-face{font-family:"BTitr";src:url("./b-titr-bold.ttf") format("truetype");' +
+    'font-style:normal;font-weight:700;font-display:swap}' +
     'html.qc-locked body{visibility:hidden!important}' +
     '#qcLockOverlay{--ql-bg1:#f2f7fd;--ql-bg2:#e2edf9;--ql-ink:#12263f;--ql-muted:#7d90a8;' +
     '--ql-tile:#f4f8fd;--ql-field:#f2f7fc;--ql-ring:rgba(120,165,225,.35);--ql-disc:rgba(165,200,240,.35);' +
@@ -53,7 +57,7 @@
     'margin:0!important;overflow:hidden;' +
     'display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;' +
     'background:linear-gradient(160deg,var(--ql-bg1),var(--ql-bg2));' +
-    'color:var(--ql-ink);font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl}' +
+    'color:var(--ql-ink);font-family:"BTitr",Vazirmatn,Tahoma,sans-serif;direction:rtl}' +
     'html[data-theme="dark"] #qcLockOverlay{--ql-bg1:#0d1f36;--ql-bg2:#081426;--ql-ink:#e8f2fb;' +
     '--ql-muted:#8fa9c4;--ql-tile:#12263f;--ql-field:#10233a;--ql-ring:rgba(70,130,200,.28);' +
     '--ql-disc:rgba(50,100,170,.25);--ql-sh-dark:rgba(2,8,18,.65);--ql-sh-light:rgba(90,140,200,.16);' +
@@ -66,28 +70,30 @@
     'box-shadow:0 0 0 24px var(--ql-disc);pointer-events:none}' +
     '#qcLockOverlay .qc-lock-card{position:relative;z-index:1;width:100%;max-width:360px;' +
     'box-sizing:border-box;text-align:center}' +
-    '#qcLockOverlay .qc-lock-tile{width:132px;height:132px;margin:0 auto 26px;border-radius:38px;' +
+    '#qcLockOverlay .qc-lock-tile{width:132px;height:132px;margin:0 auto 30px;border-radius:38px;' +
     'background:var(--ql-tile);display:flex;align-items:center;justify-content:center;' +
     'box-shadow:14px 14px 30px var(--ql-sh-dark),-14px -14px 30px var(--ql-sh-light)}' +
     '#qcLockOverlay .qc-lock-logo{width:84px;height:84px;display:block}' +
-    '#qcLockOverlay h1{font-size:27px;margin:0 0 6px;font-weight:900;color:var(--ql-ink)}' +
-    '#qcLockOverlay p{margin:0 0 30px;color:var(--ql-muted);font-size:14.5px;font-weight:600;line-height:1.9}' +
+    '#qcLockOverlay h1{font-size:38px!important;margin:0 0 8px;font-weight:900;color:var(--ql-ink)}' +
+    '#qcLockOverlay p{margin:0 0 34px;color:var(--ql-muted);font-size:18.5px;font-weight:600;line-height:1.9}' +
     '#qcLockOverlay .qc-lock-field{position:relative}' +
     '#qcLockOverlay .qc-lock-field svg{position:absolute;inset-inline-start:22px;top:50%;' +
     'transform:translateY(-50%);width:20px;height:20px;color:var(--ql-muted);pointer-events:none}' +
-    '#qcLockOverlay input{width:100%!important;box-sizing:border-box;min-height:58px;' +
-    'padding:14px 54px;border-radius:999px!important;border:1px solid rgba(255,255,255,.55)!important;' +
+    '#qcLockOverlay input{width:100%!important;box-sizing:border-box;min-height:64px;' +
+    'padding:16px 54px;border-radius:999px!important;border:1px solid rgba(255,255,255,.55)!important;' +
     'background:var(--ql-field)!important;color:var(--ql-ink)!important;' +
-    'font:inherit;font-size:17px!important;font-weight:700;text-align:center;letter-spacing:3px;outline:none;' +
+    'font-family:"BTitr",Vazirmatn,Tahoma,sans-serif!important;' +
+    'font-size:20px!important;font-weight:700;text-align:center;letter-spacing:3px;outline:none;' +
     'box-shadow:7px 7px 18px var(--ql-sh-dark),-7px -7px 18px var(--ql-sh-light);' +
     'transition:box-shadow .15s ease}' +
     '#qcLockOverlay input::placeholder{color:var(--ql-muted)!important;font-weight:600!important;letter-spacing:0}' +
     '#qcLockOverlay input:focus{outline:none!important;box-shadow:7px 7px 18px var(--ql-sh-dark),-7px -7px 18px var(--ql-sh-light),' +
     '0 0 0 3px rgba(47,123,255,.35)}' +
-    '#qcLockOverlay button{position:relative;width:100%;min-height:58px;margin-top:16px;padding:14px 54px;' +
+    '#qcLockOverlay button{position:relative;width:100%;min-height:64px;margin-top:18px;padding:16px 54px;' +
     'border:0!important;border-radius:999px!important;' +
     'background:linear-gradient(90deg,#2f7bff,#1b5fe0)!important;color:#fff!important;' +
-    'font:inherit;font-size:17px;font-weight:800;cursor:pointer;' +
+    'font-family:"BTitr",Vazirmatn,Tahoma,sans-serif!important;' +
+    'font-size:20px!important;font-weight:800;cursor:pointer;' +
     'box-shadow:0 16px 30px rgba(47,123,255,.38)}' +
     '#qcLockOverlay button:active{filter:brightness(.96)}' +
     '#qcLockOverlay button:disabled{opacity:.55;cursor:default}' +
@@ -95,8 +101,8 @@
     'width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);' +
     'display:flex;align-items:center;justify-content:center}' +
     '#qcLockOverlay .qc-lock-arrow svg{width:20px;height:20px}' +
-    '#qcLockOverlay .qc-lock-error{min-height:28px;margin-top:14px;color:var(--ql-error);' +
-    'font-size:14px;font-weight:700;line-height:1.9}';
+    '#qcLockOverlay .qc-lock-error{min-height:32px;margin-top:14px;color:var(--ql-error);' +
+    'font-size:16px;font-weight:700;line-height:1.9}';
   (doc.head || doc.documentElement).appendChild(style);
   doc.documentElement.classList.add('qc-locked');
 

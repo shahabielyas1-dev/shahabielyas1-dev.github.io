@@ -1645,6 +1645,7 @@ body.qc-is-index { background: var(--fl-bg) !important; }
 #homeScreen.fl-app-shell { display:block !important; min-height:100dvh; width:100%; max-width:none; background:transparent; }
 #homeScreen .fl-main { width:min(100%,980px); max-width:980px; margin:0 auto; padding:clamp(18px,3vw,40px) clamp(16px,4vw,34px) 48px !important; }
 .qc-r-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:16px; border-bottom:1px solid var(--fl-line); }
+.qc-r-actions { display:flex; align-items:center; gap:8px; }
 .qc-r-brand { display:flex; align-items:center; gap:12px; min-width:0; }
 .qc-r-brand img { width:48px; height:48px; object-fit:contain; flex-shrink:0; }
 .qc-r-brand-en { display:block; color:var(--fl-muted); font:700 12px/1.4 Arial,sans-serif; letter-spacing:.02em; }
