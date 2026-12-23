@@ -145,6 +145,7 @@
   }
   function renderProducts() {
     renderStats();
+    renderSheets();
     let visible = products.filter(productMatches);
     if (activeFilter === 'upcoming') {
       /* «پیش‌رو»: nearest test first — same priority as «اولویت انجام»
@@ -191,6 +192,8 @@
                   <span>${faDate(J.parse(test.due_jalali))}</span>
                 </div>
                 <span class="state">${stateText}</span>
+                ${test.archived_at ? '<span class="archived-mark">بایگانی‌شده</span>' : ''}
+                ${test.status === 'done' ? `<button class="small-button" type="button" data-action="edit-result" data-id="${P.escapeHtml(test.id)}">نتیجه</button>` : ''}
                 <button class="small-button" type="button" data-action="toggle-test" data-id="${P.escapeHtml(test.id)}" data-status="${test.status === 'done' ? 'pending' : 'done'}">
                   ${test.status === 'done' ? 'برگرداندن' : 'انجام شد'}
                 </button>
@@ -282,6 +285,128 @@
     showView('add');
     setTimeout(() => $('productName').focus(), 60);
   }
+  /* --- ثبت نتیجهٔ آزمون و بایگانی برگه‌ها ---
+     «انجام شد» پنجرهٔ نتیجه را باز می‌کند؛ نام آزمونگر روی همین دستگاه
+     برای پیش‌پرکردن نگه داشته می‌شود. برگهٔ جاری هر بازه ردیف‌های
+     بایگانی‌نشده است؛ برگهٔ کامل (۳۵ ردیف نتیجه‌دار) چاپ و بایگانی
+     می‌شود و ردیف‌ها از فرم جاری کنار می‌روند ولی حذف نمی‌شوند. */
+  const TESTER_KEY = 'mandegari-tester-name';
+  let resultTestId = null;
+  function findTest(id) {
+    for (const product of products) {
+      const test = (product.tests || []).find(item => item.id === id);
+      if (test) return { product, test };
+    }
+    return null;
+  }
+  function parseDecimal(value) {
+    const normalized = String(value || '')
+      .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+      .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/[٫,/]/g, '.')
+      .trim();
+    if (!normalized) return null;
+    const number = Number(normalized);
+    return Number.isFinite(number) ? number : NaN;
+  }
+  function openResultDialog(id) {
+    const found = findTest(id);
+    if (!found) return;
+    const { product, test } = found;
+    resultTestId = id;
+    $('resultTitle').textContent = test.status === 'done' ? 'نتیجهٔ آزمون' : 'انجام شد';
+    $('resultSubmit').textContent = test.status === 'done' ? 'ذخیرهٔ نتیجه' : 'ثبت و انجام شد';
+    $('resultProduct').textContent =
+      `${product.name} · ${product.size} — تست ${test.interval_label} · سررسید ${faDate(J.parse(test.due_jalali))}`;
+    $('resultPh').value = test.ph ?? '';
+    $('resultAcidity').value = test.acidity ?? '';
+    $('resultTaste').checked = test.taste_ok === true;
+    $('resultTexture').checked = test.texture_ok === true;
+    $('resultTester').value = test.tester_name || localStorage.getItem(TESTER_KEY) || '';
+    $('resultNotes').value = test.notes || '';
+    $('resultError').textContent = '';
+    const dialog = $('resultDialog');
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    setTimeout(() => $(test.ph == null ? 'resultPh' : 'resultTester').focus(), 60);
+  }
+  function closeResultDialog() {
+    const dialog = $('resultDialog');
+    if (dialog.open && typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+    resultTestId = null;
+  }
+  function hasResult(test) {
+    return Boolean(test.tester_name) || test.ph != null || test.acidity != null;
+  }
+  function currentSheetEntries(intervalKey) {
+    return products
+      .map(product => ({ product, test: (product.tests || []).find(t => t.interval_key === intervalKey) }))
+      .filter(entry => entry.test && !entry.test.archived_at)
+      .sort((a, b) => a.test.due_date.localeCompare(b.test.due_date)
+        || String(a.product.name).localeCompare(String(b.product.name), 'fa'));
+  }
+  function archivedSheets() {
+    const groups = new Map();
+    for (const { test } of allTests()) {
+      if (!test.archived_at) continue;
+      const key = `${test.interval_key}|${test.archived_at}`;
+      if (!groups.has(key)) {
+        groups.set(key, {
+          interval: J.INTERVALS.find(item => item.key === test.interval_key),
+          archivedAt: test.archived_at, count: 0
+        });
+      }
+      groups.get(key).count += 1;
+    }
+    return [...groups.values()].sort((a, b) => b.archivedAt.localeCompare(a.archivedAt));
+  }
+  function renderSheets() {
+    $('sheetList').innerHTML = J.INTERVALS.map(interval => {
+      const sheet = currentSheetEntries(interval.key).slice(0, P.ROWS_PER_PAGE);
+      const filled = sheet.filter(entry => entry.test.status === 'done' && hasResult(entry.test));
+      const full = filled.length >= P.ROWS_PER_PAGE;
+      return `<article class="sheet-card">
+        <div class="sheet-head">
+          <strong>فرم ${interval.label}</strong>
+          <span class="sheet-progress">${faNumber(filled.length)} از ${faNumber(P.ROWS_PER_PAGE)} ردیف برگهٔ جاری پر شده</span>
+        </div>
+        <div class="sheet-bar"><i style="width:${Math.round(filled.length / P.ROWS_PER_PAGE * 100)}%"></i></div>
+        <div class="sheet-actions">
+          <button class="small-button" type="button" data-action="print-sheet" data-interval="${interval.key}">چاپ فرم جاری</button>
+          <button class="small-button" type="button" data-action="archive-sheet" data-interval="${interval.key}" ${full ? '' : 'disabled'}>چاپ برگهٔ کامل و انتقال به بایگانی</button>
+          ${filled.length && !full ? `<button class="small-button" type="button" data-action="archive-partial" data-interval="${interval.key}">بایگانی دستی همین برگه</button>` : ''}
+        </div>
+      </article>`;
+    }).join('');
+    const sheets = archivedSheets();
+    $('archiveEmpty').hidden = sheets.length > 0;
+    $('archiveList').innerHTML = sheets.map(sheet => `<article class="archive-card">
+        <div class="archive-copy">
+          <strong>فرم ${P.escapeHtml(sheet.interval?.label || '')}</strong>
+          <span>${faNumber(sheet.count)} ردیف · بایگانی در ${faDate(J.fromGregorian(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tehran' }).format(new Date(sheet.archivedAt))))}</span>
+        </div>
+        <button class="small-button" type="button" data-action="reprint-archive"
+          data-interval="${P.escapeHtml(sheet.interval?.key || '')}"
+          data-archived-at="${P.escapeHtml(sheet.archivedAt)}">چاپ دوباره</button>
+      </article>`).join('');
+  }
+  async function archiveSheet(intervalKey, partial, button) {
+    const sheet = currentSheetEntries(intervalKey).slice(0, P.ROWS_PER_PAGE);
+    const filled = sheet.filter(entry => entry.test.status === 'done' && hasResult(entry.test));
+    const interval = J.INTERVALS.find(item => item.key === intervalKey);
+    if (!filled.length) return;
+    if (partial && !confirm(`برگهٔ فرم ${interval.label} هنوز کامل نشده است (${filled.length} از ${P.ROWS_PER_PAGE} ردیف). همین ردیف‌های نتیجه‌دار چاپ و بایگانی شوند؟`)) return;
+    printHtml(P.buildFormPages(products, interval));
+    if (!confirm('برگه چاپ شد؟ با تأیید، این ردیف‌ها به بایگانی منتقل می‌شوند و برگهٔ تازه شروع می‌شود.')) return;
+    setBusy(button, true, 'در حال بایگانی…');
+    try {
+      const data = await api('archiveTests', { testIds: filled.map(entry => entry.test.id) });
+      await loadProducts();
+      toast(`${faNumber(data.archived ?? filled.length)} ردیف به بایگانی منتقل شد.`);
+    } finally { setBusy(button, false); }
+  }
+
   function printHtml(html) {
     $('printArea').innerHTML = html;
     requestAnimationFrame(() => setTimeout(() => window.print(), 80));
@@ -512,19 +637,67 @@
         toast('محصول حذف شد.');
       }
       if (button.dataset.action === 'toggle-test') {
+        if (button.dataset.status === 'done') { openResultDialog(button.dataset.id); return; }
         setBusy(button, true, 'در حال ثبت…');
         await api('setTestStatus', { testId: button.dataset.id, status: button.dataset.status });
         await loadProducts();
       }
+      if (button.dataset.action === 'edit-result') openResultDialog(button.dataset.id);
+      if (button.dataset.action === 'print-sheet') {
+        const interval = J.INTERVALS.find(item => item.key === button.dataset.interval);
+        printHtml(P.buildFormPages(products, interval));
+      }
+      if (button.dataset.action === 'archive-sheet') await archiveSheet(button.dataset.interval, false, button);
+      if (button.dataset.action === 'archive-partial') await archiveSheet(button.dataset.interval, true, button);
+      if (button.dataset.action === 'reprint-archive') {
+        const interval = J.INTERVALS.find(item => item.key === button.dataset.interval);
+        printHtml(P.buildFormPages(products, interval, { archivedAt: button.dataset.archivedAt }));
+      }
     } catch (error) { toast(error.message); }
   });
-  $('printButtons').innerHTML = J.INTERVALS.map(interval =>
-    `<button type="button" data-print="${interval.key}"><span>فرم ${interval.label}</span><small>چاپ فرم رسمی این بازه</small></button>`).join('');
-  $('printButtons').addEventListener('click', event => {
-    const button = event.target.closest('button[data-print]');
-    if (!button) return;
-    const interval = J.INTERVALS.find(item => item.key === button.dataset.print);
-    printHtml(P.buildFormPages(products, interval));
+  $('resultClose').addEventListener('click', closeResultDialog);
+  $('resultCancel').addEventListener('click', closeResultDialog);
+  $('resultDialog').addEventListener('click', event => {
+    if (event.target === $('resultDialog')) closeResultDialog();
+  });
+  $('resultForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!resultTestId) return;
+    const ph = parseDecimal($('resultPh').value);
+    const acidity = parseDecimal($('resultAcidity').value);
+    const tester = $('resultTester').value.trim();
+    const notes = $('resultNotes').value.trim();
+    const fail = message => { $('resultError').textContent = message; };
+    if (Number.isNaN(ph) || (ph !== null && (ph < 0 || ph > 14))) return fail('مقدار pH باید عددی بین ۰ تا ۱۴ باشد.');
+    if (Number.isNaN(acidity) || (acidity !== null && (acidity < 0 || acidity > 5))) return fail('مقدار اسیدیته باید عددی بین ۰ تا ۵ باشد.');
+    if (!tester) { $('resultTester').focus(); return fail('نام آزمونگر را وارد کنید.'); }
+    const button = $('resultSubmit');
+    setBusy(button, true, 'در حال ثبت…');
+    try {
+      await api('setTestStatus', {
+        testId: resultTestId, status: 'done',
+        result: {
+          ph, acidity,
+          taste_ok: $('resultTaste').checked,
+          texture_ok: $('resultTexture').checked,
+          tester_name: tester,
+          notes: notes || null
+        }
+      });
+      localStorage.setItem(TESTER_KEY, tester);
+      const savedId = resultTestId;
+      closeResultDialog();
+      await loadProducts();
+      /* Old server versions ignore result fields: warn instead of
+         silently losing the measurements. */
+      const saved = findTest(savedId);
+      if (saved && !hasResult(saved.test)) {
+        toast('تست انجام‌شده ثبت شد، ولی نتیجه روی سرور ذخیره نشد؛ نسخهٔ سرور قدیمی است.');
+      } else {
+        toast('نتیجهٔ آزمون ثبت شد.');
+      }
+    } catch (error) { fail(error.message); }
+    finally { setBusy(button, false); }
   });
   $('printAllButton').addEventListener('click', () => printHtml(P.buildAllForms(products, J.INTERVALS)));
   $('notificationButton').addEventListener('click', async event => {
