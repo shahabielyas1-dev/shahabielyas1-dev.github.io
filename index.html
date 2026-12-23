@@ -362,11 +362,14 @@
     function refresh(){
       const token = window.QcAuth ? QcAuth.token() : '';
       if (!token) { badge.hidden = true; return; }
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
       fetch(QC_CONFIG.supabaseUrl.replace(/\/$/, '') + '/functions/v1/' + (QC_CONFIG.functionName || 'mandegari-api'), {
         method: 'POST',
         headers: { 'content-type': 'application/json', apikey: QC_CONFIG.supabaseAnonKey, 'x-mandegari-token': token },
-        body: JSON.stringify({ action: 'list' })
-      }).then(r => r.ok ? r.json() : null).then(data => {
+        body: JSON.stringify({ action: 'list' }),
+        signal: controller ? controller.signal : undefined
+      }).then(r => { if (timer) clearTimeout(timer); return r.ok ? r.json() : null; }).then(data => {
         if (!data || !Array.isArray(data.products)) return;
         const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Tehran' });
         let count = 0;

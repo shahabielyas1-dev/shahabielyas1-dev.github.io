@@ -159,11 +159,17 @@
       if (!input.value) { input.focus(); return; }
       button.disabled = true;
       error.textContent = '';
+      /* 24 Dec 2026 incident: without a timeout a dead network left the
+         button dimmed forever with no message. Abort after 15s and say so. */
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = controller ? global.setTimeout(function () { controller.abort(); }, 15000) : null;
       fetch(config.supabaseUrl.replace(/\/$/, '') + '/functions/v1/' + (config.functionName || 'mandegari-api'), {
         method: 'POST',
         headers: { 'content-type': 'application/json', apikey: config.supabaseAnonKey },
-        body: JSON.stringify({ action: 'login', password: input.value })
+        body: JSON.stringify({ action: 'login', password: input.value }),
+        signal: controller ? controller.signal : undefined
       }).then(function (response) {
+        if (timer) global.clearTimeout(timer);
         return response.json().catch(function () { return {}; }).then(function (data) {
           if (!response.ok || !data.token) {
             throw new Error(data.message || 'ورود انجام نشد. دوباره تلاش کنید.');
@@ -179,7 +185,13 @@
           }
         });
       }).catch(function (err) {
-        error.textContent = err && err.message ? err.message : 'ارتباط با سرور انجام نشد. دوباره تلاش کنید.';
+        if (timer) global.clearTimeout(timer);
+        /* AbortError = our 15s timeout; TypeError = network failure
+           (fetch rejects with an English message we must not show). */
+        var networkFailure = err && (err.name === 'AbortError' || err.name === 'TypeError');
+        error.textContent = networkFailure
+          ? 'اتصال به سرور برقرار نشد؛ اینترنت را بررسی کن و دوباره تلاش کن.'
+          : (err && err.message ? err.message : 'ارتباط با سرور انجام نشد. دوباره تلاش کنید.');
         input.value = '';
         button.disabled = false;
         input.focus();

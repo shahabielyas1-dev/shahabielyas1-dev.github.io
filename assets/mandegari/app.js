@@ -46,15 +46,30 @@
   }
   async function api(action, payload = {}) {
     if (!configured) throw new Error('اتصال ابری برنامه تنظیم نشده است.');
-    const response = await fetch(`${config.supabaseUrl.replace(/\/$/, '')}/functions/v1/${config.functionName || 'mandegari-api'}`, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        apikey: config.supabaseAnonKey,
-        ...(token ? { 'x-mandegari-token': token } : {})
-      },
-      body: JSON.stringify({ action, ...payload })
-    });
+    /* Same 15s timeout as the login (qc-auth.js): a dead network must
+       surface a Persian error, never hang the section silently. */
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 15000) : null;
+    let response;
+    try {
+      response = await fetch(`${config.supabaseUrl.replace(/\/$/, '')}/functions/v1/${config.functionName || 'mandegari-api'}`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          apikey: config.supabaseAnonKey,
+          ...(token ? { 'x-mandegari-token': token } : {})
+        },
+        body: JSON.stringify({ action, ...payload }),
+        signal: controller ? controller.signal : undefined
+      });
+    } catch (err) {
+      if (err && (err.name === 'AbortError' || err.name === 'TypeError')) {
+        throw new Error('اتصال به سرور برقرار نشد؛ اینترنت را بررسی کن و دوباره تلاش کن.');
+      }
+      throw err;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
     let data = {};
     try { data = await response.json(); } catch { /* پاسخ نامعتبر پایین مدیریت می‌شود */ }
     if (!response.ok) {
