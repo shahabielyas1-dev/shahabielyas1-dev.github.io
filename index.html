@@ -2,6 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('qc-theme')==='dark'?'dark':'light')}catch(_){document.documentElement.setAttribute('data-theme','light')}</script>
+<script src="qc-lock.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#edf8fb">
@@ -158,6 +159,7 @@
         <img src="qc-toolbox-logo-symbol.webp" alt="" width="48" height="48" aria-hidden="true">
         <div><span class="qc-r-brand-en">QC Toolbox</span><h1>کنترل کیفیت</h1></div>
       </div>
+      <button type="button" class="fl-icon-action" id="lockBtn" title="قفل‌کردن برنامه" aria-label="قفل‌کردن برنامه" style="width:auto;padding:0 14px;font:inherit;font-size:14px;font-weight:700" onclick="window.QcLock&&QcLock.lock()">قفل کن</button>
       <button type="button" class="fl-icon-action qc-r-theme" id="themeToggleBtn" title="تغییر حالت روشن و شب" aria-label="تغییر حالت روشن و شب"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button>
     </header>
     <div class="qc-r-date" aria-label="تاریخ امروز"><span id="todayWeekday">—</span><span id="todayDate">—</span></div>
