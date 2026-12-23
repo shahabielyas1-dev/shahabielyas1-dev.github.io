@@ -36,38 +36,66 @@
 
   /* Hide the page as early as possible; the overlay opts back into
      visibility so only the lock screen shows. */
-  /* Theme-aware via the app's own --fl-* variables (defined per page bundle
-     for :root and :root[data-theme="dark"]); fallbacks are the light values.
-     The !important guards beat generic bundle rules that otherwise shrink
-     the overlay ([role=dialog] max-width) or restyle its input/button. */
+  /* Neomorphic lock screen (inspired by the owner's reference): pale
+     blue-white with soft curved corner shapes in light theme, deep navy
+     variant in dark. Colours switch on html[data-theme], which every page
+     sets from localStorage 'qc-theme' before this file runs. The
+     !important guards beat generic bundle rules that otherwise shrink the
+     overlay ([role=dialog] max-width) or restyle its input/button. */
   var style = doc.createElement('style');
   style.textContent =
     'html.qc-locked body{visibility:hidden!important}' +
-    '#qcLockOverlay{visibility:visible;position:fixed;inset:0;z-index:2147483647;' +
+    '#qcLockOverlay{--ql-bg1:#f2f7fd;--ql-bg2:#e2edf9;--ql-ink:#12263f;--ql-muted:#7d90a8;' +
+    '--ql-tile:#f4f8fd;--ql-field:#f2f7fc;--ql-ring:rgba(120,165,225,.35);--ql-disc:rgba(165,200,240,.35);' +
+    '--ql-sh-dark:rgba(163,183,214,.5);--ql-sh-light:rgba(255,255,255,.95);--ql-error:#d6455a;' +
+    'visibility:visible;position:fixed;inset:0;z-index:2147483647;' +
     'width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;' +
-    'margin:0!important;overflow-y:auto;' +
-    'display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;' +
-    'background:var(--fl-bg,#f1f8fb);' +
-    'background:radial-gradient(ellipse at 72% -12%,color-mix(in srgb,var(--fl-teal,#16b7c4) 14%,transparent),transparent 40%),var(--fl-bg,#f1f8fb);' +
-    'color:var(--fl-ink,#17354b);font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl}' +
-    '#qcLockOverlay .qc-lock-card{width:100%;max-width:360px;background:var(--fl-surface,#ffffff);' +
-    'border:1px solid var(--fl-line,#dcebf1);border-radius:24px;padding:32px 26px 22px;box-sizing:border-box;text-align:center;' +
-    'box-shadow:var(--fl-shadow,0 10px 28px rgba(27,86,111,.075))}' +
-    '#qcLockOverlay .qc-lock-logo{width:64px;height:64px;border-radius:18px;display:block;margin:0 auto 14px}' +
-    '#qcLockOverlay h1{font-size:21px;margin:0 0 4px;font-weight:800;color:var(--fl-ink,#17354b)}' +
-    '#qcLockOverlay p{margin:0 0 22px;color:var(--fl-muted,#688393);font-size:14px;font-weight:600;line-height:1.9}' +
-    '#qcLockOverlay input{width:100%!important;box-sizing:border-box;min-height:52px;padding:13px 14px;border-radius:14px;' +
-    'border:1px solid var(--fl-line,#dcebf1)!important;background:var(--fl-surface-soft,#f7fbfd)!important;' +
-    'color:var(--fl-ink,#17354b)!important;font:inherit;font-size:17px!important;font-weight:700;' +
-    'text-align:center;letter-spacing:3px;outline:none;transition:border-color .15s ease,box-shadow .15s ease}' +
-    '#qcLockOverlay input:focus{border-color:var(--fl-teal,#16b7c4)!important;' +
-    'box-shadow:0 0 0 3px color-mix(in srgb,var(--fl-teal,#16b7c4) 22%,transparent)}' +
-    '#qcLockOverlay button{width:100%;min-height:52px;margin-top:12px;padding:13px;border:1px solid var(--fl-teal,#16b7c4)!important;' +
-    'border-radius:14px;background:var(--fl-teal,#16b7c4)!important;color:#fff!important;' +
-    'font:inherit;font-size:16px;font-weight:800;cursor:pointer}' +
+    'margin:0!important;overflow:hidden;' +
+    'display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;' +
+    'background:linear-gradient(160deg,var(--ql-bg1),var(--ql-bg2));' +
+    'color:var(--ql-ink);font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl}' +
+    'html[data-theme="dark"] #qcLockOverlay{--ql-bg1:#0d1f36;--ql-bg2:#081426;--ql-ink:#e8f2fb;' +
+    '--ql-muted:#8fa9c4;--ql-tile:#12263f;--ql-field:#10233a;--ql-ring:rgba(70,130,200,.28);' +
+    '--ql-disc:rgba(50,100,170,.25);--ql-sh-dark:rgba(2,8,18,.65);--ql-sh-light:rgba(90,140,200,.16);' +
+    '--ql-error:#f28c95}' +
+    '#qcLockOverlay::before{content:"";position:absolute;top:-150px;inset-inline-start:-150px;' +
+    'width:340px;height:340px;border-radius:50%;border:34px solid var(--ql-ring);' +
+    'box-shadow:0 0 0 26px var(--ql-disc);pointer-events:none}' +
+    '#qcLockOverlay::after{content:"";position:absolute;bottom:-170px;inset-inline-end:-140px;' +
+    'width:360px;height:360px;border-radius:50%;border:30px solid var(--ql-ring);' +
+    'box-shadow:0 0 0 24px var(--ql-disc);pointer-events:none}' +
+    '#qcLockOverlay .qc-lock-card{position:relative;z-index:1;width:100%;max-width:360px;' +
+    'box-sizing:border-box;text-align:center}' +
+    '#qcLockOverlay .qc-lock-tile{width:132px;height:132px;margin:0 auto 26px;border-radius:38px;' +
+    'background:var(--ql-tile);display:flex;align-items:center;justify-content:center;' +
+    'box-shadow:14px 14px 30px var(--ql-sh-dark),-14px -14px 30px var(--ql-sh-light)}' +
+    '#qcLockOverlay .qc-lock-logo{width:84px;height:84px;display:block}' +
+    '#qcLockOverlay h1{font-size:27px;margin:0 0 6px;font-weight:900;color:var(--ql-ink)}' +
+    '#qcLockOverlay p{margin:0 0 30px;color:var(--ql-muted);font-size:14.5px;font-weight:600;line-height:1.9}' +
+    '#qcLockOverlay .qc-lock-field{position:relative}' +
+    '#qcLockOverlay .qc-lock-field svg{position:absolute;inset-inline-start:22px;top:50%;' +
+    'transform:translateY(-50%);width:20px;height:20px;color:var(--ql-muted);pointer-events:none}' +
+    '#qcLockOverlay input{width:100%!important;box-sizing:border-box;min-height:58px;' +
+    'padding:14px 54px;border-radius:999px!important;border:1px solid rgba(255,255,255,.55)!important;' +
+    'background:var(--ql-field)!important;color:var(--ql-ink)!important;' +
+    'font:inherit;font-size:17px!important;font-weight:700;text-align:center;letter-spacing:3px;outline:none;' +
+    'box-shadow:7px 7px 18px var(--ql-sh-dark),-7px -7px 18px var(--ql-sh-light);' +
+    'transition:box-shadow .15s ease}' +
+    '#qcLockOverlay input::placeholder{color:var(--ql-muted)!important;font-weight:600!important;letter-spacing:0}' +
+    '#qcLockOverlay input:focus{outline:none!important;box-shadow:7px 7px 18px var(--ql-sh-dark),-7px -7px 18px var(--ql-sh-light),' +
+    '0 0 0 3px rgba(47,123,255,.35)}' +
+    '#qcLockOverlay button{position:relative;width:100%;min-height:58px;margin-top:16px;padding:14px 54px;' +
+    'border:0!important;border-radius:999px!important;' +
+    'background:linear-gradient(90deg,#2f7bff,#1b5fe0)!important;color:#fff!important;' +
+    'font:inherit;font-size:17px;font-weight:800;cursor:pointer;' +
+    'box-shadow:0 16px 30px rgba(47,123,255,.38)}' +
     '#qcLockOverlay button:active{filter:brightness(.96)}' +
     '#qcLockOverlay button:disabled{opacity:.55;cursor:default}' +
-    '#qcLockOverlay .qc-lock-error{min-height:26px;margin-top:12px;color:var(--fl-red,#ee6875);' +
+    '#qcLockOverlay .qc-lock-arrow{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);' +
+    'width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);' +
+    'display:flex;align-items:center;justify-content:center}' +
+    '#qcLockOverlay .qc-lock-arrow svg{width:20px;height:20px}' +
+    '#qcLockOverlay .qc-lock-error{min-height:28px;margin-top:14px;color:var(--ql-error);' +
     'font-size:14px;font-weight:700;line-height:1.9}';
   (doc.head || doc.documentElement).appendChild(style);
   doc.documentElement.classList.add('qc-locked');
@@ -107,11 +135,16 @@
     overlay.setAttribute('aria-label', 'قفل ورود جعبه‌ابزار QC');
     overlay.innerHTML =
       '<form class="qc-lock-card" id="qcLockForm">' +
-      '<img class="qc-lock-logo" src="qc-toolbox-logo-symbol.webp" alt="" width="64" height="64" aria-hidden="true">' +
+      '<div class="qc-lock-tile"><img class="qc-lock-logo" src="qc-toolbox-logo-symbol.webp" alt="" width="84" height="84" aria-hidden="true"></div>' +
       '<h1>جعبه‌ابزار QC</h1>' +
       '<p>برای ورود، رمز را وارد کنید</p>' +
-      '<input id="qcLockInput" type="password" inputmode="numeric" autocomplete="current-password" aria-label="رمز ورود">' +
-      '<button type="submit" id="qcLockButton">ورود</button>' +
+      '<div class="qc-lock-field">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>' +
+      '<input id="qcLockInput" type="password" inputmode="numeric" autocomplete="current-password" aria-label="رمز ورود" placeholder="رمز عبور">' +
+      '</div>' +
+      '<button type="submit" id="qcLockButton">ورود' +
+      '<span class="qc-lock-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></span>' +
+      '</button>' +
       '<div class="qc-lock-error" id="qcLockError" role="alert" aria-live="polite"></div>' +
       '</form>';
     doc.body.appendChild(overlay);
