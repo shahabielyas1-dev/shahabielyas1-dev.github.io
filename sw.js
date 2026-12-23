@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qc-toolbox-v62';
+const CACHE_NAME = 'qc-toolbox-v63';
 const ASSETS = [
   './index.html',
   './assets/bundles/index.css',
@@ -10,6 +10,7 @@ const ASSETS = [
   './assets/bundles/backup-manager.css',
   './foodlab-theme-controls-phaseI.js',
   './foodlab-core.js',
+  './qc-lock.js',
   './backup-manager.html',
   './order-merge-v19.html',
   './alis-export-print-logo.webp',
