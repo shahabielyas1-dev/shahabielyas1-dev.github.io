@@ -91,8 +91,16 @@
           <input id="productionEnd" type="hidden">
 
           <label class="field">
+            <span>محصول</span>
+            <select id="productCatalogSelect" aria-label="انتخاب محصول از فهرست جعبه‌ابزار">
+              <option value="">— انتخاب از فهرست محصولات —</option>
+              <option value="__manual__">سایر / ورود دستی</option>
+            </select>
+          </label>
+
+          <label class="field" id="manualNameField" hidden>
             <span>نام محصول</span>
-            <input id="productName" type="text" maxlength="120" required placeholder="مثلاً شیر کم‌چرب" autocomplete="off">
+            <input id="productName" type="text" maxlength="120" placeholder="مثلاً شیر کم‌چرب" autocomplete="off">
           </label>
 
           <fieldset class="field-group">
@@ -168,10 +176,18 @@
             <h2 id="printTitle">چاپ فرم</h2>
           </div>
         </div>
-        <p class="page-note">بازهٔ موردنظر را انتخاب کنید. فرم با همان قالب رسمی شرکت چاپ می‌شود و نتیجهٔ آزمون دستی نوشته خواهد شد.</p>
-        <div id="printButtons" class="print-grid"></div>
-        <button id="printAllButton" class="primary submit-button" type="button">چاپ هر پنج فرم</button>
+        <p class="page-note">نتیجهٔ هر آزمون هنگام «انجام شد» ثبت می‌شود و روی فرم رسمی چاپ می‌آید. وقتی برگهٔ A4 یک بازه کامل پر شد، چاپش بگیرید و به بایگانی منتقل کنید تا برگهٔ تازه شروع شود؛ ردیف‌های بایگانی‌شده حذف نمی‌شوند و دوباره قابل چاپ‌اند.</p>
+        <div id="sheetList" class="sheet-list"></div>
+        <button id="printAllButton" class="primary submit-button" type="button">چاپ هر پنج فرم جاری</button>
         <p class="print-hint">تنظیم چاپ: A4 عمودی، مقیاس ۱۰۰٪ و حاشیهٔ «هیچ‌کدام».</p>
+        <div class="section-head archive-head">
+          <h3>بایگانی برگه‌ها</h3>
+        </div>
+        <div id="archiveList" class="archive-list"></div>
+        <div id="archiveEmpty" class="empty-card" hidden>
+          <strong>هنوز برگه‌ای بایگانی نشده است.</strong>
+          <span>برگه‌های کامل‌شده اینجا نگه داشته می‌شوند.</span>
+        </div>
       </section>
     </main>
 
@@ -235,9 +251,50 @@
     </div>
   </dialog>
 
+  <dialog id="resultDialog" class="calendar-dialog" aria-labelledby="resultTitle">
+    <form id="resultForm" class="calendar-sheet result-sheet" novalidate>
+      <div class="calendar-head">
+        <div>
+          <p class="eyebrow" id="resultEyebrow">ثبت نتیجهٔ آزمون</p>
+          <h3 id="resultTitle">انجام شد</h3>
+        </div>
+        <button id="resultClose" class="icon-button bordered" type="button" aria-label="بستن">×</button>
+      </div>
+      <p class="result-product" id="resultProduct"></p>
+      <div class="result-grid">
+        <label class="field">
+          <span>pH</span>
+          <input id="resultPh" type="text" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="6.65">
+        </label>
+        <label class="field">
+          <span>اسیدیته</span>
+          <input id="resultAcidity" type="text" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="0.14">
+        </label>
+      </div>
+      <div class="result-checks">
+        <label class="result-check"><input id="resultTaste" type="checkbox"><span>طعم مطلوب</span></label>
+        <label class="result-check"><input id="resultTexture" type="checkbox"><span>بافت مطلوب</span></label>
+      </div>
+      <label class="field">
+        <span>نام آزمونگر</span>
+        <input id="resultTester" type="text" maxlength="80" autocomplete="off" placeholder="نام کارشناس انجام‌دهندهٔ آزمون">
+      </label>
+      <label class="field">
+        <span>توضیحات</span>
+        <textarea id="resultNotes" maxlength="500" rows="2" placeholder="اختیاری"></textarea>
+      </label>
+      <p id="resultError" class="error" role="alert"></p>
+      <div class="calendar-actions">
+        <button id="resultCancel" class="secondary" type="button">انصراف</button>
+        <button id="resultSubmit" class="primary" type="submit">ثبت و انجام شد</button>
+      </div>
+    </form>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <section id="printArea" aria-hidden="true"></section>
 
+  <script src="qc-product-catalog.js"></script>
   <script src="assets/mandegari/media.js"></script>
   <script src="assets/mandegari/jalali.js"></script>
   <script src="assets/mandegari/print.js"></script>

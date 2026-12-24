@@ -47,6 +47,13 @@
         </tbody>
       </table>`;
   }
+  /* Recorded result columns; blank when nothing was recorded, so the
+     sheet can still be completed by hand. Layout/columns unchanged. */
+  function resultNumber(value) {
+    if (value === null || value === undefined || value === '') return '';
+    const number = Number(value);
+    return Number.isFinite(number) ? String(number) : '';
+  }
   function row(product, test) {
     if (!product) return `<tr class="form-row">${'<td></td>'.repeat(10)}</tr>`;
     return `<tr class="form-row">
@@ -54,13 +61,23 @@
       <td>${escapeHtml(product.size)}</td>
       <td class="date-cell">${escapeHtml(productionRange(product))}</td>
       <td class="date-cell">${escapeHtml(test?.due_jalali || '')}</td>
-      <td></td><td></td><td></td><td></td><td></td><td></td>
+      <td>${escapeHtml(resultNumber(test?.ph))}</td>
+      <td>${escapeHtml(resultNumber(test?.acidity))}</td>
+      <td>${test?.taste_ok ? 'مطلوب' : ''}</td>
+      <td>${test?.texture_ok ? 'مطلوب' : ''}</td>
+      <td>${escapeHtml(test?.tester_name || '')}</td>
+      <td>${escapeHtml(test?.notes || '')}</td>
     </tr>`;
   }
-  function buildFormPages(products, interval) {
+  /* options.archivedAt: print exactly one archived sheet (rows whose
+     archived_at matches). Default: the current sheet — archived rows
+     leave the current form but are never deleted. */
+  function buildFormPages(products, interval, options = {}) {
     const entries = products
       .map(product => ({ product, test: (product.tests || []).find(t => t.interval_key === interval.key) }))
-      .filter(entry => entry.test)
+      .filter(entry => entry.test && (options.archivedAt
+        ? entry.test.archived_at === options.archivedAt
+        : !entry.test.archived_at))
       .sort((a, b) => String(a.test.due_date).localeCompare(String(b.test.due_date))
         || String(a.product.name).localeCompare(String(b.product.name), 'fa'));
     const pages = [];
