@@ -91,8 +91,16 @@
           <input id="productionEnd" type="hidden">
 
           <label class="field">
+            <span>محصول</span>
+            <select id="productCatalogSelect" aria-label="انتخاب محصول از فهرست جعبه‌ابزار">
+              <option value="">— انتخاب از فهرست محصولات —</option>
+              <option value="__manual__">سایر / ورود دستی</option>
+            </select>
+          </label>
+
+          <label class="field" id="manualNameField" hidden>
             <span>نام محصول</span>
-            <input id="productName" type="text" maxlength="120" required placeholder="مثلاً شیر کم‌چرب" autocomplete="off">
+            <input id="productName" type="text" maxlength="120" placeholder="مثلاً شیر کم‌چرب" autocomplete="off">
           </label>
 
           <fieldset class="field-group">
@@ -286,6 +294,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <section id="printArea" aria-hidden="true"></section>
 
+  <script src="qc-product-catalog.js"></script>
   <script src="assets/mandegari/media.js"></script>
   <script src="assets/mandegari/jalali.js"></script>
   <script src="assets/mandegari/print.js"></script>

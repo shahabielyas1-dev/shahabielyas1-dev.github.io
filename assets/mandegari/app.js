@@ -232,6 +232,82 @@
       input.checked = input.value === String(value || '');
     });
   }
+  /* --- فهرست محصولات جعبه‌ابزار در ثبت ---
+     نام محصول از کاتالوگ مشترک جعبه‌ابزار انتخاب می‌شود تا هر بار تایپ
+     نشود: اول نسخهٔ داخلی/کش محلی (همان کلید qc-product-catalog ابزار
+     لبنیات)، بعد product_catalog سرور (خواندن عمومی qc_settings).
+     فقط محصولات فعال می‌آیند؛ انتخاب محصول سایز را هم تنظیم می‌کند و
+     تغییر دستی سایز همچنان ممکن است. «سایر / ورود دستی» برای محصولی
+     است که در کاتالوگ نیست. */
+  const MANUAL_PRODUCT = '__manual__';
+  let catalogProducts = [];
+  function activeCatalog(raw) {
+    if (!window.QCProductCatalog) return [];
+    return QCProductCatalog.normalizeCatalog(raw).filter(product => product.active === true);
+  }
+  function renderCatalogOptions() {
+    const select = $('productCatalogSelect');
+    if (!select) return;
+    const previous = select.value;
+    select.replaceChildren(new Option('— انتخاب از فهرست محصولات —', ''));
+    [
+      { type: 'standard', label: 'محصولات عادی' },
+      { type: 'restaurant', label: 'محصولات ویژه رستوران — اسلیو' }
+    ].forEach(groupInfo => {
+      const items = catalogProducts.filter(product => product.productionType === groupInfo.type);
+      if (!items.length) return;
+      const group = document.createElement('optgroup');
+      group.label = groupInfo.label;
+      items.forEach(product => group.appendChild(new Option(product.displayName, product.id)));
+      select.appendChild(group);
+    });
+    select.appendChild(new Option('سایر / ورود دستی', MANUAL_PRODUCT));
+    if (Array.from(select.options).some(option => option.value === previous)) select.value = previous;
+  }
+  function syncCatalogSelection() {
+    const select = $('productCatalogSelect');
+    const manual = select.value === MANUAL_PRODUCT;
+    $('manualNameField').hidden = !manual;
+    if (manual) return;
+    const product = catalogProducts.find(item => item.id === select.value);
+    $('productName').value = product ? product.name : '';
+    if (product && (product.volumeMl === 200 || product.volumeMl === 1000)) {
+      setSelectedSize(product.volumeMl);
+    }
+  }
+  async function loadCatalog() {
+    catalogProducts = activeCatalog(null);
+    try {
+      const cached = localStorage.getItem('qc-product-catalog');
+      if (cached) catalogProducts = activeCatalog(JSON.parse(cached));
+    } catch { /* نسخهٔ داخلی می‌ماند */ }
+    renderCatalogOptions();
+    if (!configured) return;
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 15000) : null;
+    try {
+      const response = await fetch(
+        `${config.supabaseUrl.replace(/\/$/, '')}/rest/v1/qc_settings?key=eq.product_catalog&select=value`,
+        {
+          headers: { apikey: config.supabaseAnonKey, Authorization: `Bearer ${config.supabaseAnonKey}` },
+          signal: controller ? controller.signal : undefined
+        });
+      if (!response.ok) return;
+      const rows = await response.json();
+      const value = Array.isArray(rows) && rows[0] ? rows[0].value : null;
+      if (!value) return;
+      catalogProducts = activeCatalog(value);
+      try { localStorage.setItem('qc-product-catalog', JSON.stringify(value)); } catch { /* کش اختیاری */ }
+      const before = $('productCatalogSelect').value;
+      renderCatalogOptions();
+      /* انتخاب قبلی کاربر (از جمله سایز دستی) دست نخورد؛ فقط اگر محصول
+         انتخاب‌شده از کاتالوگ تازه حذف شده باشد نام پاک می‌شود. */
+      if (before && before !== MANUAL_PRODUCT && $('productCatalogSelect').value !== before) {
+        $('productName').value = '';
+      }
+    } catch { /* آفلاین: نسخهٔ کش/داخلی کافی است */ }
+    finally { if (timer) clearTimeout(timer); }
+  }
   function updateDateRangeButton() {
     const start = J.parse($('productionStart').value);
     const end = J.parse($('productionEnd').value);
@@ -266,6 +342,7 @@
     $('formTitle').textContent = 'محصول جدید';
     $('saveProductButton').textContent = 'ثبت محصول';
     setSelectedSize('');
+    syncCatalogSelection();
     $('cancelEditButton').hidden = true;
     $('formError').textContent = '';
     updatePreview();
@@ -274,7 +351,11 @@
     const product = products.find(p => p.id === id);
     if (!product) return;
     $('editingId').value = product.id;
+    const match = catalogProducts.find(item =>
+      item.name === product.name && item.volumeMl === Number(product.size));
+    $('productCatalogSelect').value = match ? match.id : MANUAL_PRODUCT;
     $('productName').value = product.name;
+    $('manualNameField').hidden = Boolean(match);
     setSelectedSize(product.size);
     $('productionStart').value = product.production_start_jalali;
     $('productionEnd').value = product.production_end_jalali;
@@ -283,7 +364,7 @@
     $('cancelEditButton').hidden = false;
     updatePreview();
     showView('add');
-    setTimeout(() => $('productName').focus(), 60);
+    setTimeout(() => $(match ? 'productCatalogSelect' : 'productName').focus(), 60);
   }
   /* --- ثبت نتیجهٔ آزمون و بایگانی برگه‌ها ---
      «انجام شد» پنجرهٔ نتیجه را باز می‌کند؛ نام آزمونگر روی همین دستگاه
@@ -580,8 +661,8 @@
     const end = J.parse($('productionEnd').value);
     $('formError').textContent = '';
     if (!$('productName').value.trim()) {
-      $('formError').textContent = 'نام محصول را وارد کنید.';
-      $('productName').focus();
+      $('formError').textContent = 'محصول را از فهرست انتخاب کنید یا نام آن را دستی وارد کنید.';
+      $($('productCatalogSelect').value === MANUAL_PRODUCT ? 'productName' : 'productCatalogSelect').focus();
       return;
     }
     if (!selectedSize()) {
@@ -615,6 +696,14 @@
     } catch (error) {
       $('formError').textContent = error.message;
     } finally { setBusy(button, false); }
+  });
+  $('productCatalogSelect').addEventListener('change', () => {
+    syncCatalogSelection();
+    if ($('productCatalogSelect').value === MANUAL_PRODUCT) {
+      /* نام محصول کاتالوگی قبلی در فیلد دستی نماند تا تایپ به آن نچسبد. */
+      $('productName').value = '';
+      $('productName').focus();
+    }
   });
   $('searchInput').addEventListener('input', renderProducts);
   $('refreshButton').addEventListener('click', async event => {
@@ -728,6 +817,7 @@
        push handlers, so notifications work from this origin. */
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(registration => registration.update()).catch(() => {});
   }
+  loadCatalog();
   if (token && configured) {
     loadProducts().catch(error => toast(error.message));
   }
