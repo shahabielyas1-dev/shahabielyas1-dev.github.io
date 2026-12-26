@@ -154,41 +154,77 @@
       return;
     }
 
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      if (!input.value) { input.focus(); return; }
-      button.disabled = true;
-      error.textContent = '';
+    var functionUrl = config.supabaseUrl.replace(/\/$/, '') +
+      '/functions/v1/' + (config.functionName || 'mandegari-api');
+
+    /* 26 Dec 2026: on the lab PC the first login kept timing out, yet
+       opening the standalone mandegari site first made it work — the
+       first DNS/TLS connection on that network is slower than the 15s
+       timeout. Warm the connection as soon as the login screen shows
+       (no password, no token, errors ignored, UI never blocked) so the
+       real submit rides an established connection. */
+    try {
+      fetch(functionUrl, { method: 'OPTIONS' }).catch(function () { /* warm-up only */ });
+    } catch (e) { /* warm-up only */ }
+
+    function attemptLogin(password, isRetry) {
       /* 24 Dec 2026 incident: without a timeout a dead network left the
          button dimmed forever with no message. Abort after 15s and say so. */
       var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var timer = controller ? global.setTimeout(function () { controller.abort(); }, 15000) : null;
-      fetch(config.supabaseUrl.replace(/\/$/, '') + '/functions/v1/' + (config.functionName || 'mandegari-api'), {
+      return fetch(functionUrl, {
         method: 'POST',
         headers: { 'content-type': 'application/json', apikey: config.supabaseAnonKey },
-        body: JSON.stringify({ action: 'login', password: input.value }),
+        body: JSON.stringify({ action: 'login', password: password }),
         signal: controller ? controller.signal : undefined
       }).then(function (response) {
         if (timer) global.clearTimeout(timer);
         return response.json().catch(function () { return {}; }).then(function (data) {
           if (!response.ok || !data.token) {
-            throw new Error(data.message || 'ورود انجام نشد. دوباره تلاش کنید.');
+            /* Server answered (e.g. wrong password): never retry. */
+            var serverError = new Error(data.message || 'ورود انجام نشد. دوباره تلاش کنید.');
+            serverError.fromServer = true;
+            throw serverError;
           }
-          try { global.sessionStorage.setItem(TOKEN_KEY, data.token); } catch (e) { /* ignore */ }
-          input.value = '';
-          teardown();
-          try { global.dispatchEvent(new Event('qc-auth-login')); } catch (e) { /* ignore */ }
-          /* Pages that boot their data layer on load (the mandegari
-             section) need a fresh start now that a token exists. */
-          if (doc.documentElement.hasAttribute('data-qc-auth-reload')) {
-            global.location.reload();
-          }
+          return data.token;
         });
       }).catch(function (err) {
         if (timer) global.clearTimeout(timer);
         /* AbortError = our 15s timeout; TypeError = network failure
-           (fetch rejects with an English message we must not show). */
-        var networkFailure = err && (err.name === 'AbortError' || err.name === 'TypeError');
+           (fetch rejects with an English message we must not show).
+           One automatic retry for those only: the first attempt often
+           pays the slow DNS/TLS warm-up on the lab network. */
+        var networkFailure = err && !err.fromServer &&
+          (err.name === 'AbortError' || err.name === 'TypeError');
+        if (networkFailure && !isRetry) {
+          error.style.color = 'var(--ql-muted)';
+          error.textContent = 'در حال اتصال دوباره…';
+          return attemptLogin(password, true);
+        }
+        throw err;
+      });
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!input.value) { input.focus(); return; }
+      button.disabled = true;
+      error.style.color = '';
+      error.textContent = '';
+      attemptLogin(input.value, false).then(function (tokenValue) {
+        try { global.sessionStorage.setItem(TOKEN_KEY, tokenValue); } catch (e) { /* ignore */ }
+        input.value = '';
+        teardown();
+        try { global.dispatchEvent(new Event('qc-auth-login')); } catch (e) { /* ignore */ }
+        /* Pages that boot their data layer on load (the mandegari
+           section) need a fresh start now that a token exists. */
+        if (doc.documentElement.hasAttribute('data-qc-auth-reload')) {
+          global.location.reload();
+        }
+      }).catch(function (err) {
+        var networkFailure = err && !err.fromServer &&
+          (err.name === 'AbortError' || err.name === 'TypeError');
+        error.style.color = '';
         error.textContent = networkFailure
           ? 'اتصال به سرور برقرار نشد؛ اینترنت را بررسی کن و دوباره تلاش کن.'
           : (err && err.message ? err.message : 'ارتباط با سرور انجام نشد. دوباره تلاش کنید.');

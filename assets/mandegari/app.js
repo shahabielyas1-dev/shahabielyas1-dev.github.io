@@ -44,7 +44,7 @@
       button.disabled = false;
     }
   }
-  async function api(action, payload = {}) {
+  async function api(action, payload = {}, isRetry = false) {
     if (!configured) throw new Error('اتصال ابری برنامه تنظیم نشده است.');
     /* Same 15s timeout as the login (qc-auth.js): a dead network must
        surface a Persian error, never hang the section silently. */
@@ -64,6 +64,12 @@
       });
     } catch (err) {
       if (err && (err.name === 'AbortError' || err.name === 'TypeError')) {
+        /* One automatic retry, read-only actions only: the first
+           connection on the lab network can outlast the timeout
+           (26 Dec 2026), but a retried mutation could apply twice. */
+        if (!isRetry && (action === 'list' || action === 'pushPublicKey')) {
+          return api(action, payload, true);
+        }
         throw new Error('اتصال به سرور برقرار نشد؛ اینترنت را بررسی کن و دوباره تلاش کن.');
       }
       throw err;
